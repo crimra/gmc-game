@@ -82,3 +82,9 @@
 
 - T17 : consulté les *Attribution Guidelines* de l'OSMF et la page *copyright* d'OpenStreetMap (2026-12-19). Rédigé `06_UI_UX/ATTRIBUTION_OSM.md` : textes court et complet, emplacements, point ouvert sur le partage à l'identique (Produced Work Guideline et texte ODbL non lus). Nouvelles tâches T25 (validation juridique) et T26 (intégration dans Unity).
 - T18 : créé `.gitignore` (exclut `gh/`, le zip doublon, `.blend1`, photos, caches Unity), initialisé un dépôt Git local sur `main`, premier commit de l'état du projet. Identité Git globale existante utilisée sans modification.
+
+## 2026-12-19, publication GitHub (Claude Code, application)
+
+- Dépôt distant `origin` = https://github.com/crimra/gmc-game (public). Ajout de `README.md` (attribution OSM, licence ODbL des fichiers dérivés).
+- Retirés du dépôt avant publication (restent sur disque, ajoutés au `.gitignore`) : `TRACABILITE_JEU_RETROUVE_LE_25.md` et `test-jeu.html`, brief et prototype confidentiels de la campagne de Noël. Premier commit réécrit en conséquence (jamais publié auparavant).
+- Push refusé (HTTP 403) : le compte GitHub enregistré dans le trousseau n'a pas les droits d'écriture sur `crimra/gmc-game`. À régler par le responsable, puis `git push -u origin main`.
