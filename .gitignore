@@ -1,0 +1,28 @@
+# GAME GMC - fichiers exclus du versionnage (T18, 2026-12-19)
+
+# Visuels et présentations de la campagne Noël (83 Mo, projet distinct) : conservés sur disque, hors Git
+gh/
+
+# Doublon de AGENTS.md (contenu identique, vérifié le 2026-12-18)
+GAME_GMC_Codex_instructions.zip
+
+# Système et sauvegardes automatiques
+.DS_Store
+*.blend1
+*.blend2
+
+# Futurs dossiers lourds : photos de terrain (à versionner plus tard avec Git LFS si besoin)
+01_REFERENCES/PHOTOS/**/*.jpg
+01_REFERENCES/PHOTOS/**/*.jpeg
+01_REFERENCES/PHOTOS/**/*.heic
+01_REFERENCES/PHOTOS/**/*.png
+
+# Projet Unity éventuel : caches régénérés
+Library/
+Temp/
+Logs/
+obj/
+
+# Campagne Noël GMC Mission 25 (projet client distinct, confidentiel) : sur disque, hors dépôt public
+TRACABILITE_JEU_RETROUVE_LE_25.md
+test-jeu.html

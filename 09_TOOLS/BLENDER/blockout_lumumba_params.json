@@ -1,0 +1,26 @@
+{
+  "_doc": "Paramètres du blockout Lumumba. Décision T20 du 2026-12-19. Toutes ces valeurs sont APPROXIMATE (estimations), pas des mesures.",
+  "source_geojson": "02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson",
+  "sortie_blend": "02_ENVIRONMENTS/01_LUMUMBA/BLENDER/lumumba_blockout.blend",
+  "apercu_png": "00_PRODUCTION/REPORTS/blockout_lumumba_apercu.png",
+  "demi_emprise_m": 300.0,
+  "hauteur_batiment_m": 6.0,
+  "largeur_voie_m": {
+    "primary": 14.0,
+    "secondary": 10.0,
+    "tertiary": 10.0,
+    "unclassified": 7.0,
+    "residential": 7.0,
+    "service": 4.0,
+    "_autre": 4.0
+  },
+  "largeur_rail_par_voie_m": 3.0,
+  "_note_rail": "3 m par voie ferrée (plateforme ballastée), valeur APPROXIMATE proposée par l'assistant, à valider.",
+  "z_m": {
+    "sol": 0.0,
+    "rail": 0.03,
+    "route_service": 0.04,
+    "route": 0.05,
+    "route_principale": 0.06
+  }
+}

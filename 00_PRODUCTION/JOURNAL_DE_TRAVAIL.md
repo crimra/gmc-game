@@ -1,0 +1,84 @@
+# Journal de travail
+
+## 2026-12-18, audit complet (Claude Code)
+
+- Lu `AGENTS.md` en entier ; vérifié qu'il est identique à la copie du zip.
+- Inventorié les 24 fichiers du projet et lu tous les documents existants.
+- Analysé `export.geojson` en lecture seule : provenance overpass-turbo / ODbL présente, collecte d'environ 350 m, voies longues non découpées, pas de hauteurs.
+- Détecté Blender 5.3.0 dans `/Applications` ; QGIS, GDAL, osmium absents ; aucune installation.
+- Créé les dossiers vides `01_REFERENCES`, `02_ENVIRONMENTS`, `03_CHARACTERS/GMC`, `04_GAMEPLAY`, `05_AUDIO`, `06_UI_UX`, `07_BUILD_EXPORTS`.
+- Rédigé `00_PRODUCTION/REPORTS/AUDIT_2026-12-18.md` ; ajouté une section à `ROADMAP.md` et 6 lignes à `DECISIONS.md` (contenu existant conservé).
+- Aucun fichier supprimé, déplacé ou remplacé. Aucune requête réseau. Aucune modélisation.
+
+## 2026-12-18, actions 1 à 3 de l'audit (Claude Code)
+
+- Archivé une copie de `export.geojson` dans `01_REFERENCES/OSM/2026-12-18_overpass_turbo_gare_350m/` (lecture seule, SHA-256 identique à l'original, original laissé en place) avec la fiche `SOURCE.md`.
+- Écrit `09_TOOLS/OVERPASS_QUERIES/lumumba_350m.overpassql` : proposition non exécutée, rayon 350 m, bâtiments (ways et relations), toutes les voies, rail, sortie `out meta geom`.
+- Écrit `09_TOOLS/GIS/render_control_map.py` (Python standard, relançable) et produit `00_PRODUCTION/REPORTS/carte_controle_lumumba.svg` : 308 bâtiments, 40 voies, 8 tronçons de rail, 0 ignoré. SVG validé par analyse XML et contrôlé visuellement.
+- Observations sur la carte, à confirmer sur une autre source : bâti peu dense à l'ouest du rail par rapport au nord-est (possible lacune OSM) ; le carré 600 m laisse dehors la Présidence et une partie du faisceau ferroviaire au sud-est.
+- Aucune requête réseau, aucune modélisation.
+
+## 2026-12-18, emprise décidée et extraction 350 m (Claude Code)
+
+- Décision du responsable : emprise carré 600 x 600 m ; requête 350 m validée.
+- Exécuté `lumumba_350m.overpassql` sur overpass-api.de (22:41 GMT). Réponse brute, requête, en-têtes et SHA256SUMS archivés en lecture seule dans `01_REFERENCES/OSM/2026-12-18_overpass_api_ref_350m/` avec `SOURCE.md`.
+- Comparaison avec l'export d'origine : 335 communs, 34 nouveaux, 21 absents, tous en bord de cercle ; aucune modification OSM entre les deux. L'export d'origine était centré environ 300 m au sud-est.
+- Écrit `09_TOOLS/GIS/overpass_to_geojson.py` ; produit `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_osm_ref350_2026-12-18.geojson` (369 entités) et `carte_controle_lumumba_ref350.svg` (contrôlée visuellement).
+- Constat : le cercle couvre 93,3 % du carré ; coins vides. Écrit `lumumba_carre600_bbox.overpassql`, non exécuté, à valider.
+- Aucune modélisation.
+
+## 2026-12-19, contrôle des dossiers et passation (Claude Code)
+
+- Contrôle de l'arborescence : conforme à `AGENTS.md`. Empreintes SHA-256 de l'archive vérifiées (OK), copie de `export.geojson` identique à l'original.
+- Créé `00_PRODUCTION/PLANNING/TACHES.md` (tâches T01 à T18 avec état et dépendances) et `00_PRODUCTION/PASSATION.md` (reprise sans historique de conversation, procédure T07/T09).
+- Créé `LISEZMOI.md` à la racine (point d'entrée) et un `LISEZMOI.md` dans chaque dossier vide (03 à 07) pour décrire son rôle.
+- Le responsable poursuit le travail dans l'application et non plus dans ce terminal.
+- En attente : T07, T08, T15, T16.
+
+## 2026-12-19, extraction du carré et données du niveau, T07 à T11 (Claude Code, application)
+
+- Décisions du responsable : T07 validée (exécuter la requête du carré), T08 repère local en mètres centré sur la gare.
+- T07 : 1re tentative refusée par Overpass (HTTP 406, pas de User-Agent), en-têtes conservés ; 2e tentative réussie (base OSM 2026-12-18T23:15:08Z, pas de remark). Procédure de `PASSATION.md` corrigée (ajout du User-Agent).
+- T09 : archive `01_REFERENCES/OSM/2026-12-18_overpass_api_carre600/` (brut, requête, en-têtes, SHA256SUMS, SOURCE.md, lecture seule) ; conversion GeoJSON.
+- T10 : écrit `09_TOOLS/GIS/clip_project_local.py` (découpe au carré, projection locale, statuts) ; 306 bâtiments (265 dedans, 41 chevauchent), 47 tronçons de lignes, aucune ligne hors carré. Régénération vérifiée identique au bit près. Rapport `00_PRODUCTION/REPORTS/LACUNES_LUMUMBA.md`.
+- T11 : option `--sans-cercle` ajoutée à `render_control_map.py` ; carte `carte_controle_lumumba_carre600.svg` contrôlée visuellement (coins couverts).
+- Nouvelles tâches : T19 (contrôle visuel des zones suspectes), T20 (hauteur provisoire et largeurs de voie). T12 (Blender) attend T20.
+- Aucune modélisation.
+
+## 2026-12-19, blockout Blender T12 (Claude Code, application)
+
+- Décisions du responsable : T19 contrôle visuel fait par lui (en cours), T20 hauteur 6 m et largeurs 14 / 10 / 7 / 4 m.
+- Écrit `09_TOOLS/BLENDER/blockout_lumumba_params.json` et `09_TOOLS/BLENDER/build_lumumba_blockout.py` (Blender 5.3.0 en ligne de commande, scène reconstruite de zéro, refus d'écraser sans `--force`, propriétés de statut sur chaque objet).
+- Généré `02_ENVIRONMENTS/01_LUMUMBA/BLENDER/lumumba_blockout.blend` : 306 bâtiments, 39 voies, 8 rails, sol 600 m, 5 596 triangles, 354 objets, 9 collections (4 vides prévues). Contrôle du fichier : unités métriques, aucun doublon de nom, propriétés présentes.
+- Aperçus : `00_PRODUCTION/REPORTS/blockout_lumumba_apercu_perspective.png` et `_dessus.png`. Premier rendu corrigé (rayures de profondeur, image sombre) : réglages caméra et couleur, pas de géométrie touchée.
+- Blender a créé `lumumba_blockout.blend1` (sauvegarde automatique de la première génération) ; script corrigé pour ne plus en créer ; fichier laissé en place.
+- Largeur de rail 3 m proposée, à valider (T21). Nouvelles tâches T21, T22, T23.
+
+## 2026-12-19, validations du blockout (Claude Code, application)
+
+- T21 : largeur de rail 3 m par voie validée par le responsable.
+- T22 : blockout `lumumba_blockout.blend` validé par le responsable (échelle et lisibilité OK).
+- Restent ouverts : T19 (retour du contrôle visuel), T13 (photos), T15 (périmètre « Lumumba »), T16 (moteur, débloque T23).
+
+## 2026-12-19, choix du moteur et fiche de prise de vue (Claude Code, application)
+
+- T16 : Unity choisi par le responsable. T23 (collisions, regroupement, export FBX) débloquée, en attente d'accord pour démarrer.
+- T13 : rédigé `01_REFERENCES/PHOTOS/LUMUMBA/FICHE_PRISE_DE_VUE.md` (règles de droits et d'autorisation, réglages, protocole A à F, tableau des 8 bâtiments avec position, dimensions et orientation des façades calculées depuis OSM, parcours incluant le contrôle T19, nommage des fichiers) et `MODELE_SOURCE_PHOTOS.md`. Prise de vue à faire par le responsable.
+
+## 2026-12-19, préparation mobile et export Unity T23 (Claude Code, application)
+
+- Écrit `09_TOOLS/BLENDER/export_lumumba_unity.py` : ouvre le blockout validé sans l'enregistrer (empreinte SHA-256 vérifiée identique après exécution), regroupe le visuel par catégorie, garde les 8 bâtiments nommés séparés, crée 3 objets de collision, exporte en FBX.
+- Sorties dans `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_UNITY/` : FBX, scène préparée, inventaire JSON. Visuel 5 596 triangles en 13 objets (contre 354), collisions 5 270 triangles en 3 objets.
+- Contrôle par réimport du FBX dans Blender : 16 objets, 7 matériaux, échelle 1, positions conservées, propriétés présentes.
+- Non vérifié : orientation dans Unity (Unity indisponible côté assistant). Nouvelle tâche T24 pour le responsable, procédure dans `EXPORT_UNITY/LISEZMOI.md`.
+
+## 2026-12-19, vérification Unity T24 (Claude Code, application)
+
+- Le responsable a importé `lumumba_blockout_unity.fbx` dans Unity : CFCO à x +322, z +160. Orientation correcte, pas de miroir. Réglages d'axes confirmés.
+- Pipeline OSM → Blender → Unity validé de bout en bout pour le niveau Lumumba.
+- Restent ouvertes : T13 (prise de vue, couvre T19), T14 (hauteurs, après T13), T15, T17, T18.
+
+## 2026-12-19, attribution OSM et versionnage, T17 et T18 (Claude Code, application)
+
+- T17 : consulté les *Attribution Guidelines* de l'OSMF et la page *copyright* d'OpenStreetMap (2026-12-19). Rédigé `06_UI_UX/ATTRIBUTION_OSM.md` : textes court et complet, emplacements, point ouvert sur le partage à l'identique (Produced Work Guideline et texte ODbL non lus). Nouvelles tâches T25 (validation juridique) et T26 (intégration dans Unity).
+- T18 : créé `.gitignore` (exclut `gh/`, le zip doublon, `.blend1`, photos, caches Unity), initialisé un dépôt Git local sur `main`, premier commit de l'état du projet. Identité Git globale existante utilisée sans modification.

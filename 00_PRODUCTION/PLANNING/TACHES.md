@@ -1,0 +1,46 @@
+# Registre des tâches, GAME GMC
+
+Mise à jour : 2026-12-19 (T07 à T12, T16 à T18, T20 à T24 terminées)
+Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime pas la ligne. Chaque changement est aussi noté dans `00_PRODUCTION/JOURNAL_DE_TRAVAIL.md`.
+
+États : `FAIT`, `EN COURS`, `PRÊT` (peut démarrer), `À VALIDER` (attend le responsable), `BLOQUÉ` (attend une autre tâche).
+
+## Niveau 1 : Lumumba (gare CFCO)
+
+| ID | Tâche | État | Dépend de | Sortie | Date |
+|---|---|---|---|---|---|
+| T01 | Audit arborescence, outils, données | FAIT | | `00_PRODUCTION/REPORTS/AUDIT_2026-12-18.md` | 2026-12-18 |
+| T02 | Archiver `export.geojson` d'origine | FAIT | | `01_REFERENCES/OSM/2026-12-18_overpass_turbo_gare_350m/` | 2026-12-18 |
+| T03 | Requête Overpass 350 m | FAIT (validée, exécutée) | | `09_TOOLS/OVERPASS_QUERIES/lumumba_350m.overpassql` | 2026-12-18 |
+| T04 | Carte de contrôle de l'export d'origine | FAIT | T02 | `00_PRODUCTION/REPORTS/carte_controle_lumumba.svg` | 2026-12-18 |
+| T05 | Décider l'emprise du niveau | FAIT : carré 600 x 600 m centré sur la référence | T04 | `08_DOCUMENTATION/DECISIONS.md` | 2026-12-18 |
+| T06 | Extraction 350 m, archive, conversion GeoJSON, carte | FAIT | T03 | `01_REFERENCES/OSM/2026-12-18_overpass_api_ref_350m/`, `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_osm_ref350_2026-12-18.geojson`, `carte_controle_lumumba_ref350.svg` | 2026-12-18 |
+| T07 | Valider puis exécuter la requête du carré (coins manquants) | FAIT (validée et exécutée ; 1re tentative refusée HTTP 406, relancée avec User-Agent) | T05 | `01_REFERENCES/OSM/2026-12-18_overpass_api_carre600/` | 2026-12-19 |
+| T08 | Choisir le système de coordonnées | FAIT : repère local en mètres, origine au point de référence | T05 | `DECISIONS.md` | 2026-12-19 |
+| T09 | Archiver et convertir l'extraction du carré | FAIT | T07 | `01_REFERENCES/OSM/2026-12-18_overpass_api_carre600/`, `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_osm_carre600_2026-12-18.geojson` | 2026-12-19 |
+| T10 | Découper au carré, projeter en mètres, rapport de lacunes | FAIT | T08, T09 | `lumumba_carre600_2026-12-18_local_m.geojson`, script `09_TOOLS/GIS/clip_project_local.py`, `00_PRODUCTION/REPORTS/LACUNES_LUMUMBA.md` | 2026-12-19 |
+| T11 | Carte de contrôle finale du carré | FAIT (contrôlée visuellement) | T10 | `00_PRODUCTION/REPORTS/carte_controle_lumumba_carre600.svg` | 2026-12-19 |
+| T12 | Script Blender idempotent : sol, routes, rail, empreintes extrudées à hauteur provisoire `APPROXIMATE` | FAIT (306 bâtiments, 39 voies, 8 rails, 5 596 triangles) | T10, T20 | `09_TOOLS/BLENDER/build_lumumba_blockout.py`, `02_ENVIRONMENTS/01_LUMUMBA/BLENDER/lumumba_blockout.blend`, aperçus dans `00_PRODUCTION/REPORTS/` | 2026-12-19 |
+| T13 | Références photo des 8 bâtiments nommés dans l'emprise (Gare, CFCO, Préfecture, Grande Poste, Chambre de Commerce, LCB BANK, MTN, Yes Club ; Présidence et Electra sont hors du carré) | EN COURS : fiche de prise de vue prête ; prise de vue par le responsable | | `01_REFERENCES/PHOTOS/LUMUMBA/` + fiche source par photo | `01_REFERENCES/PHOTOS/LUMUMBA/FICHE_PRISE_DE_VUE.md`, `MODELE_SOURCE_PHOTOS.md`, photos dans `01_REFERENCES/PHOTOS/LUMUMBA/<CODE>/`
+| T14 | Sources des hauteurs de bâtiments (OSM n'en a aucune) | BLOQUÉ | T13 | tableau hauteur + statut par bâtiment | |
+| T15 | Confirmer ce que recouvre « Lumumba » (arrondissement 1 ou abords de la gare) | À VALIDER | | ligne dans `DECISIONS.md` | |
+| T19 | Contrôle visuel des zones suspectes (coin sud-ouest vide, ouest du rail, bâtiments < 15 m² et > 2 000 m²) | EN COURS (le responsable fait le contrôle et rapporte) | T11 | résultats notés dans `LACUNES_LUMUMBA.md` | |
+| T20 | Décider hauteur provisoire unique et largeurs de voie par catégorie pour le blockout | FAIT : 6 m ; 14 / 10 / 7 / 4 m | T10 | `DECISIONS.md`, `09_TOOLS/BLENDER/blockout_lumumba_params.json` | 2026-12-19 |
+| T21 | Valider la largeur de rail (3 m par voie, proposée par l'assistant) | FAIT : 3 m par voie validé par le responsable | T12 | `DECISIONS.md` | 2026-12-19 |
+| T22 | Contrôler le blockout dans Blender (échelle, lisibilité caméra, vue mascotte) | FAIT : blockout validé par le responsable (échelle et lisibilité OK) | T12 | retours notés dans le journal | 2026-12-19 |
+| T23 | Préparer collisions simples et fusion par catégorie pour mobile | FAIT : 13 objets visuels (5 596 tris), 3 collisions, FBX vérifié par réimport Blender ; orientation Unity à vérifier (T24) | T16, T22 | `09_TOOLS/BLENDER/export_lumumba_unity.py`, `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_UNITY/` | 2026-12-19 |
+| T24 | Importer le FBX dans Unity et vérifier l'orientation (CFCO attendue vers x=+322, z=+160) | FAIT : orientation correcte, CFCO à x +322, z +160 (vérifié par le responsable dans Unity) | T23 | retour noté dans le journal | 2026-12-19 |
+
+## Transversal
+
+| ID | Tâche | État | Dépend de | Sortie | Date |
+|---|---|---|---|---|---|
+| T16 | Choisir le moteur (Unity recommandé, non décidé) | FAIT : Unity (décision du responsable) | | `DECISIONS.md` | 2026-12-19 |
+| T17 | Prévoir l'attribution OSM / ODbL dans les crédits du jeu | FAIT : textes proposés (démarrage, crédits, store) d'après les règles OSMF consultées le 2026-12-19 | | note dans `06_UI_UX/` | `06_UI_UX/ATTRIBUTION_OSM.md`
+| T18 | Mettre le projet sous Git (versionnage des scripts et documents) | FAIT : dépôt Git local, branche main, `gh/` exclu | | dépôt local | `.gitignore`, dépôt `.git`
+| T25 | Validation juridique ODbL avant publication (géométrie du jeu : œuvre produite ou base dérivée ?) | À FAIRE avant sortie | T17 | avis dans `06_UI_UX/ATTRIBUTION_OSM.md` | |
+| T26 | Intégrer les mentions OSM dans l'interface Unity (démarrage, crédits, À propos) | BLOQUÉ (interface non commencée) | T17 | écrans Unity | |
+
+## Prochaine tâche à lancer
+
+T13 (prise de vue avec la fiche, couvre T19), puis T14 (hauteurs réelles). T15 et T17 restent ouvertes. Mode d'emploi : `00_PRODUCTION/PASSATION.md`.

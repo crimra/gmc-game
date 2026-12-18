@@ -1,0 +1,6 @@
+HTTP/2 406 
+server: nginx
+date: Fri, 18 Dec 2026 23:16:06 GMT
+content-type: text/html
+content-length: 156
+
