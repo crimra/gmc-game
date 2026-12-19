@@ -21,7 +21,7 @@ const LAT0 = -4.8011346, LON0 = 11.8399049;
 const M_LAT = 110582.085, M_LON = 110931.4615;
 
 // Personnage (ARTISTIC).
-const RAYON = 0.3, HAUTEUR = 1.2;
+const RAYON = 0.28, HAUTEUR = 1.0; // T40 : mascotte plus petite que les passants (1,80 m), à hauteur de poitrine
 const VITESSE_MARCHE = 4, VITESSE_COURSE = 7;
 // Départ : milieu de la route principale la plus proche du centre de la gare (le centre tombe dans le bâtiment).
 const DEPART = { est: 52.7, nord: 3.8, cap: 322 };
@@ -29,8 +29,8 @@ const DEPART = { est: 52.7, nord: 3.8, cap: 322 };
 // Caméra (ARTISTIC). cap en degrés depuis le nord, sens horaire.
 const cam = {
   cap: DEPART.cap,
-  inclinaison: Number(new URLSearchParams(location.search).get('incl')) || 25,
-  distance: Number(new URLSearchParams(location.search).get('dist')) || 9,
+  inclinaison: Number(new URLSearchParams(location.search).get('incl')) || 30,
+  distance: Number(new URLSearchParams(location.search).get('dist')) || 11,
   visee: 1.0,
   sensibilite: 0.25,
 };
@@ -280,7 +280,7 @@ function boucle() {
   if (m > 1) { dx /= m; dz /= m; }
 
   if (m > 0.01) {
-    const v = (course ? VITESSE_COURSE : VITESSE_MARCHE) * dt;
+    const v = (course ? VITESSE_COURSE : VITESSE_MARCHE) * (jeu ? jeu.vitesse : 1) * dt;
     const pas = Math.max(1, Math.ceil(v * Math.min(m, 1) / 0.15)); // sous-pas : ne pas traverser un mur
     for (let s = 0; s < pas; s++) {
       joueur.position.x += dx * v / pas;
@@ -293,7 +293,7 @@ function boucle() {
     capJoueur += diff * Math.min(1, 12 * dt);
     joueur.rotation.y = capJoueur;
   }
-  animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * Math.min(m, 1) : 0);
+  animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * (jeu ? jeu.vitesse : 1) * Math.min(m, 1) : 0);
 
   if (pnj) pnj.maj(dt, joueur);
   if (jeu) jeu.maj(dt);
@@ -383,6 +383,7 @@ new GLTFLoader().load(GLB, async gltf => {
       capJoueur = THREE.MathUtils.degToRad(DEPART.cap);
       joueur.rotation.y = capJoueur;
       cam.cap = DEPART.cap;
+      cam.inclinaison = 30; cam.distance = 11; // vue de départ à hauteur moyenne, ni trop près ni trop loin
     },
   });
   window.GMC.jeu = jeu;

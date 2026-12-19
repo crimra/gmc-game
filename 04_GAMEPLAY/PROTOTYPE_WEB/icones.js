@@ -3,7 +3,7 @@
 
 const NOMS = ['bread', 'fork-knife', 'bed', 'bank', 'police-car', 'graduation-cap', 'envelope-simple', 'flag-banner',
   'buildings', 'shopping-bag', 'map-pin', 'cookie', 'timer', 'star', 'question', 'share-network', 'whatsapp-logo',
-  'map-trifold', 'x', 'play', 'lock', 'trophy', 'navigation-arrow'];
+  'map-trifold', 'x', 'play', 'lock', 'trophy', 'navigation-arrow', 'lightning', 'person-simple-run'];
 const SVG = {};
 const IMAGES = new Map();
 

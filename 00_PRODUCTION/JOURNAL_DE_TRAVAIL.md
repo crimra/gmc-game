@@ -178,3 +178,12 @@
 - Corrigé pendant le test : taille des passants (boîte des maillages animés fausse, mesure par le squelette), bulles trop grandes, personne assise dans le vide, passants trop sombres au crépuscule.
 - Vérifié : 60 fps, jour 3 complet (Tonton animé, image du biscuit offert), scores de test effacés.
 
+## 2026-12-19, course après Tonton : T40 (Claude Code, application)
+
+- Demande : changer le jeu ; il faut attraper Tonton en 5 minutes maximum, chaque jour, et le temps compte ; les biscuits ramassés en chemin donnent des boosts de vitesse ; mascotte trop grande par rapport aux passants ; on ne voit pas les voitures passer ; caméra de départ à hauteur moyenne.
+- Fait : les trois jours deviennent une course après Tonton (affiche et page supprimées, caisses retirées). Tonton marche, puis fuit à moins de 14 m en évitant les culs-de-sac ; plus rapide chaque jour. Biscuit = +50 % de vitesse 5 s (cumul jusqu'à 12 s), compteur éclair dans le bandeau. Jour 3 : il faut au moins un biscuit pour le partager avec Tonton. Pastille orange « ! » de Tonton sur la mini-carte (collée au bord s'il est loin) et sur la grande carte.
+- Proportions : mascotte 1,0 m (au lieu de 1,2), passants 1,80 m, Tonton 1,85 m.
+- Voitures : 12, placées sur les 5 rues les plus proches du départ (la plus proche à 11 m au lancement).
+- Caméra de départ : inclinaison 30°, distance 11 m.
+- Vérifié au navigateur : boost actif (x1,5), Tonton rattrapé en 15 s en ligne droite sans murs (test simplifié), écran de fin « Tonton attrapé ! Morceau 2 », scores de test effacés.
+

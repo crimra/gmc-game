@@ -98,8 +98,9 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
   let cap = 0, prec = null, ouverte = false, acc = 0;
 
   const objets = () => { // biscuits restants et caisses non fouillées (coordonnées locales x est, y nord)
-    const e = getJeu()?.etat; if (!e || e.fini) return { b: [], c: [] };
-    return { b: e.biscuits.filter(b => !b.pris).map(b => [b.objet.position.x, -b.objet.position.z]),
+    const e = getJeu()?.etat; if (!e || e.fini) return { b: [], c: [], t: null };
+    return { t: e.cible ? [e.cible.objet.position.x, -e.cible.objet.position.z] : null,
+             b: e.biscuits.filter(b => !b.pris).map(b => [b.objet.position.x, -b.objet.position.z]),
              c: e.caisses.filter(c => !c.fouillee).map(c => [c.objet.position.x, -c.objet.position.z]) };
   };
   const fleche = (g, x, y, angle, t) => {
@@ -128,6 +129,11 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const pt = (x, y) => [(x - jx) * ech, -(y - jy) * ech];
     for (const [x, y] of o.b) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 4 * dpr, '#FBB717'); mg.restore(); }
     for (const [x, y] of o.c) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 6 * dpr, '#1E7332', '?'); mg.restore(); }
+    if (o.t) { // Tonton : toujours affiché, collé au bord s'il est loin
+      let [u, v] = pt(o.t[0], o.t[1]); const lim = R - 10 * dpr, m = Math.max(Math.abs(u), Math.abs(v));
+      if (m > lim) { u *= lim / m; v *= lim / m; }
+      mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 8 * dpr, '#f08a24', '!'); mg.restore();
+    }
     for (const l of lieux) {
       const [u, v] = pt(l.x, l.y); if (Math.abs(u) > R || Math.abs(v) > R) continue;
       mg.save(); mg.translate(u, v); mg.rotate(capRad); badge(mg, 0, 0, 13 * dpr, CATEGORIES[l.categorie] || CATEGORIES.lieu); mg.restore();
@@ -164,6 +170,7 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const o = objets();
     for (const [x, y] of o.b) { const [u, v] = pt(x, y); pastille(gg, u, v, 5 * dpr, '#FBB717'); }
     for (const [x, y] of o.c) { const [u, v] = pt(x, y); pastille(gg, u, v, 8 * dpr, '#1E7332', '?'); }
+    if (o.t) { const [u, v] = pt(o.t[0], o.t[1]); pastille(gg, u, v, 11 * dpr, '#f08a24', '!'); }
     const [u, v] = pt(joueur.position.x, -joueur.position.z);
     gg.fillStyle = 'rgba(30,115,50,0.25)'; gg.beginPath(); gg.arc(u, v, 22 * dpr, 0, 7); gg.fill();
     fleche(gg, u, v, cap, 12 * dpr);

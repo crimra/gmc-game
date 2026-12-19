@@ -119,6 +119,8 @@
   .paquets img { height: 54px; max-width: 30%; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
   .mini-paquets { display: flex; gap: 4px; margin-top: 2px; }
   .mini-paquets img { height: 26px; max-width: 70px; object-fit: contain; }
+  #hudBoost { background: linear-gradient(#ffd85a, #f2a600); animation: pulse .35s infinite alternate; }
+  #hudBoost .ico { color: #fff; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -135,6 +137,7 @@
   <div class="compteur contour" id="hudChrono"><span id="icoChrono"></span><span id="hudTemps"></span></div>
   <div class="compteur contour"><span id="icoBiscuit"></span><span id="hudBiscuits"></span></div>
   <div class="compteur contour"><span id="icoScore"></span><span id="hudScore"></span></div>
+  <div class="compteur contour boost cache" id="hudBoost"><span id="icoBoost"></span><span id="hudBoostTemps"></span></div>
 </div>
 <div id="objectif" class="panneau cache"></div>
 <div id="toast" class="panneau"></div>
@@ -152,7 +155,7 @@
 <canvas id="miniCarte" class="cache" title="Ouvrir la carte (M)"></canvas>
 <div id="grandeCarte" class="cache">
   <canvas id="carteCanvas"></canvas>
-  <div class="legende contour">Carte du quartier Lumumba : flèche verte = toi, points jaunes = biscuits, « ? » = caisses<br>
+  <div class="legende contour">Carte du quartier Lumumba : flèche verte = toi, « ! » orange = Tonton, points jaunes = biscuits<br>
   <small>Données cartographiques © les contributeurs d'OpenStreetMap (ODbL)</small></div>
   <button id="fermerCarte" class="btn">Fermer la carte</button>
 </div>

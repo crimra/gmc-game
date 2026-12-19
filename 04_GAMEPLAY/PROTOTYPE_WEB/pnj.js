@@ -9,8 +9,8 @@ import { POLICE } from './icones.js';
 const HUMAINS = ['homme1', 'homme2', 'homme_manches', 'femme', 'femme_casual', 'femme_debardeur', 'femme_robe'];
 const VEHICULES = ['taxi', 'voiture1', 'voiture2', 'suv'];
 const GEOJSON = '../../02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson';
-const NB_MARCHEURS = 16, NB_IMMOBILES = 10, NB_VOITURES = 9;
-const TAILLE = 1.72, LONGUEUR_VOITURE = 4.3;          // mètres (ARTISTIC)
+const NB_MARCHEURS = 16, NB_IMMOBILES = 10, NB_VOITURES = 12;
+const TAILLE = 1.8, LONGUEUR_VOITURE = 4.3;           // mètres (ARTISTIC)
 const VITESSE_PIETON = 1.25, VITESSE_VOITURE = 7.5;   // m/s
 const DIST_VISIBLE = 85, DIST_REACTION = 3.2;
 const VOIE = 1.7; // décalage à droite de l'axe de la route (on roule à droite au Congo)
@@ -156,8 +156,9 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
       const pts = f.geometry.coordinates.map(([x, y]) => new THREE.Vector3(x, 0, -y));
       let L = 0; const cumul = [0];
       for (let i = 1; i < pts.length; i++) { L += pts[i].distanceTo(pts[i - 1]); cumul.push(L); }
-      return { pts, L, cumul, principale: f.properties.highway === 'primary', proche: pts.some(p => p.distanceTo(depart) < 160) };
-    }).filter(r => r.L > 40 && r.proche);
+      const dMin = Math.min(...pts.map(p => p.distanceTo(depart)));
+      return { pts, L, cumul, principale: f.properties.highway === 'primary', dMin };
+    }).filter(r => r.L > 30 && r.dMin < 120).sort((a, b) => a.dMin - b.dMin); // les rues les plus proches du départ d'abord
   const surRue = (r, s) => {
     let i = 1; while (i < r.cumul.length - 1 && r.cumul[i] < s) i++;
     const a = r.pts[i - 1], b = r.pts[i], u = (s - r.cumul[i - 1]) / Math.max(1e-6, r.cumul[i] - r.cumul[i - 1]);
@@ -166,7 +167,7 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
   };
   const voitures = [];
   for (let i = 0; i < NB_VOITURES && rues.length; i++) {
-    const r = i < 5 ? rues.filter(x => x.principale)[i % Math.max(1, rues.filter(x => x.principale).length)] || rues[0] : hasard(rues);
+    const r = rues[i % Math.min(5, rues.length)]; // les voitures circulent autour de la mascotte, pas au bout du quartier
     const modele = vehicules[i % vehicules.length];
     const corps = modele.scene.clone(true);
     corps.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material = o.material.clone(); } });
@@ -256,7 +257,7 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
 
   // Tonton (jour 3) : en attendant son modèle généré, un passant habillé en boubou marron et or.
   function fabriquerTonton() {
-    const p = fabriquer(humains[1], { tissu: 0x7a4a24, tissu2: 0xd9a441, peau: 0x3a2316, taille: 1.8 });
+    const p = fabriquer(humains[1], { tissu: 0x7a4a24, tissu2: 0xd9a441, peau: 0x3a2316, taille: 1.85 });
     p.jouer('Walk', 0);
     let mode = 'marche';
     return { objet: p.pivot, maj(dt, m) { if (m !== mode) { mode = m; p.jouer(m === 'course' ? 'Run' : 'Walk'); } p.mixer.update(dt); } };
