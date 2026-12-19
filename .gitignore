@@ -26,3 +26,14 @@ obj/
 # Campagne Noël GMC Mission 25 (projet client distinct, confidentiel) : sur disque, hors dépôt public
 TRACABILITE_JEU_RETROUVE_LE_25.md
 test-jeu.html
+
+# Projet Unity 04_GAMEPLAY/UNITY_GMC (T27) : fichiers propres à chaque poste et copie régénérée du FBX
+UserSettings/
+MemoryCaptures/
+Build/
+Builds/
+*.csproj
+*.sln
+.vsconfig
+04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx
+04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx.meta

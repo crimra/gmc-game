@@ -89,3 +89,10 @@
 - Retirés du dépôt avant publication (restent sur disque, ajoutés au `.gitignore`) : `TRACABILITE_JEU_RETROUVE_LE_25.md` et `test-jeu.html`, brief et prototype confidentiels de la campagne de Noël. Premier commit réécrit en conséquence (jamais publié auparavant).
 - Push refusé (HTTP 403) : le compte GitHub enregistré dans le trousseau n'a pas les droits d'écriture sur `crimra/gmc-game`. À régler par le responsable, puis `git push -u origin main`.
 - Résolu le 2026-12-19 : clé SSH dédiée `~/.ssh/id_ed25519_crimra` (alias `github-crimra` dans `~/.ssh/config`, ancienne config sauvegardée en `config.bak-2026-12-19`), ajoutée par le responsable au compte GitHub `crimra`. Remote passé en `git@github-crimra:crimra/gmc-game.git`. Push réussi : 3 commits sur `origin/main`, 59 fichiers suivis, aucun fichier de la campagne de Noël ni `gh/` sur le dépôt distant (vérifié par `git ls-tree`).
+
+## 2026-12-19, prototype Unity jouable, T27 (Claude Code, application)
+
+- Choix du responsable : prototype jouable sur le blockout, en Unity 6. Unity n'est pas installé sur ce Mac : le code est écrit ici et testé par le responsable sur sa machine Unity.
+- Créé le paquet Unity local `04_GAMEPLAY/PROTOTYPE_LUMUMBA/com.gmc.prototype/` : menu « GMC > Construire la scène Lumumba » (copie du FBX, réglages d'import, collisions, statique, personnage, caméra, scène enregistrée), personnage temporaire (capsule 1,2 m, ARTISTIC), caméra troisième personne avec évitement des bâtiments, joystick tactile compatible nouveau et ancien Input System, affichage de test (position, lat/lon APPROXIMATE, images/s, mention OSM courte de `ATTRIBUTION_OSM.md`).
+- Contrôles faits ici : JSON des paquets valides, accolades et directives `#if` équilibrées, constantes de projection identiques à `09_TOOLS/GIS/clip_project_local.py`. **Non fait : compilation et test dans Unity.**
+- Mode d'emploi et liste de vérification : `04_GAMEPLAY/PROTOTYPE_LUMUMBA/LISEZMOI.md`. `.gitignore` complété pour le futur projet `04_GAMEPLAY/UNITY_GMC`.

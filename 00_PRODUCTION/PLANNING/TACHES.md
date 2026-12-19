@@ -40,6 +40,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T18 | Mettre le projet sous Git (versionnage des scripts et documents) | FAIT : dépôt Git local, branche main, `gh/` exclu ; publié sur GitHub `crimra/gmc-game` (public, SSH via alias `github-crimra`) le 2026-12-19 | | dépôt local | `.gitignore`, dépôt `.git`
 | T25 | Validation juridique ODbL avant publication (géométrie du jeu : œuvre produite ou base dérivée ?) | À FAIRE avant sortie | T17 | avis dans `06_UI_UX/ATTRIBUTION_OSM.md` | |
 | T26 | Intégrer les mentions OSM dans l'interface Unity (démarrage, crédits, À propos) | BLOQUÉ (interface non commencée) | T17 | écrans Unity | |
+| T27 | Prototype Unity jouable sur le blockout (personnage temporaire, caméra, contrôles tactiles, construction de scène automatique) | À VALIDER : code écrit, jamais compilé (pas de Unity sur la machine de l'assistant). Le responsable teste sur sa machine Unity 6 | T23, T24 | `04_GAMEPLAY/PROTOTYPE_LUMUMBA/` | 2026-12-19 |
 
 ## Prochaine tâche à lancer
 

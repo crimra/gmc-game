@@ -1,0 +1,7 @@
+{
+  "name": "com.gmc.prototype",
+  "version": "0.1.0",
+  "displayName": "GMC Prototype Lumumba",
+  "description": "Prototype jouable du niveau Lumumba (GAME GMC) : construction de scène depuis le blockout OSM, personnage temporaire, caméra et contrôles tactiles.",
+  "unity": "6000.0"
+}
