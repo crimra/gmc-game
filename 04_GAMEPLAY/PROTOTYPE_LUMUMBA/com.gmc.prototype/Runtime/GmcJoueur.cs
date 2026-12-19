@@ -20,8 +20,8 @@ namespace GMC.Prototype
         public Transform cameraRef;
 
         [Header("Apparition")]
-        [Tooltip("Point de départ en mètres dans le repère local (x = est, z = nord). Par défaut : centre de la gare, APPROXIMATE.")]
-        public Vector2 apparitionXZ = new Vector2(29f, -20f);
+        [Tooltip("Point de départ en mètres dans le repère local (x = est, z = nord). Par défaut : milieu de la route principale la plus proche du centre de la gare (trouvé par 09_TOOLS/BLENDER/apercu_camera_prototype.py). Le centre de la gare (29, -20) tombe dans le bâtiment.")]
+        public Vector2 apparitionXZ = new Vector2(52.7f, 3.8f);
         [Tooltip("Distance maximale de recherche d'une place libre autour du point de départ.")]
         public float rayonRecherche = 150f;
         [Tooltip("En dessous de cette hauteur, le personnage est replacé au départ.")]

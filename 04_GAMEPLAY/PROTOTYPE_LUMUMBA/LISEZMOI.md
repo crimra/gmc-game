@@ -45,7 +45,7 @@ Le menu se relance sans risque : il demande avant de remplacer la copie du FBX (
 ## À vérifier pendant le test
 
 - [ ] La scène se construit sans erreur dans la console.
-- [ ] Le personnage apparaît près de la gare, pas dans un bâtiment. La position affichée en haut à gauche est proche de x +29, z -20.
+- [ ] Le personnage apparaît sur la route principale au nord-est de la gare, pas dans un bâtiment. La position affichée en haut à gauche est proche de x +52,7, z +3,8.
 - [ ] Les bâtiments bloquent le passage, les routes et la voie ferrée se traversent (elles n'ont pas de collision).
 - [ ] Les murs invisibles arrêtent le personnage au bord du carré de 600 m.
 - [ ] La caméra ne traverse pas les bâtiments.
@@ -53,6 +53,15 @@ Le menu se relance sans risque : il demande avant de remplacer la copie du FBX (
 - [ ] Ressenti des tailles : rues trop larges ou trop étroites ? Bâtiments de 6 m crédibles ? Temps pour traverser le niveau ?
 
 Les réponses servent à régler les valeurs `ARTISTIC` (taille du personnage 1,2 m, vitesses 4 et 7 m/s, distance caméra 9 m) et à préparer la mascotte.
+
+## Aperçu sans Unity
+
+`09_TOOLS/BLENDER/apercu_camera_prototype.py` reproduit dans Blender la vue de la caméra du jeu (mêmes réglages) : images dans `00_PRODUCTION/REPORTS/APERCU_PROTOTYPE/`. Ce n'est pas un rendu Unity (éclairage, matériaux et évitement des bâtiments approchés).
+
+Constats du 2026-12-19 sur ces images :
+- Le centre de la gare (29, -20) tombe dans le bâtiment : le personnage apparaissait collé au mur, caméra plaquée contre lui. Point de départ déplacé sur la route principale la plus proche (52,7 ; 3,8).
+- Avec une inclinaison de 35° et un champ de 60°, l'horizon n'est jamais visible : on voit surtout le sol et des pieds de murs. Une inclinaison plus faible (environ 20°) montrerait les façades et le lointain. Choix `ARTISTIC` à faire pendant le test.
+- Les grands espaces goudronnés dominent l'image : normal pour un blockout sans trottoirs, mobilier ni végétation.
 
 ## Ce que le prototype ne fait pas
 
