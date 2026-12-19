@@ -116,3 +116,8 @@ Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ART
 - Compte à rebours, bonus de 5 points par seconde restante. Textes dans `NIVEAUX` (niveau.js), brouillons à valider par GMC.
 - Pas d'emoji : icônes Phosphor (MIT) et police Lilita One (OFL), copies locales dans `assets/`.
 
+## Mise en ligne (Vercel)
+
+- Le dépôt est publié tel quel (site statique, sans compilation). Le `index.html` à la racine du dépôt redirige vers `04_GAMEPLAY/PROTOTYPE_WEB/index.html`.
+- Les fichiers chargés par le jeu (`02_ENVIRONMENTS/.../*.glb`, GeoJSON, POI, mascotte) sont dans le dépôt ; Three.js vient du CDN jsDelivr.
+
