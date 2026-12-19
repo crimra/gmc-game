@@ -7,7 +7,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------- Palettes (ARTISTIC) ----------
 // Façades : tons chauds et pastel, courants dans les villes côtières d'Afrique centrale. Pas de rouge vif.
-const FACADES = [0xf1e3c6, 0xe8d28f, 0xf3efe6, 0xcfe0e6, 0xd9e6c3, 0xf0cfa8, 0xe6c79c, 0xd7d3c8, 0xbfd7cf, 0xf2dcb3];
+// Palette reprise des planches de concept Lumumba (01_REFERENCES/CONCEPT/LUMUMBA) : beiges, crèmes, jaune pâle, pêche, bleu ciel.
+const FACADES = [0xf1d9a8, 0xf6ead0, 0xf0d37a, 0xefc29a, 0xbcd6e6, 0xf4f1ea, 0xe9cf9b, 0xf2e2b6, 0xf3c9a0, 0xd8e6cf];
 const FACADES_NOMMES = 0xf5ecd7;
 const SABLE = [0xd9c49b, 0xc7ae82], ASPHALTE = [0x55585c, 0x47494d], VOIE_SECONDAIRE = [0x77706a, 0x66605a];
 const BALLAST = [0x7a6e62, 0x5f554c];
@@ -62,8 +63,11 @@ function materiauBatiment() {
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 c = diffuseColor.rgb;
         if (vWNor.y > 0.5) {
-          c = mix(vec3(0.60, 0.63, 0.64), vec3(0.55, 0.48, 0.40), vToit);       // tôle neuve ou patinée
-          c *= 0.9 + 0.1 * step(0.5, fract(vWPos.x * 2.5));                       // ondulations
+          if (vToit < 0.4) {                                                     // tuiles terre cuite (planche)
+            c = vec3(0.72, 0.36, 0.24) * (0.85 + 0.15 * step(0.3, fract(vWPos.z * 3.0)));
+          } else {                                                               // toit terrasse ou tôle claire
+            c = mix(vec3(0.86, 0.84, 0.80), vec3(0.62, 0.64, 0.64), step(0.75, vToit));
+          }
           c *= 0.85 + 0.15 * bruit(vWPos.xz * 0.4);
         } else {
           float u = abs(vWNor.x) > abs(vWNor.z) ? vWPos.z : vWPos.x;
@@ -73,7 +77,12 @@ function materiauBatiment() {
           float rez = step(y, 3.0);
           vec3 vitre = mix(vec3(0.22, 0.30, 0.34), vec3(0.32, 0.40, 0.36), vToit);  // vitre ou volet
           c = mix(c, c * 0.72, cad);
-          c = mix(c, vitre, fen * (1.0 - rez * step(0.5, fract(u / 9.6))));     // quelques portes et murs pleins au rez
+          float boutique = step(0.5, fract(vToit * 7.0));                        // un bâtiment sur deux a des boutiques
+          c = mix(c, vitre, fen * (1.0 - rez) + fen * rez * (1.0 - boutique) * (1.0 - step(0.5, fract(u / 9.6))));
+          float vitrine = rez * boutique * step(0.12, fract(u / 4.0)) * step(fract(u / 4.0), 0.88) * step(0.25, y) * step(y, 2.4);
+          c = mix(c, vec3(0.20, 0.24, 0.27), vitrine);
+          vec3 store = fract(vToit * 13.0) < 0.33 ? vec3(0.80, 0.25, 0.20) : (fract(vToit * 13.0) < 0.66 ? vec3(0.17, 0.45, 0.75) : vec3(0.18, 0.50, 0.25));
+          c = mix(c, store, rez * boutique * step(2.45, y) * step(y, 2.95));      // bandeau de store coloré
           c *= mix(1.0, 0.78, step(y, 0.45));                                      // soubassement
           c = mix(c, vec3(0.97, 0.96, 0.93), step(5.6, y) * 0.7);                 // corniche
           c *= 0.94 + 0.06 * bruit(vec2(u, y) * 1.3);                              // usure
@@ -229,7 +238,7 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   scene.traverse(o => { if (o.isDirectionalLight) soleil = o; if (o.isHemisphereLight) hemi = o; });
   hemi.color.setHex(0xcfe6ff); hemi.groundColor.setHex(0xb89a70); hemi.intensity = 1.1;
   soleil.color.setHex(0xfff0d8); soleil.intensity = 2.6;
-  const DIR_SOLEIL = new THREE.Vector3(-0.45, 1, 0.35).normalize();
+  const DIR_SOLEIL = new THREE.Vector3(0.5, 1, -0.3).normalize(); // soleil côté façade de la gare (ARTISTIC)
   soleil.castShadow = true;
   soleil.shadow.mapSize.set(1024, 1024);
   Object.assign(soleil.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260 });
@@ -318,6 +327,7 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   console.log(`[GMC] décor : ${nbBat} bâtiments colorés, ${palmiers.length} palmiers, ${arbres.length} arbres, ${lampes.length} lampadaires`);
 
   return {
+    surRoute, surBatiment,
     maj(cible) { // le soleil suit le joueur pour garder des ombres nettes autour de lui
       soleil.target.position.copy(cible);
       soleil.position.copy(cible).addScaledVector(DIR_SOLEIL, 120);

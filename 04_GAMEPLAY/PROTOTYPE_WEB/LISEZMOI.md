@@ -13,6 +13,7 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | `index.html` | Page du jeu : affichage de test, réglages caméra, mention OSM |
 | `niveau.js` | Jeu « Retrouve le 25 » (T31) : menu, placement des objets, score, sauvegarde, partage |
 | `decor.js` | Habillage du décor (T32) : matières, lumière, ciel, végétation, mobilier |
+| `details.js` | Détails d'après les planches de concept (T34) : gare, rond-point, trottoirs, marquages, voitures, marché |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -77,3 +78,13 @@ Tout est `ARTISTIC` et calculé dans le navigateur ; la géométrie OSM n'est ni
 - Sol sableux, asphalte pour les voies principales, revêtement plus clair pour les secondaires, ballast pour le rail (qui est payé ou non n'est pas vérifié).
 - Ciel dégradé, soleil chaud et haut, ombres dans un carré de 90 m autour du joueur (le soleil suit le joueur).
 - 260 palmiers, 200 arbres, 141 lampadaires : positions tirées au sort (graine fixe) hors routes, rail et bâtiments ; lampadaires en bord de voie, bras tourné vers la route ; petit carré de collision autour de chaque tronc et mât.
+
+## Détails d'après les planches de concept (T34)
+
+Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ARTISTIC). Lit `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson` au chargement.
+- Gare CFCO : posée sur l'empreinte OSM (way 307300297, 69 × 21 m, VERIFIED) ; murs 6,2 m, pavillon central 9,5 m avec pignon, horloge et enseigne, pavillons d'extrémité, toits en tuiles (hauteurs APPROXIMATE, façade ARTISTIC). Parvis, potelets, bacs, drapeau du Congo. Le bloc gris du blockout est masqué, sa collision est conservée.
+- Rond-point : centre et rayon ajustés sur l'anneau OSM `junction=roundabout` (VERIFIED) ; îlot gazonné, bordure rouge et blanche, fleurs, monument générique (ARTISTIC, aucun personnage représenté, à remplacer d'après photo).
+- Trottoirs de 2,6 m et bordures (rouges et blanches sur les voies principales, grises ailleurs) calculés depuis les bords des maillages de routes ; rien n'est posé sur une route ou un bâtiment.
+- Tirets d'axe sur les voies principales, passages piétons à 8 m de l'anneau.
+- Voitures garées (surtout taxis jaunes comme sur la planche ; couleur réelle des taxis de Pointe-Noire non vérifiée), marché de 26 étals ; collisions simples.
+- Façades : palette des planches, un bâtiment sur deux avec vitrines et bandeau de store coloré au rez-de-chaussée, 40 % de toits en tuiles.

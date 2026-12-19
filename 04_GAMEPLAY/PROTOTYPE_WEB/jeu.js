@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
 import { creerDecor } from './decor.js';
+import { creerDetails } from './details.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -333,7 +334,7 @@ function boucle() {
   requestAnimationFrame(boucle);
 }
 
-new GLTFLoader().load(GLB, gltf => {
+new GLTFLoader().load(GLB, async gltf => {
   const racine = gltf.scene;
   let nbVis = 0, nbCol = 0;
   racine.traverse(o => {
@@ -364,6 +365,10 @@ new GLTFLoader().load(GLB, gltf => {
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
   document.getElementById('chargement').remove();
   decor = creerDecor({ scene, renderer, racine, ajouterMur: indexerSegment, depart: joueur.position.clone() });
+  try {
+    await creerDetails({ scene, racine, surRoute: decor.surRoute, surBatiment: decor.surBatiment,
+      ajouterMur: indexerSegment, depart: joueur.position.clone() });
+  } catch (e) { console.error('[GMC] détails du décor non chargés', e); }
   jeu = creerJeu({
     scene, joueur, murs,
     replacer: () => { // retour au départ au début de chaque niveau

@@ -37,3 +37,6 @@ Builds/
 .vsconfig
 04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx
 04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx.meta
+
+# Planches de concept (images générées, hors dépôt public)
+01_REFERENCES/CONCEPT/**/*.webp

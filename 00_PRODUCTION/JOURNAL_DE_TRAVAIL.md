@@ -131,3 +131,10 @@
 - Demande du responsable : améliorer l'environnement (couleurs et matières, lumière et ciel, végétation et mobilier, gare détaillée).
 - `04_GAMEPLAY/PROTOTYPE_WEB/decor.js` : façades colorées par bâtiment avec fenêtres, toits en tôle, sol sableux, asphalte, ciel dégradé, soleil et ombres, 260 palmiers, 200 arbres, 141 lampadaires (instanciés, avec collisions). Aucun bâtiment ni rue ajouté ou déplacé. Vérifié dans le navigateur : 60 images/s sur ordinateur ; non testé sur téléphone.
 - Gare CFCO détaillée (T33) : bloquée faute de photos de référence ; aucune photo dans `01_REFERENCES/PHOTOS/LUMUMBA/`.
+
+## 2026-12-19, décor d'après les planches de concept : T34 (Claude Code, application)
+
+- Le responsable fournit 3 planches de concept Lumumba (images générées). Archivées dans `01_REFERENCES/CONCEPT/LUMUMBA/` (hors dépôt public), statut ARTISTIC.
+- Écart constaté : le plan des planches ne correspond pas à OSM ; OSM fait foi. Noms « Rond-point Kassaï », « Place Emery-Patrice-Lumumba », « Marché central » absents de l'extraction OSM : non utilisés.
+- `details.js` : gare stylisée sur l'empreinte OSM, rond-point OSM fleuri, trottoirs et bordures, marquages, taxis, marché ; palette et toits revus dans `decor.js` ; soleil orienté vers la façade de la gare.
+- Vérifié dans le navigateur : 60 images/s sur ordinateur, partie complète niveau 3 (900 points), score de test effacé. Non testé sur téléphone.
