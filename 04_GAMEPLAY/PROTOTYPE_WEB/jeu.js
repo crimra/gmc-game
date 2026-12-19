@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
-const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche.glb';
+const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
 
 // Repère local documenté (APPROXIMATE), identique à 09_TOOLS/GIS/clip_project_local.py.
 const LAT0 = -4.8011346, LON0 = 11.8399049;
