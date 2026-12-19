@@ -1,11 +1,12 @@
 // GAME GMC, prototype web Lumumba (T28). Three.js 0.160.0.
-// Personnage TEMPORAIRE (capsule, pas la mascotte). Valeurs marquées ARTISTIC : à régler au test.
+// Héros : mascotte GMC (modèle généré, sans squelette, animation simple par code). Valeurs ARTISTIC : à régler au test.
 // Repère Three.js du blockout : x = est, y = haut, z = sud (nord = -z), mètres.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
+const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy.glb';
 
 // Repère local documenté (APPROXIMATE), identique à 09_TOOLS/GIS/clip_project_local.py.
 const LAT0 = -4.8011346, LON0 = 11.8399049;
@@ -54,7 +55,7 @@ function ajusterEcran() {
 window.addEventListener('resize', ajusterEcran);
 ajusterEcran();
 
-// ---------- Personnage temporaire ----------
+// ---------- Personnage : capsule provisoire, remplacée par la mascotte une fois chargée ----------
 const joueur = new THREE.Group();
 const matJoueur = new THREE.MeshStandardMaterial({ color: 0xff7a10, roughness: 0.6 });
 const corps = new THREE.Mesh(new THREE.CapsuleGeometry(RAYON, HAUTEUR - 2 * RAYON, 6, 16), matJoueur);
@@ -64,6 +65,37 @@ nez.position.set(0, HAUTEUR * 0.75, -RAYON); // l'avant du personnage est -z loc
 joueur.add(corps, nez);
 joueur.position.set(DEPART.est, 0, -DEPART.nord);
 scene.add(joueur);
+
+// Mascotte : mise à l'échelle HAUTEUR, pieds à y = 0, face vers -z local (le modèle regarde +z).
+const pivotMascotte = new THREE.Group();
+let mascotte = null, phasePas = 0;
+new GLTFLoader().load(GLB_MASCOTTE, g => {
+  const m = g.scene;
+  const boite = new THREE.Box3().setFromObject(m);
+  const taille = boite.getSize(new THREE.Vector3());
+  const e = HAUTEUR / taille.y;
+  m.scale.setScalar(e);
+  m.position.set(-(boite.min.x + taille.x / 2) * e, -boite.min.y * e, -(boite.min.z + taille.z / 2) * e);
+  pivotMascotte.rotation.y = Math.PI;
+  pivotMascotte.add(m);
+  joueur.remove(corps, nez);
+  joueur.add(pivotMascotte);
+  mascotte = m;
+  console.log('[GMC] mascotte chargée');
+}, undefined, err => console.error('[GMC] mascotte non chargée, capsule conservée', err));
+
+function animerMascotte(dt, vitesse) {
+  if (!mascotte) return;
+  if (vitesse > 0.01) phasePas += dt * (6 + vitesse * 1.6);
+  const amp = Math.min(vitesse / VITESSE_COURSE, 1);
+  pivotMascotte.position.y = Math.abs(Math.sin(phasePas)) * 0.08 * amp;   // rebond à chaque pas
+  pivotMascotte.rotation.z = Math.sin(phasePas) * 0.12 * amp;             // dandinement
+  pivotMascotte.rotation.x = -0.12 * amp;                                 // penché en avant
+  if (vitesse <= 0.01) {                                                  // respiration à l'arrêt
+    phasePas += dt * 2;
+    pivotMascotte.scale.y = 1 + Math.sin(phasePas) * 0.015;
+  } else pivotMascotte.scale.y = 1;
+}
 
 // ---------- Collisions 2D : pieds de murs extraits des maillages COL_* ----------
 const CELLULE = 8;
@@ -244,6 +276,7 @@ function boucle() {
     capJoueur += diff * Math.min(1, 12 * dt);
     joueur.rotation.y = capJoueur;
   }
+  animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * Math.min(m, 1) : 0);
 
   // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
   const i = THREE.MathUtils.degToRad(cam.inclinaison);
@@ -263,7 +296,7 @@ function boucle() {
   const lat = LAT0 + (-p.z) / M_LAT, lon = LON0 + p.x / M_LON;
   infos.textContent =
     'Prototype Lumumba : blockout OSM, hauteurs 6 m (APPROXIMATE)\n' +
-    'Personnage temporaire (pas la mascotte)\n' +
+    (mascotte ? 'Mascotte GMC (modèle généré, à valider)\n' : 'Chargement de la mascotte...\n') +
     `est ${p.x.toFixed(1)} m, nord ${(-p.z).toFixed(1)} m\n` +
     `≈ ${lat.toFixed(6)}, ${lon.toFixed(6)} (APPROXIMATE)\n` +
     `${Math.round(fps)} images/s`;

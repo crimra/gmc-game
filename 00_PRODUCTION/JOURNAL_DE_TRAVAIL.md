@@ -106,3 +106,10 @@
 - `04_GAMEPLAY/PROTOTYPE_WEB/` : prototype Three.js (personnage temporaire, caméra 25° et 9 m réglables, joystick tactile, collisions 2D tirées des pieds de murs `COL_*`, mention OSM).
 - Vérifié dans le navigateur intégré (ordinateur) : chargement, 60 images/s, marche 4 m/s et course 7 m/s mesurées, arrêt contre la gare, arrêt au mur invisible ouest (x = -299,7). Corrigé : sol surexposé (éclairage) et scintillement routes/sol. **Non fait : test sur téléphone** (il faut mettre la page en ligne).
 - Note : le lanceur de serveur de l'application n'a pas le droit de lire le dossier Documents (macOS) ; serveur lancé depuis le terminal, `.claude/launch.json` s'y connecte.
+
+## 2026-12-19, gameplay « Retrouve le 25 » et mascotte 3D : T29, T30 (Claude Code, application)
+
+- Lecture des 3 decks de campagne (`gh/`, non publiés) et de la fiche de traçabilité. Décisions du responsable : but = retrouver le 25 ; promotion GMC ; parties de 1 à 3 min ; **3 niveaux, un par famille de biscuits (secs, gaufrettes, sandwich)** ; **Lumumba est le quartier du jeu** ; dépôt public accepté ; mascotte 3D par génération image vers 3D.
+- T29 : brouillon `04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md` (boucle de jeu, barème du deck, points à trancher).
+- T30 : 3 vues (face, profil, dos) découpées dans la planche, envoyées à Higgsfield ; coût annoncé puis accepté : 30 crédits (modèle seul, sans squelette). Modèle de 12 000 triangles, contrôlé en rendu Blender (3 vues), puis intégré au prototype à la place de la capsule (1,2 m, animation par code). Vérifié dans le navigateur : chargement, orientation, marche, 60 images/s.
+- Note technique : Pillow de ce Mac est en x86_64 et ne se charge pas ; découpe faite avec `sips`.

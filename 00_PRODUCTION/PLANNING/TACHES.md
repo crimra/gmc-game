@@ -42,6 +42,8 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T26 | Intégrer les mentions OSM dans l'interface Unity (démarrage, crédits, À propos) | BLOQUÉ (interface non commencée) | T17 | écrans Unity | |
 | T27 | Prototype Unity jouable sur le blockout (personnage temporaire, caméra, contrôles tactiles, construction de scène automatique) | ABANDONNÉ : remplacé par T28 (cible navigateur). Code conservé, jamais compilé | T23, T24 | `04_GAMEPLAY/PROTOTYPE_LUMUMBA/` | 2026-12-19 |
 | T28 | Prototype web jouable Three.js sur le blockout (export glTF, personnage temporaire, caméra, joystick tactile, collisions) | À VALIDER : tourne dans le navigateur de l'ordinateur (60 images/s, déplacements et collisions vérifiés). Reste le test sur téléphone | T23 | `04_GAMEPLAY/PROTOTYPE_WEB/`, `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/` | 2026-12-19 |
+| T29 | Conception du jeu « Retrouve le 25 » : 3 niveaux (biscuits secs, gaufrettes, sandwich) dans Lumumba, parties de 1 à 3 min, mascotte héros | À VALIDER : brouillon de boucle de jeu et liste des points à trancher | T28 | `04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md` | 2026-12-19 |
+| T30 | Mascotte 3D : génération image vers 3D (Higgsfield Meshy, 30 crédits) et intégration dans le prototype web | À VALIDER : modèle généré et visible dans le jeu (60 images/s), animation simple par code, sans squelette | T28 | `03_CHARACTERS/GMC/MODELE_3D/`, `04_GAMEPLAY/PROTOTYPE_WEB/jeu.js` | 2026-12-19 |
 
 ## Prochaine tâche à lancer
 

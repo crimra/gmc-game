@@ -11,7 +11,7 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Page du jeu : affichage de test, réglages caméra, mention OSM |
-| `jeu.js` | Chargement du quartier, personnage temporaire, caméra, joystick, collisions |
+| `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
 ## Lancer sur l'ordinateur
@@ -53,7 +53,7 @@ Pour l'ouvrir sur un téléphone, la page doit être en ligne (par exemple GitHu
 
 ## Limites
 
-- Personnage temporaire, pas de mascotte ni d'animation, pas d'objectif de jeu.
+- Mascotte 3D générée (T30), animée par code sans squelette. Pas encore d'objectif de jeu (voir `04_GAMEPLAY/CONCEPT/`).
 - Hauteurs toutes à 6 m et largeurs de voie estimées (`APPROXIMATE`) en attendant T13 et T14.
 - Mention OSM provisoire en bas à droite (l'interface finale est T26).
 - Le quartier `.glb` est une géométrie dérivée d'OSM : question du partage à l'identique ouverte (T25).
