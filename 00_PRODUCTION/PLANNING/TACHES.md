@@ -45,6 +45,8 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T29 | Conception du jeu « Retrouve le 25 » : 3 niveaux (biscuits secs, gaufrettes, sandwich) dans Lumumba, parties de 1 à 3 min, mascotte héros | À VALIDER : brouillon de boucle de jeu et liste des points à trancher | T28 | `04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md` | 2026-12-19 |
 | T30 | Mascotte 3D : génération image vers 3D (Higgsfield Meshy, 30 crédits) et intégration dans le prototype web | À VALIDER : modèle généré (30 crédits) puis squelette et marche (8 crédits), visible et animé dans le jeu, vérifié dans le navigateur | T28 | `03_CHARACTERS/GMC/MODELE_3D/`, `04_GAMEPLAY/PROTOTYPE_WEB/jeu.js` | 2026-12-19 |
 | T31 | Niveaux jouables « Retrouve le 25 » : menu des 3 niveaux, biscuits à ramasser, caisses à fouiller (3 fausses pistes, 1 vrai indice), score, chrono, points cumulés dans le navigateur, partage | À VALIDER : boucle complète vérifiée dans le navigateur (ordinateur et format téléphone simulé). Dates d'ouverture, ordre des niveaux, textes et visuels des biscuits à fournir | T29, T30 | `04_GAMEPLAY/PROTOTYPE_WEB/niveau.js` | 2026-12-19 |
+| T32 | Habillage du décor (ARTISTIC) : couleurs de façades par bâtiment, fenêtres, toits en tôle, sol sableux, asphalte, ciel, soleil et ombres, palmiers, arbres, lampadaires avec collisions | À VALIDER : 60 images/s sur ordinateur ; à tester sur téléphone (ombres) | T28 | `04_GAMEPLAY/PROTOTYPE_WEB/decor.js` | 2026-12-19 |
+| T33 | Gare CFCO détaillée | BLOQUÉ : photos de référence nécessaires (fiche T13) | T13 | `01_REFERENCES/PHOTOS/LUMUMBA/` | 2026-12-19 |
 
 ## Prochaine tâche à lancer
 

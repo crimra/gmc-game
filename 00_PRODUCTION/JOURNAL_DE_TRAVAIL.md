@@ -125,3 +125,9 @@
 - Placement des objets limité à la zone réellement accessible depuis le départ (remplissage sur grille de 2 m, 5 243 cases) : pas d'objet dans un bâtiment ou une cour fermée.
 - Vérifié dans le navigateur : partie complète (8 biscuits = 400, fausse piste -100, vrai indice +500, total 800, sauvegarde écrite puis effacée après le test), affichage au format téléphone simulé (375 × 812). Pas encore testé sur un vrai téléphone.
 - En attente du responsable : dates d'ouverture et ordre des niveaux, packshots des biscuits, textes validés par GMC, orthographe JOCKER ou Joker.
+
+## 2026-12-19, habillage du décor : T32 (Claude Code, application)
+
+- Demande du responsable : améliorer l'environnement (couleurs et matières, lumière et ciel, végétation et mobilier, gare détaillée).
+- `04_GAMEPLAY/PROTOTYPE_WEB/decor.js` : façades colorées par bâtiment avec fenêtres, toits en tôle, sol sableux, asphalte, ciel dégradé, soleil et ombres, 260 palmiers, 200 arbres, 141 lampadaires (instanciés, avec collisions). Aucun bâtiment ni rue ajouté ou déplacé. Vérifié dans le navigateur : 60 images/s sur ordinateur ; non testé sur téléphone.
+- Gare CFCO détaillée (T33) : bloquée faute de photos de référence ; aucune photo dans `01_REFERENCES/PHOTOS/LUMUMBA/`.

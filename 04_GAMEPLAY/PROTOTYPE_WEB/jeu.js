@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
+import { creerDecor } from './decor.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -78,7 +79,7 @@ const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 4.5;
 new GLTFLoader().load(GLB_MASCOTTE, g => {
   const m = g.scene;
   m.getObjectByName('Icosphere')?.removeFromParent(); // aide technique livrée avec le rig, à ne pas afficher
-  m.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
+  m.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; if (o.isMesh) o.castShadow = true; });
   const boite = new THREE.Box3().setFromObject(m);
   const taille = boite.getSize(new THREE.Vector3());
   const e = HAUTEUR / taille.y;
@@ -269,7 +270,7 @@ const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null;
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null;
 if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
 
 function boucle() {
@@ -303,6 +304,7 @@ function boucle() {
   animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * Math.min(m, 1) : 0);
 
   if (jeu) jeu.maj(dt);
+  if (decor) decor.maj(joueur.position);
 
   // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
   const i = THREE.MathUtils.degToRad(cam.inclinaison);
@@ -361,6 +363,7 @@ new GLTFLoader().load(GLB, gltf => {
   racine.updateMatrixWorld(true);
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
   document.getElementById('chargement').remove();
+  decor = creerDecor({ scene, renderer, racine, ajouterMur: indexerSegment, depart: joueur.position.clone() });
   jeu = creerJeu({
     scene, joueur, murs,
     replacer: () => { // retour au départ au début de chaque niveau

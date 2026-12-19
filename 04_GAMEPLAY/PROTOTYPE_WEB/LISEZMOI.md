@@ -12,6 +12,7 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 |---|---|
 | `index.html` | Page du jeu : affichage de test, réglages caméra, mention OSM |
 | `niveau.js` | Jeu « Retrouve le 25 » (T31) : menu, placement des objets, score, sauvegarde, partage |
+| `decor.js` | Habillage du décor (T32) : matières, lumière, ciel, végétation, mobilier |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -68,3 +69,11 @@ Pour l'ouvrir sur un téléphone, la page doit être en ligne (par exemple GitHu
 - Partage : partage natif du téléphone, sinon WhatsApp (sans numéro), avec le score et le lien du jeu.
 - Provisoire : biscuits en disques de couleur (packshots officiels attendus), textes d'humour non validés par GMC, morceaux du 25 par niveau « 2 », « 5 », « 25 » (à valider).
 - `?debug` dans l'adresse affiche le panneau technique (coordonnées, images/s).
+
+## Habillage du décor (T32)
+
+Tout est `ARTISTIC` et calculé dans le navigateur ; la géométrie OSM n'est ni déplacée ni complétée.
+- Bâtiments : une couleur pastel par bâtiment (composantes connexes du maillage), motif de fenêtres et volets tous les 3,2 m, deux niveaux de 3 m, soubassement, corniche, toit en tôle. Les façades réelles restent à documenter (T13, T14).
+- Sol sableux, asphalte pour les voies principales, revêtement plus clair pour les secondaires, ballast pour le rail (qui est payé ou non n'est pas vérifié).
+- Ciel dégradé, soleil chaud et haut, ombres dans un carré de 90 m autour du joueur (le soleil suit le joueur).
+- 260 palmiers, 200 arbres, 141 lampadaires : positions tirées au sort (graine fixe) hors routes, rail et bâtiments ; lampadaires en bord de voie, bras tourné vers la route ; petit carré de collision autour de chaque tronc et mât.
