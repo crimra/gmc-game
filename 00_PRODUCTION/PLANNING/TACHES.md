@@ -3,7 +3,7 @@
 Mise à jour : 2026-12-19 (T07 à T12, T16 à T18, T20 à T24 terminées)
 Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime pas la ligne. Chaque changement est aussi noté dans `00_PRODUCTION/JOURNAL_DE_TRAVAIL.md`.
 
-États : `FAIT`, `EN COURS`, `PRÊT` (peut démarrer), `À VALIDER` (attend le responsable), `BLOQUÉ` (attend une autre tâche).
+États : `FAIT`, `EN COURS`, `PRÊT` (peut démarrer), `À VALIDER` (attend le responsable), `BLOQUÉ` (attend une autre tâche), `ABANDONNÉ` (remplacé, ligne gardée pour l'historique).
 
 ## Niveau 1 : Lumumba (gare CFCO)
 
@@ -35,12 +35,13 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 
 | ID | Tâche | État | Dépend de | Sortie | Date |
 |---|---|---|---|---|---|
-| T16 | Choisir le moteur (Unity recommandé, non décidé) | FAIT : Unity (décision du responsable) | | `DECISIONS.md` | 2026-12-19 |
+| T16 | Choisir le moteur (Unity recommandé, non décidé) | FAIT : Unity (décision du responsable), puis **remplacé par Three.js le 2026-12-19** (jeu dans le navigateur, voir T28) | | `DECISIONS.md` | 2026-12-19 |
 | T17 | Prévoir l'attribution OSM / ODbL dans les crédits du jeu | FAIT : textes proposés (démarrage, crédits, store) d'après les règles OSMF consultées le 2026-12-19 | | note dans `06_UI_UX/` | `06_UI_UX/ATTRIBUTION_OSM.md`
 | T18 | Mettre le projet sous Git (versionnage des scripts et documents) | FAIT : dépôt Git local, branche main, `gh/` exclu ; publié sur GitHub `crimra/gmc-game` (public, SSH via alias `github-crimra`) le 2026-12-19 | | dépôt local | `.gitignore`, dépôt `.git`
 | T25 | Validation juridique ODbL avant publication (géométrie du jeu : œuvre produite ou base dérivée ?) | À FAIRE avant sortie | T17 | avis dans `06_UI_UX/ATTRIBUTION_OSM.md` | |
 | T26 | Intégrer les mentions OSM dans l'interface Unity (démarrage, crédits, À propos) | BLOQUÉ (interface non commencée) | T17 | écrans Unity | |
-| T27 | Prototype Unity jouable sur le blockout (personnage temporaire, caméra, contrôles tactiles, construction de scène automatique) | À VALIDER : code écrit, jamais compilé (pas de Unity sur la machine de l'assistant). Le responsable teste sur sa machine Unity 6 | T23, T24 | `04_GAMEPLAY/PROTOTYPE_LUMUMBA/` | 2026-12-19 |
+| T27 | Prototype Unity jouable sur le blockout (personnage temporaire, caméra, contrôles tactiles, construction de scène automatique) | ABANDONNÉ : remplacé par T28 (cible navigateur). Code conservé, jamais compilé | T23, T24 | `04_GAMEPLAY/PROTOTYPE_LUMUMBA/` | 2026-12-19 |
+| T28 | Prototype web jouable Three.js sur le blockout (export glTF, personnage temporaire, caméra, joystick tactile, collisions) | À VALIDER : tourne dans le navigateur de l'ordinateur (60 images/s, déplacements et collisions vérifiés). Reste le test sur téléphone | T23 | `04_GAMEPLAY/PROTOTYPE_WEB/`, `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/` | 2026-12-19 |
 
 ## Prochaine tâche à lancer
 

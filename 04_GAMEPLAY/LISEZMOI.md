@@ -1,8 +1,8 @@
 # 04_GAMEPLAY
 
-Mécaniques, prototypes et niveaux. Moteur : Unity (décision du 2026-12-19, voir `08_DOCUMENTATION/DECISIONS.md`).
+Mécaniques, prototypes et niveaux. Jeu **dans le navigateur, téléphone en priorité**, moteur **Three.js** (décision du 2026-12-19, voir `08_DOCUMENTATION/DECISIONS.md`).
 
 | Dossier | Contenu |
 |---|---|
-| `PROTOTYPE_LUMUMBA/` | Paquet Unity du prototype jouable Lumumba (T27) et mode d'emploi |
-| `UNITY_GMC/` | Projet Unity 6, à créer avec Unity Hub (voir `PROTOTYPE_LUMUMBA/LISEZMOI.md`) |
+| `PROTOTYPE_WEB/` | Prototype jouable Three.js du niveau Lumumba (T28) : **à utiliser** |
+| `PROTOTYPE_LUMUMBA/` | Ancien paquet Unity (T27), abandonné, conservé pour l'historique |

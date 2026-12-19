@@ -1,0 +1,310 @@
+// GAME GMC, prototype web Lumumba (T28). Three.js 0.160.0.
+// Personnage TEMPORAIRE (capsule, pas la mascotte). Valeurs marquées ARTISTIC : à régler au test.
+// Repère Three.js du blockout : x = est, y = haut, z = sud (nord = -z), mètres.
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
+
+// Repère local documenté (APPROXIMATE), identique à 09_TOOLS/GIS/clip_project_local.py.
+const LAT0 = -4.8011346, LON0 = 11.8399049;
+const M_LAT = 110582.085, M_LON = 110931.4615;
+
+// Personnage (ARTISTIC).
+const RAYON = 0.3, HAUTEUR = 1.2;
+const VITESSE_MARCHE = 4, VITESSE_COURSE = 7;
+// Départ : milieu de la route principale la plus proche du centre de la gare (le centre tombe dans le bâtiment).
+const DEPART = { est: 52.7, nord: 3.8, cap: 322 };
+
+// Caméra (ARTISTIC). cap en degrés depuis le nord, sens horaire.
+const cam = {
+  cap: DEPART.cap,
+  inclinaison: Number(new URLSearchParams(location.search).get('incl')) || 25,
+  distance: Number(new URLSearchParams(location.search).get('dist')) || 9,
+  visee: 1.0,
+  sensibilite: 0.25,
+};
+
+// ---------- Rendu ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const ciel = new THREE.Color(0x8fb8dc);
+scene.background = ciel;
+scene.fog = new THREE.Fog(ciel, 120, 450);
+
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+scene.add(new THREE.HemisphereLight(0xdfefff, 0x8a7a60, 0.9));
+const soleil = new THREE.DirectionalLight(0xffffff, 1.3);
+soleil.position.set(-80, 150, 60);
+scene.add(soleil);
+
+function ajusterEcran() {
+  const l = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(l, h);
+  camera.aspect = l / h;
+  camera.fov = l < h ? 75 : 60; // portrait : champ vertical plus large pour garder de la largeur
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', ajusterEcran);
+ajusterEcran();
+
+// ---------- Personnage temporaire ----------
+const joueur = new THREE.Group();
+const matJoueur = new THREE.MeshStandardMaterial({ color: 0xff7a10, roughness: 0.6 });
+const corps = new THREE.Mesh(new THREE.CapsuleGeometry(RAYON, HAUTEUR - 2 * RAYON, 6, 16), matJoueur);
+corps.position.y = HAUTEUR / 2;
+const nez = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.2), new THREE.MeshStandardMaterial({ color: 0x333333 }));
+nez.position.set(0, HAUTEUR * 0.75, -RAYON); // l'avant du personnage est -z local
+joueur.add(corps, nez);
+joueur.position.set(DEPART.est, 0, -DEPART.nord);
+scene.add(joueur);
+
+// ---------- Collisions 2D : pieds de murs extraits des maillages COL_* ----------
+const CELLULE = 8;
+const grille = new Map();
+const murs = [];
+
+function cle(i, j) { return i + ',' + j; }
+
+function indexerSegment(ax, az, bx, bz) {
+  const s = { ax, az, bx, bz };
+  murs.push(s);
+  const i0 = Math.floor(Math.min(ax, bx) / CELLULE), i1 = Math.floor(Math.max(ax, bx) / CELLULE);
+  const j0 = Math.floor(Math.min(az, bz) / CELLULE), j1 = Math.floor(Math.max(az, bz) / CELLULE);
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+    const k = cle(i, j);
+    if (!grille.has(k)) grille.set(k, []);
+    grille.get(k).push(s);
+  }
+}
+
+function extraireMurs(mesh) {
+  mesh.updateMatrixWorld(true);
+  const geo = mesh.geometry;
+  const pos = geo.attributes.position;
+  const idx = geo.index;
+  const n = idx ? idx.count : pos.count;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const ab = new THREE.Vector3(), ac = new THREE.Vector3();
+  for (let t = 0; t < n; t += 3) {
+    const ia = idx ? idx.getX(t) : t, ib = idx ? idx.getX(t + 1) : t + 1, ic = idx ? idx.getX(t + 2) : t + 2;
+    a.fromBufferAttribute(pos, ia).applyMatrix4(mesh.matrixWorld);
+    b.fromBufferAttribute(pos, ib).applyMatrix4(mesh.matrixWorld);
+    c.fromBufferAttribute(pos, ic).applyMatrix4(mesh.matrixWorld);
+    ab.subVectors(b, a); ac.subVectors(c, a);
+    const normale = ab.clone().cross(ac);
+    const lg = normale.length();
+    if (lg < 1e-9 || Math.abs(normale.y / lg) > 0.1) continue; // garder les faces verticales
+    const bas = [a, b, c].filter(v => v.y < 0.05);
+    if (bas.length === 2) indexerSegment(bas[0].x, bas[0].z, bas[1].x, bas[1].z);
+  }
+}
+
+function resoudreCollisions(p) {
+  for (let iter = 0; iter < 3; iter++) {
+    const i = Math.floor(p.x / CELLULE), j = Math.floor(p.z / CELLULE);
+    const vus = new Set();
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+      const liste = grille.get(cle(i + di, j + dj));
+      if (!liste) continue;
+      for (const s of liste) {
+        if (vus.has(s)) continue;
+        vus.add(s);
+        const sx = s.bx - s.ax, sz = s.bz - s.az;
+        const l2 = sx * sx + sz * sz;
+        let u = l2 > 0 ? ((p.x - s.ax) * sx + (p.z - s.az) * sz) / l2 : 0;
+        u = Math.max(0, Math.min(1, u));
+        const qx = s.ax + u * sx, qz = s.az + u * sz;
+        const dx = p.x - qx, dz = p.z - qz;
+        const d = Math.hypot(dx, dz);
+        if (d < RAYON && d > 1e-6) {
+          p.x += dx / d * (RAYON - d);
+          p.z += dz / d * (RAYON - d);
+        }
+      }
+    }
+  }
+}
+
+// ---------- Contrôles : joystick (moitié gauche), regard (moitié droite), clavier ----------
+const entree = { x: 0, y: 0, course: false };
+const doigts = { joy: null, regard: null };
+const joyBase = document.getElementById('joyBase'), joyBouton = document.getElementById('joyBouton');
+let origine = { x: 0, y: 0 }, dernierRegard = { x: 0, y: 0 };
+const touches = new Set();
+
+function rayonJoy() { return Math.min(window.innerWidth, window.innerHeight) * 0.13; }
+
+function placer(el, x, y, r) {
+  el.style.display = 'block';
+  el.style.width = el.style.height = (2 * r) + 'px';
+  el.style.left = (x - r) + 'px';
+  el.style.top = (y - r) + 'px';
+}
+
+const canvas = renderer.domElement;
+canvas.addEventListener('pointerdown', e => {
+  if (doigts.joy === null && e.clientX < window.innerWidth / 2) {
+    doigts.joy = e.pointerId;
+    origine = { x: e.clientX, y: e.clientY };
+    placer(joyBase, origine.x, origine.y, rayonJoy());
+    placer(joyBouton, origine.x, origine.y, rayonJoy() * 0.4);
+  } else if (doigts.regard === null) {
+    doigts.regard = e.pointerId;
+    dernierRegard = { x: e.clientX, y: e.clientY };
+  }
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerId === doigts.joy) {
+    const r = rayonJoy();
+    let dx = (e.clientX - origine.x) / r, dy = (e.clientY - origine.y) / r;
+    const m = Math.hypot(dx, dy);
+    entree.course = m >= 0.9;
+    if (m > 1) { dx /= m; dy /= m; }
+    entree.x = dx; entree.y = -dy;
+    placer(joyBouton, origine.x + dx * r, origine.y + dy * r, r * 0.4);
+  } else if (e.pointerId === doigts.regard) {
+    cam.cap += (e.clientX - dernierRegard.x) * cam.sensibilite;
+    cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison + (e.clientY - dernierRegard.y) * cam.sensibilite));
+    dernierRegard = { x: e.clientX, y: e.clientY };
+    majReglages();
+  }
+});
+function relacher(e) {
+  if (e.pointerId === doigts.joy) {
+    doigts.joy = null; entree.x = entree.y = 0; entree.course = false;
+    joyBase.style.display = joyBouton.style.display = 'none';
+  }
+  if (e.pointerId === doigts.regard) doigts.regard = null;
+}
+canvas.addEventListener('pointerup', relacher);
+canvas.addEventListener('pointercancel', relacher);
+window.addEventListener('keydown', e => touches.add(e.code));
+window.addEventListener('keyup', e => touches.delete(e.code));
+window.addEventListener('blur', () => touches.clear());
+
+function lireClavier() {
+  let x = 0, y = 0;
+  if (touches.has('KeyW') || touches.has('ArrowUp')) y += 1;   // KeyW = touche Z sur clavier AZERTY
+  if (touches.has('KeyS') || touches.has('ArrowDown')) y -= 1;
+  if (touches.has('KeyD') || touches.has('ArrowRight')) x += 1;
+  if (touches.has('KeyA') || touches.has('ArrowLeft')) x -= 1; // KeyA = touche Q sur AZERTY
+  return { x, y, course: touches.has('ShiftLeft') || touches.has('ShiftRight') };
+}
+
+// ---------- Réglages caméra (panneau) ----------
+const curIncl = document.getElementById('incl'), curDist = document.getElementById('dist');
+function majReglages() {
+  curIncl.value = cam.inclinaison; curDist.value = cam.distance;
+  document.getElementById('vIncl').textContent = Math.round(cam.inclinaison);
+  document.getElementById('vDist').textContent = cam.distance;
+}
+curIncl.addEventListener('input', () => { cam.inclinaison = Number(curIncl.value); majReglages(); });
+curDist.addEventListener('input', () => { cam.distance = Number(curDist.value); majReglages(); });
+majReglages();
+
+// ---------- Boucle ----------
+const obstaclesCamera = [];
+const rayon = new THREE.Raycaster();
+const horloge = new THREE.Clock();
+const infos = document.getElementById('infos');
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap);
+
+function boucle() {
+  const dt = Math.min(horloge.getDelta(), 0.05);
+  fps += ((dt > 0 ? 1 / dt : 60) - fps) * 0.05;
+
+  const k = lireClavier();
+  const ix = k.x || entree.x, iy = k.y || entree.y;
+  const course = k.course || entree.course;
+  const c = THREE.MathUtils.degToRad(cam.cap);
+  const avant = { x: Math.sin(c), z: -Math.cos(c) }, droite = { x: Math.cos(c), z: Math.sin(c) };
+  let dx = avant.x * iy + droite.x * ix, dz = avant.z * iy + droite.z * ix;
+  const m = Math.hypot(dx, dz);
+  if (m > 1) { dx /= m; dz /= m; }
+
+  if (m > 0.01) {
+    const v = (course ? VITESSE_COURSE : VITESSE_MARCHE) * dt;
+    const pas = Math.max(1, Math.ceil(v * Math.min(m, 1) / 0.15)); // sous-pas : ne pas traverser un mur
+    for (let s = 0; s < pas; s++) {
+      joueur.position.x += dx * v / pas;
+      joueur.position.z += dz * v / pas;
+      resoudreCollisions(joueur.position);
+    }
+    const cible = Math.atan2(-dx, -dz);
+    let diff = cible - capJoueur;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    capJoueur += diff * Math.min(1, 12 * dt);
+    joueur.rotation.y = capJoueur;
+  }
+
+  // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
+  const i = THREE.MathUtils.degToRad(cam.inclinaison);
+  const versCam = new THREE.Vector3(-Math.sin(c) * Math.cos(i), Math.sin(i), Math.cos(c) * Math.cos(i));
+  const pivot = joueur.position.clone().add(new THREE.Vector3(0, cam.visee, 0));
+  let d = cam.distance;
+  if (obstaclesCamera.length) {
+    rayon.set(pivot, versCam);
+    rayon.far = cam.distance;
+    const h = rayon.intersectObjects(obstaclesCamera, false)[0];
+    if (h) d = Math.max(h.distance - 0.3, 0.6);
+  }
+  camera.position.copy(pivot).addScaledVector(versCam, d);
+  camera.lookAt(pivot);
+
+  const p = joueur.position;
+  const lat = LAT0 + (-p.z) / M_LAT, lon = LON0 + p.x / M_LON;
+  infos.textContent =
+    'Prototype Lumumba : blockout OSM, hauteurs 6 m (APPROXIMATE)\n' +
+    'Personnage temporaire (pas la mascotte)\n' +
+    `est ${p.x.toFixed(1)} m, nord ${(-p.z).toFixed(1)} m\n` +
+    `≈ ${lat.toFixed(6)}, ${lon.toFixed(6)} (APPROXIMATE)\n` +
+    `${Math.round(fps)} images/s`;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(boucle);
+}
+
+new GLTFLoader().load(GLB, gltf => {
+  const racine = gltf.scene;
+  let nbVis = 0, nbCol = 0;
+  racine.traverse(o => {
+    if (!o.isMesh) return;
+    if (o.name.startsWith('COL_')) {
+      o.visible = false;
+      extraireMurs(o);
+      if (o.name === 'COL_BATIMENTS') obstaclesCamera.push(o);
+      nbCol++;
+    } else {
+      // Le sol est à y = 0 et certaines routes aussi : on recule le sol pour éviter le scintillement.
+      if (o.name.startsWith('VIS_TERRAIN')) {
+        o.material.polygonOffset = true;
+        o.material.polygonOffsetFactor = 2;
+        o.material.polygonOffsetUnits = 2;
+      }
+      if (o.name.startsWith('VIS_ROUTES_SECONDAIRES')) {
+        o.material.polygonOffset = true;
+        o.material.polygonOffsetFactor = 1;
+        o.material.polygonOffsetUnits = 1;
+      }
+      nbVis++;
+    }
+  });
+  scene.add(racine);
+  window.GMC = { scene, camera, joueur, cam, murs }; // inspection depuis la console du navigateur
+  racine.updateMatrixWorld(true);
+  console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
+  document.getElementById('chargement').remove();
+  boucle();
+}, undefined, err => {
+  document.getElementById('chargement').textContent =
+    'Impossible de charger le quartier (' + GLB + '). Ouvrir la page via un serveur local, pas en double-cliquant le fichier.';
+  console.error(err);
+});

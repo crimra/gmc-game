@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>GAME GMC : prototype Lumumba</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fb8dc; font-family: system-ui, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  #infos { position: fixed; top: 8px; left: 8px; padding: 6px 10px; background: rgba(0,0,0,.45); color: #fff;
+           font-size: 12px; line-height: 1.4; border-radius: 6px; pointer-events: none; white-space: pre; }
+  #osm { position: fixed; right: 8px; bottom: 6px; color: #fff; font-size: 11px; text-shadow: 0 0 3px #000; }
+  #osm a { color: #fff; }
+  #chargement { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+                background: #8fb8dc; color: #fff; font-size: 16px; text-align: center; padding: 20px; }
+  .joy { position: fixed; border-radius: 50%; pointer-events: none; display: none; }
+  #joyBase { border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
+  #joyBouton { background: rgba(255,255,255,.75); }
+  #reglages { position: fixed; top: 8px; right: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px;
+              border-radius: 6px; padding: 6px 10px; }
+  #reglages summary { cursor: pointer; }
+  #reglages label { display: block; margin-top: 6px; }
+  #reglages input { width: 140px; vertical-align: middle; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="chargement">Chargement du quartier Lumumba…</div>
+<div id="infos"></div>
+<details id="reglages">
+  <summary>Réglages caméra</summary>
+  <label>Inclinaison <span id="vIncl"></span>°<br><input id="incl" type="range" min="5" max="70" step="1"></label>
+  <label>Distance <span id="vDist"></span> m<br><input id="dist" type="range" min="3" max="20" step="0.5"></label>
+</details>
+<div id="osm">Données cartographiques © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)</div>
+<div id="joyBase" class="joy"></div>
+<div id="joyBouton" class="joy"></div>
+<script type="module" src="jeu.js"></script>
+</body>
+</html>

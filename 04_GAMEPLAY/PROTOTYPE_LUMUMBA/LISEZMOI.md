@@ -1,5 +1,7 @@
 # Prototype jouable Lumumba (T27)
 
+> **ABANDONNÉ le 2026-12-19** : le jeu doit tourner dans le navigateur, le moteur retenu est Three.js. Voir `04_GAMEPLAY/PROTOTYPE_WEB/` (T28). Ce paquet Unity est conservé pour l'historique, il n'a jamais été compilé.
+
 But : se promener dans le blockout réel de Lumumba sur téléphone pour juger l'échelle, la lisibilité et la caméra **avant** de modéliser quoi que ce soit.
 
 Statut : **code écrit le 2026-12-19 sans Unity disponible sur la machine de l'assistant. Jamais compilé ni testé.** Les erreurs de compilation sont possibles : les signaler avec le message exact de la console Unity.

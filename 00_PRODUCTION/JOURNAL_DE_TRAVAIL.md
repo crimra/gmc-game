@@ -98,3 +98,11 @@
 - Mode d'emploi et liste de vérification : `04_GAMEPLAY/PROTOTYPE_LUMUMBA/LISEZMOI.md`. `.gitignore` complété pour le futur projet `04_GAMEPLAY/UNITY_GMC`.
 - Aperçu sans Unity : `09_TOOLS/BLENDER/apercu_camera_prototype.py` rend dans Blender la vue de la caméra du prototype (mêmes réglages, évitement des bâtiments approché par un rayon). 7 images dans `00_PRODUCTION/REPORTS/APERCU_PROTOTYPE/` (4 vues au point de départ, 2 vues sur la route, 1 vue aérienne). `lumumba_unity_prep.blend` lu sans modification.
 - Constat : le centre de la gare tombait dans le bâtiment, le personnage apparaissait contre le mur. Point de départ par défaut déplacé à (52,7 ; 3,8), milieu de la route principale la plus proche. L'inclinaison de caméra de 35° masque l'horizon : à régler pendant le test (ARTISTIC).
+
+## 2026-12-19, passage au web : Three.js, T28 (Claude Code, application)
+
+- Rappel du responsable : le jeu doit tourner dans le navigateur, téléphone en priorité. Choix : Three.js (Unity abandonné, T27 conservé pour l'historique). Décisions ajoutées dans `DECISIONS.md`.
+- `09_TOOLS/BLENDER/export_lumumba_web.py` : export `.glb` (556 Ko) dans `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/`. Correction en cours de route : les couleurs du blockout étaient seulement des couleurs d'affichage Blender, elles sont recopiées dans les matériaux à l'export (source non modifiée).
+- `04_GAMEPLAY/PROTOTYPE_WEB/` : prototype Three.js (personnage temporaire, caméra 25° et 9 m réglables, joystick tactile, collisions 2D tirées des pieds de murs `COL_*`, mention OSM).
+- Vérifié dans le navigateur intégré (ordinateur) : chargement, 60 images/s, marche 4 m/s et course 7 m/s mesurées, arrêt contre la gare, arrêt au mur invisible ouest (x = -299,7). Corrigé : sol surexposé (éclairage) et scintillement routes/sol. **Non fait : test sur téléphone** (il faut mettre la page en ligne).
+- Note : le lanceur de serveur de l'application n'a pas le droit de lire le dossier Documents (macOS) ; serveur lancé depuis le terminal, `.claude/launch.json` s'y connecte.

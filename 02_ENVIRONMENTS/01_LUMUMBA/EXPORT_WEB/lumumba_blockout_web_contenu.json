@@ -1,0 +1,76 @@
+{
+  "source": "02_ENVIRONMENTS/01_LUMUMBA/EXPORT_UNITY/lumumba_unity_prep.blend",
+  "source_sha256": "1c18ec506ff66a1ee5dbadc81a361b8f00601a676c8f7a01353fdcc84e99b91a",
+  "glb": "02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb",
+  "glb_octets": 568768,
+  "axes_threejs": "x = est, y = haut, z = sud (nord = -z), mètres, origine = point de référence de la gare",
+  "licence": "Géométrie dérivée d'OpenStreetMap, © les contributeurs d'OpenStreetMap, ODbL 1.0",
+  "objets": [
+    {
+      "nom": "COL_BATIMENTS",
+      "triangles": 5220
+    },
+    {
+      "nom": "COL_LIMITES_EMPRISE",
+      "triangles": 48
+    },
+    {
+      "nom": "COL_SOL",
+      "triangles": 2
+    },
+    {
+      "nom": "VIS_BATIMENTS_GENERIQUES",
+      "triangles": 4944
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_307300297_Gare_de_Pointe-Noire",
+      "triangles": 12
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644753390_CFCO",
+      "triangles": 44
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644754759_Yes_Club",
+      "triangles": 20
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644755453_MTN",
+      "triangles": 80
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644756705_Préfecture",
+      "triangles": 28
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644757125_Grande_Poste",
+      "triangles": 20
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644758621_LCB_BANK",
+      "triangles": 12
+    },
+    {
+      "nom": "VIS_BAT_NOMME_way_644759453_Chambre_de_Commerce,_d'industr",
+      "triangles": 60
+    },
+    {
+      "nom": "VIS_RAIL",
+      "triangles": 86
+    },
+    {
+      "nom": "VIS_ROUTES_PRINCIPALES",
+      "triangles": 84
+    },
+    {
+      "nom": "VIS_ROUTES_SECONDAIRES",
+      "triangles": 204
+    },
+    {
+      "nom": "VIS_TERRAIN",
+      "triangles": 2
+    }
+  ],
+  "total_triangles_visuel": 5596,
+  "total_triangles_collision": 5270
+}
