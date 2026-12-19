@@ -14,6 +14,14 @@ Mascotte GMC : éléphant super-héros (masque, cape, short verts, débardeur ja
 
 Constat au contrôle visuel : fidèle à la planche (visage, masque, cape, chaussures). Le texte « GMC » de l'écusson est flou. Le dos de la cape et des oreilles est déduit de la vue de dos.
 
-Dans le jeu : mis à 1,2 m de haut, animé par code (rebond, dandinement, respiration). Pas de squelette : un vrai cycle de marche demandera un rig (Meshy rigging ou Blender).
+## Version avec squelette et marche (utilisée par le jeu)
+
+| Fichier | `MODELE_3D/mascotte_gmc_meshy_rig_marche.glb` |
+|---|---|
+| Origine | Higgsfield, Meshy « 3D Rigging » sur le modèle ci-dessus, tâche `da3b1adc-6c06-4027-9b92-9ef7d79f1b2e`, 8 crédits, coût accepté par le responsable |
+| Contenu | squelette humanoïde de 24 os, animation « Casual_Walk » (4,2 s), plus une sphère d'aide `Icosphere` (retirée par le jeu) |
+| Contrôle | rendu Blender de 4 images du cycle : jambes alternées, trompe et oreilles non déformées |
+
+Dans le jeu : 1,2 m de haut ; l'avancée du bassin de l'animation est neutralisée ; cadence des pas réglée sur la vitesse (`CADENCE` dans `jeu.js`, `ARTISTIC`), léger glissement des pieds en course.
 
 Pistes : alléger la texture (1024 px) pour le téléphone ; refaire l'écusson avec le logo officiel.

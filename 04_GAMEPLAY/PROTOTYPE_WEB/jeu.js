@@ -1,12 +1,12 @@
 // GAME GMC, prototype web Lumumba (T28). Three.js 0.160.0.
-// Héros : mascotte GMC (modèle généré, sans squelette, animation simple par code). Valeurs ARTISTIC : à régler au test.
+// Héros : mascotte GMC (modèle généré, squelette et cycle de marche Meshy). Valeurs ARTISTIC : à régler au test.
 // Repère Three.js du blockout : x = est, y = haut, z = sud (nord = -z), mètres.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
-const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy.glb';
+const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche.glb';
 
 // Repère local documenté (APPROXIMATE), identique à 09_TOOLS/GIS/clip_project_local.py.
 const LAT0 = -4.8011346, LON0 = 11.8399049;
@@ -66,11 +66,18 @@ joueur.add(corps, nez);
 joueur.position.set(DEPART.est, 0, -DEPART.nord);
 scene.add(joueur);
 
-// Mascotte : mise à l'échelle HAUTEUR, pieds à y = 0, face vers -z local (le modèle regarde +z).
+// Mascotte : modèle avec squelette et cycle de marche (Meshy). Mise à l'échelle HAUTEUR, pieds à y = 0,
+// face vers -z local (le modèle regarde +z). Le déplacement du bassin contenu dans l'animation est retiré :
+// c'est le code du jeu qui avance le personnage.
 const pivotMascotte = new THREE.Group();
-let mascotte = null, phasePas = 0;
+let mascotte = null, melangeur = null, marche = null, phaseRepos = 0;
+// Cadence des pas (ARTISTIC) : le cycle mesuré avance d'environ 0,6 m/s à vitesse 1. Le jouer à la vitesse
+// exacte du jeu (4 à 7 m/s) donnerait des jambes floues : on accélère moins, au prix d'un léger glissement.
+const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 4.5;
 new GLTFLoader().load(GLB_MASCOTTE, g => {
   const m = g.scene;
+  m.getObjectByName('Icosphere')?.removeFromParent(); // aide technique livrée avec le rig, à ne pas afficher
+  m.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
   const boite = new THREE.Box3().setFromObject(m);
   const taille = boite.getSize(new THREE.Vector3());
   const e = HAUTEUR / taille.y;
@@ -81,20 +88,34 @@ new GLTFLoader().load(GLB_MASCOTTE, g => {
   joueur.remove(corps, nez);
   joueur.add(pivotMascotte);
   mascotte = m;
-  console.log('[GMC] mascotte chargée');
+
+  const clip = g.animations[0];
+  if (clip) {
+    const piste = clip.tracks.find(t => /Hips\.position$/.test(t.name));
+    if (piste) {
+      // Avancée du bassin neutralisée (x et z constants) : c'est le jeu qui déplace le personnage.
+      const v = piste.values, n = v.length / 3;
+      for (let i = 0; i < n; i++) { v[i * 3] = v[0]; v[i * 3 + 2] = v[2]; }
+    }
+    melangeur = new THREE.AnimationMixer(m);
+    marche = melangeur.clipAction(clip);
+    marche.play();
+    marche.setEffectiveWeight(0);
+  }
+  console.log(`[GMC] mascotte chargée, animation : ${clip ? clip.name : 'aucune'}`);
 }, undefined, err => console.error('[GMC] mascotte non chargée, capsule conservée', err));
 
 function animerMascotte(dt, vitesse) {
   if (!mascotte) return;
-  if (vitesse > 0.01) phasePas += dt * (6 + vitesse * 1.6);
-  const amp = Math.min(vitesse / VITESSE_COURSE, 1);
-  pivotMascotte.position.y = Math.abs(Math.sin(phasePas)) * 0.08 * amp;   // rebond à chaque pas
-  pivotMascotte.rotation.z = Math.sin(phasePas) * 0.12 * amp;             // dandinement
-  pivotMascotte.rotation.x = -0.12 * amp;                                 // penché en avant
-  if (vitesse <= 0.01) {                                                  // respiration à l'arrêt
-    phasePas += dt * 2;
-    pivotMascotte.scale.y = 1 + Math.sin(phasePas) * 0.015;
-  } else pivotMascotte.scale.y = 1;
+  if (marche) {
+    const cible = vitesse > 0.01 ? 1 : 0;
+    const poids = marche.getEffectiveWeight();
+    marche.setEffectiveWeight(poids + (cible - poids) * Math.min(1, dt * 10));
+    marche.timeScale = vitesse > 0.01 ? THREE.MathUtils.clamp(vitesse / CADENCE, CADENCE_MIN, CADENCE_MAX) : 1;
+    melangeur.update(dt);
+  }
+  phaseRepos += dt * 2; // respiration légère à l'arrêt
+  pivotMascotte.scale.y = vitesse > 0.01 ? 1 : 1 + Math.sin(phaseRepos) * 0.012;
 }
 
 // ---------- Collisions 2D : pieds de murs extraits des maillages COL_* ----------
@@ -331,7 +352,7 @@ new GLTFLoader().load(GLB, gltf => {
     }
   });
   scene.add(racine);
-  window.GMC = { scene, camera, joueur, cam, murs }; // inspection depuis la console du navigateur
+  window.GMC = { scene, camera, joueur, cam, murs, get marche() { return marche; } }; // inspection depuis la console du navigateur
   racine.updateMatrixWorld(true);
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
   document.getElementById('chargement').remove();

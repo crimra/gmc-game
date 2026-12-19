@@ -14,6 +14,11 @@ Statut : **BROUILLON à valider** (2026-12-19). Sources : decks de campagne sOme
 | Héros | La mascotte éléphant GMC (planche de personnage existante en 2D) |
 | Modèle 3D de la mascotte | Génération image vers 3D (Higgsfield, Meshy), modèle seul sans squelette |
 | Dépôt public | Accepté : le code du jeu peut être public |
+| Ouverture des niveaux | **Un niveau par jour** (dates à fournir) |
+| Score | **Points cumulés dans le navigateur du joueur** (pas de serveur), avec **partage de chaque niveau** |
+| Gaufrettes | TURBO, CROCOO, CROUSTY |
+| Biscuits sandwich | JOCKER, GOOOL |
+| Biscuits secs | DÉLICE, GALETTY |
 
 Écarts avec les decks, désormais tranchés : le deck « LIGNE » prévoyait 7 niveaux (un par gamme), le deck de concept 5 niveaux (un par jour), avec un garçon comme héros. Le responsable retient 3 niveaux et la mascotte.
 
@@ -34,9 +39,9 @@ Barème repris du deck de concept : biscuit +50, vrai indice +300, mission +200,
 
 ## Points à trancher
 
-- [ ] Quelles gammes dans chaque famille (biscuits secs, gaufrettes, sandwich) ? Non documenté : à fournir par GMC ou le responsable.
-- [ ] Ouverture des niveaux : un par jour (dates ?) ou les trois tout de suite ?
-- [ ] Classement et lots : score local seulement, ou classement en ligne (nécessite un serveur et des règles de concours validées par GMC) ?
+- [x] Gammes par famille : fournies le 2026-12-19 (orthographe à confirmer : « Joker » écrit par le responsable, « JOCKER » dans les documents).
+- [ ] Dates d'ouverture des 3 niveaux, et ordre des familles.
+- [ ] Vérification des scores : un score gardé dans le navigateur peut être modifié par un joueur averti ; à prévoir si des lots en dépendent.
 - [ ] Partage : WhatsApp (numéro officiel GMC inconnu), Facebook, ou lien simple ?
 - [ ] Où se trouvent les objets dans Lumumba : lieux réels à choisir (gare, rues), positions `ARTISTIC`.
 - [ ] Packshots officiels des biscuits pour les objets à ramasser.
