@@ -80,7 +80,7 @@ Ensuite :
 ## 7. Règles de traçabilité à respecter
 
 - Toute tâche commencée ou terminée : mettre à jour `TACHES.md` (état, date) **et** ajouter une entrée datée dans `JOURNAL_DE_TRAVAIL.md`.
-- Le projet est sous **Git** (dépôt local, branche `main`, depuis le 2026-12-19). Après chaque tâche terminée : `git add -A` puis un commit dont le message cite l'identifiant de tâche (ex. « T14 : hauteurs réelles »). `gh/` et les photos `.jpg/.heic/.png` de `01_REFERENCES/PHOTOS/` sont exclus (voir `.gitignore`).
+- Le projet est sous **Git** (dépôt local, branche `main`, depuis le 2026-12-19). Après chaque tâche terminée : `git add -A` puis un commit dont le message cite l'identifiant de tâche (ex. « T14 : hauteurs réelles »). `gh/` et les photos `.jpg/.heic/.png` de `01_REFERENCES/PHOTOS/` sont exclus (voir `.gitignore`). Dépôt distant public : https://github.com/crimra/gmc-game, envoi par `git push` (SSH, compte `crimra`, alias `github-crimra`). Ne jamais y publier les fichiers de la campagne de Noël (`TRACABILITE_JEU_RETROUVE_LE_25.md`, `test-jeu.html`), exclus par `.gitignore`.
 - Toute décision : nouvelle ligne dans `DECISIONS.md`, sans effacer les anciennes (on écrit qu'une ligne en remplace une autre).
 - Toute donnée externe : dossier daté dans `01_REFERENCES/`, fichier brut non modifié en lecture seule, SHA-256, `SOURCE.md` (source, date, licence, limites).
 - Statuts `VERIFIED` / `APPROXIMATE` / `ARTISTIC` sur toute géométrie ou mesure.

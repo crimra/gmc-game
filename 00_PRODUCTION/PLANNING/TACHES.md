@@ -37,7 +37,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 |---|---|---|---|---|---|
 | T16 | Choisir le moteur (Unity recommandé, non décidé) | FAIT : Unity (décision du responsable) | | `DECISIONS.md` | 2026-12-19 |
 | T17 | Prévoir l'attribution OSM / ODbL dans les crédits du jeu | FAIT : textes proposés (démarrage, crédits, store) d'après les règles OSMF consultées le 2026-12-19 | | note dans `06_UI_UX/` | `06_UI_UX/ATTRIBUTION_OSM.md`
-| T18 | Mettre le projet sous Git (versionnage des scripts et documents) | FAIT : dépôt Git local, branche main, `gh/` exclu | | dépôt local | `.gitignore`, dépôt `.git`
+| T18 | Mettre le projet sous Git (versionnage des scripts et documents) | FAIT : dépôt Git local, branche main, `gh/` exclu ; publié sur GitHub `crimra/gmc-game` (public, SSH via alias `github-crimra`) le 2026-12-19 | | dépôt local | `.gitignore`, dépôt `.git`
 | T25 | Validation juridique ODbL avant publication (géométrie du jeu : œuvre produite ou base dérivée ?) | À FAIRE avant sortie | T17 | avis dans `06_UI_UX/ATTRIBUTION_OSM.md` | |
 | T26 | Intégrer les mentions OSM dans l'interface Unity (démarrage, crédits, À propos) | BLOQUÉ (interface non commencée) | T17 | écrans Unity | |
 
