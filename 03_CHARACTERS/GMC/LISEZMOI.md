@@ -26,6 +26,6 @@ Dans le jeu : 1,2 m de haut ; l'avancée du bassin de l'animation est neutralis�
 
 Pistes : alléger la texture (1024 px) pour le téléphone ; refaire l'écusson avec le logo officiel.
 
-## Trompe abaissée (version actuelle du jeu)
+## Trompe réorientée (version actuelle du jeu)
 
-`MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb`, produit par `09_TOOLS/BLENDER/ajuster_trompe_mascotte.py` (relançable, refuse d'écraser sans `--force`) à partir de la version avec squelette, qui n'est pas modifiée. Demande du responsable le 2026-12-19 : trompe plus basse et plus naturelle. La trompe n'a pas d'os : 255 sommets pliés vers le bas, 75° au bout (trompe orientée vers le bas, 2e demande), flexion progressive depuis la base ; normales d'origine conservées et tournées. Squelette et marche inchangés. Valeurs `ARTISTIC`.
+`MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb`, produit par `09_TOOLS/BLENDER/ajuster_trompe_mascotte.py` (relançable, refuse d'écraser sans `--force`) à partir de la version avec squelette, qui n'est pas modifiée. Le modèle généré avait une trompe droite tendue vers l'avant. Demande du responsable le 2026-12-19 : suivre l'orientation et la forme de la planche et de `gh/Mascotte.jpeg` (trompe courbée sur le côté gauche du personnage, bout relevé). Réglages retenus : courbure sur le côté 55°, relevée de 35°, longueur x0,85, flexion progressive depuis la base, normales d'origine conservées. Essais écartés : vers le bas (32° puis 75°), et côté 70° (la trompe rentrait dans la joue). Squelette et marche inchangés. Valeurs `ARTISTIC`.

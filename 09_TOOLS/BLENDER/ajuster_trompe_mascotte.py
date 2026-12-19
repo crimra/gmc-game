@@ -1,4 +1,4 @@
-"""Abaisse la trompe de la mascotte GMC (modèle Meshy avec squelette), sans toucher au squelette ni à l'animation.
+"""Réoriente la trompe de la mascotte GMC (modèle Meshy avec squelette), sans toucher au squelette ni à l'animation.
 
 La trompe n'a pas d'os : on plie les sommets situés devant le visage autour d'un pivot placé à sa base,
 avec un angle qui croît le long de la trompe (courbe naturelle). Valeurs ARTISTIC.
@@ -36,7 +36,11 @@ def lisser(a, b, x):
 
 def main():
     args = argparse.ArgumentParser()
-    args.add_argument("--angle", type=float, default=75.0, help="angle de flexion au bout, en degrés")
+    args.add_argument("--angle", type=float, default=-35.0,
+                      help="flexion verticale au bout, en degrés (positif = vers le bas, négatif = vers le haut)")
+    args.add_argument("--lacet", type=float, default=55.0,
+                      help="courbure sur le côté au bout, en degrés (positif = côté gauche du personnage, comme la planche)")
+    args.add_argument("--longueur", type=float, default=0.85, help="facteur de longueur de la trompe (1 = inchangée)")
     args.add_argument("--force", action="store_true", help="remplacer la sortie si elle existe")
     a = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
@@ -71,8 +75,11 @@ def main():
         poids = lisser(Y_BASE, Y_PLEIN, w.y)
         if poids <= 0:
             continue
-        rot = Matrix.Rotation(math.radians(a.angle) * poids, 4, "X")
-        v.co = Mi @ (PIVOT + rot @ (w - PIVOT))
+        rot = (Matrix.Rotation(math.radians(a.lacet) * poids, 4, "Z")
+               @ Matrix.Rotation(math.radians(a.angle) * poids, 4, "X"))
+        d = w - PIVOT
+        d.y *= 1 + (a.longueur - 1) * poids          # raccourcir vers le bout
+        v.co = Mi @ (PIVOT + rot @ d)
         rot_sommet[v.index] = Mi.to_3x3() @ rot.to_3x3() @ M.to_3x3()
         n += 1
     if n == 0:
@@ -87,7 +94,7 @@ def main():
 
     bpy.ops.export_scene.gltf(filepath=str(SORTIE), export_format="GLB", export_animations=True,
                               export_skins=True, export_yup=True)
-    print(f"OK : {n} sommets pliés de {a.angle:.0f}° au bout, écrit {SORTIE}")
+    print(f"OK : {n} sommets, flexion {a.angle:.0f}°, côté {a.lacet:.0f}°, longueur x{a.longueur}, écrit {SORTIE}")
 
 
 main()
