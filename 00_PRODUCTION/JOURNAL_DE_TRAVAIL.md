@@ -166,3 +166,15 @@
 
 - Le responsable a déployé le dépôt sur Vercel : 404 NOT_FOUND à la racine. Cause : aucun `index.html` à la racine, le jeu est dans `04_GAMEPLAY/PROTOTYPE_WEB/`.
 - Ajout d'un `index.html` racine qui redirige vers le jeu. Fichiers chargés par le jeu vérifiés présents dans le dépôt.
+
+## 2026-12-19, quartier vivant, vrais biscuits, manettes : T39 (Claude Code, application)
+
+- Demande : passants (PNJ) et éléments qui interagissent, vrais biscuits à partir des photos fournies (paquets et biscuits hors paquet), décor plus humain, et une manette pour la caméra à la place du panneau Réglages caméra.
+- Modèles : Quaternius CC0 récupérés sur Poly Pizza (liens directs ; les pages itch.io n'en ont pas). 7 personnages (2 000 à 2 800 triangles, 11 animations), 4 voitures (3 000 triangles). Sources dans `assets/LISEZMOI.md`.
+- Passants : marchent de case en case dans la zone praticable en évitant la chaussée, discutent par deux, certains assis sur un tabouret ; peau et vêtements recolorés ; ils applaudissent et lancent une phrase quand la mascotte passe, applaudissent quand elle ramasse un biscuit ; on ne les traverse pas.
+- Voitures : suivent l'axe des rues OSM (voie de droite), phares allumés, freinent et klaxonnent si la mascotte est devant, la repoussent.
+- Biscuits : photos réelles en sprite flottant avec halo ; Joker = paquet (pas de photo hors paquet) ; JOCKER corrigé en JOKER d'après les paquets.
+- Manettes fixes : verte « Marcher » à gauche, jaune « Caméra » à droite, + et - pour la distance ; souris et molette sur ordinateur.
+- Corrigé pendant le test : taille des passants (boîte des maillages animés fausse, mesure par le squelette), bulles trop grandes, personne assise dans le vide, passants trop sombres au crépuscule.
+- Vérifié : 60 fps, jour 3 complet (Tonton animé, image du biscuit offert), scores de test effacés.
+

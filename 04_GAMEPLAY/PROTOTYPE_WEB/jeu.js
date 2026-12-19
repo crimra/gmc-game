@@ -11,6 +11,7 @@ import { creerReperes } from './reperes.js';
 import { creerNoel } from './noel.js';
 import { creerCarte } from './carte.js';
 import { chargerIcones } from './icones.js';
+import { creerPnj } from './pnj.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -192,60 +193,52 @@ function resoudreCollisions(p) {
   }
 }
 
-// ---------- Contrôles : joystick (moitié gauche), regard (moitié droite), clavier ----------
+// ---------- Contrôles (T39) : deux manettes fixes et visibles ----------
+// Gauche : déplacer la mascotte. Droite : tourner et incliner la caméra. Boutons + et - : distance.
+// Ordinateur : clavier (ZQSD ou flèches) pour marcher, glisser la souris sur la scène pour la caméra.
 const entree = { x: 0, y: 0, course: false };
-const doigts = { joy: null, regard: null };
-const joyBase = document.getElementById('joyBase'), joyBouton = document.getElementById('joyBouton');
-let origine = { x: 0, y: 0 }, dernierRegard = { x: 0, y: 0 };
+const camStick = { x: 0, y: 0 };
 const touches = new Set();
+const VITESSE_CAP = 110, VITESSE_INCL = 45; // degrés par seconde, manette caméra à fond
 
-function rayonJoy() { return Math.min(window.innerWidth, window.innerHeight) * 0.13; }
-
-function placer(el, x, y, r) {
-  el.style.display = 'block';
-  el.style.width = el.style.height = (2 * r) + 'px';
-  el.style.left = (x - r) + 'px';
-  el.style.top = (y - r) + 'px';
+function manette(id, sortie, avecCourse) {
+  const base = document.getElementById(id), tete = base.querySelector('.tete');
+  let doigt = null;
+  const lire = e => {
+    const r = base.getBoundingClientRect(), R = r.width / 2;
+    let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
+    const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+    sortie.x = dx; sortie.y = -dy;
+    if (avecCourse) sortie.course = m >= 0.92;
+    tete.style.transform = `translate(${dx * R * 0.55}px, ${dy * R * 0.55}px)`;
+  };
+  base.addEventListener('pointerdown', e => { doigt = e.pointerId; base.setPointerCapture(doigt); base.classList.add('actif'); lire(e); e.preventDefault(); });
+  base.addEventListener('pointermove', e => { if (e.pointerId === doigt) lire(e); });
+  const fin = e => {
+    if (e.pointerId !== doigt) return;
+    doigt = null; sortie.x = sortie.y = 0; if (avecCourse) sortie.course = false;
+    tete.style.transform = ''; base.classList.remove('actif');
+  };
+  base.addEventListener('pointerup', fin); base.addEventListener('pointercancel', fin);
 }
+manette('stickMarche', entree, true);
+manette('stickCam', camStick, false);
+const zoom = d => { cam.distance = Math.max(4, Math.min(16, cam.distance + d)); };
+document.getElementById('zoomPlus').addEventListener('click', () => zoom(-1.5));
+document.getElementById('zoomMoins').addEventListener('click', () => zoom(1.5));
 
+// souris (ordinateur uniquement) : glisser sur la scène pour tourner la caméra, molette pour la distance
 const canvas = renderer.domElement;
-canvas.addEventListener('pointerdown', e => {
-  if (doigts.joy === null && e.clientX < window.innerWidth / 2) {
-    doigts.joy = e.pointerId;
-    origine = { x: e.clientX, y: e.clientY };
-    placer(joyBase, origine.x, origine.y, rayonJoy());
-    placer(joyBouton, origine.x, origine.y, rayonJoy() * 0.4);
-  } else if (doigts.regard === null) {
-    doigts.regard = e.pointerId;
-    dernierRegard = { x: e.clientX, y: e.clientY };
-  }
-  canvas.setPointerCapture(e.pointerId);
-});
+let souris = null;
+canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { souris = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); } });
 canvas.addEventListener('pointermove', e => {
-  if (e.pointerId === doigts.joy) {
-    const r = rayonJoy();
-    let dx = (e.clientX - origine.x) / r, dy = (e.clientY - origine.y) / r;
-    const m = Math.hypot(dx, dy);
-    entree.course = m >= 0.9;
-    if (m > 1) { dx /= m; dy /= m; }
-    entree.x = dx; entree.y = -dy;
-    placer(joyBouton, origine.x + dx * r, origine.y + dy * r, r * 0.4);
-  } else if (e.pointerId === doigts.regard) {
-    cam.cap += (e.clientX - dernierRegard.x) * cam.sensibilite;
-    cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison + (e.clientY - dernierRegard.y) * cam.sensibilite));
-    dernierRegard = { x: e.clientX, y: e.clientY };
-    majReglages();
-  }
+  if (!souris || e.pointerType !== 'mouse') return;
+  cam.cap += (e.clientX - souris.x) * cam.sensibilite;
+  cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison + (e.clientY - souris.y) * cam.sensibilite));
+  souris = { x: e.clientX, y: e.clientY };
 });
-function relacher(e) {
-  if (e.pointerId === doigts.joy) {
-    doigts.joy = null; entree.x = entree.y = 0; entree.course = false;
-    joyBase.style.display = joyBouton.style.display = 'none';
-  }
-  if (e.pointerId === doigts.regard) doigts.regard = null;
-}
-canvas.addEventListener('pointerup', relacher);
-canvas.addEventListener('pointercancel', relacher);
+canvas.addEventListener('pointerup', () => { souris = null; });
+canvas.addEventListener('wheel', e => { zoom(Math.sign(e.deltaY)); e.preventDefault(); }, { passive: false });
 window.addEventListener('keydown', e => touches.add(e.code));
 window.addEventListener('keyup', e => touches.delete(e.code));
 window.addEventListener('blur', () => touches.clear());
@@ -258,24 +251,14 @@ function lireClavier() {
   if (touches.has('KeyA') || touches.has('ArrowLeft')) x -= 1; // KeyA = touche Q sur AZERTY
   return { x, y, course: touches.has('ShiftLeft') || touches.has('ShiftRight') };
 }
-
-// ---------- Réglages caméra (panneau) ----------
-const curIncl = document.getElementById('incl'), curDist = document.getElementById('dist');
-function majReglages() {
-  curIncl.value = cam.inclinaison; curDist.value = cam.distance;
-  document.getElementById('vIncl').textContent = Math.round(cam.inclinaison);
-  document.getElementById('vDist').textContent = cam.distance;
-}
-curIncl.addEventListener('input', () => { cam.inclinaison = Number(curIncl.value); majReglages(); });
-curDist.addEventListener('input', () => { cam.distance = Number(curDist.value); majReglages(); });
-majReglages();
+const commandes = document.getElementById('commandes');
 
 // ---------- Boucle ----------
 const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null;
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
 if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
 
 function boucle() {
@@ -286,6 +269,10 @@ function boucle() {
   const libre = !jeu || !jeu.enPause; // pas de déplacement sur les écrans de menu et de fin
   const ix = libre ? (k.x || entree.x) : 0, iy = libre ? (k.y || entree.y) : 0;
   const course = k.course || entree.course;
+  // manette caméra : vitesse proportionnelle à l'inclinaison de la manette
+  cam.cap += camStick.x * VITESSE_CAP * dt;
+  cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison - camStick.y * VITESSE_INCL * dt));
+  commandes.classList.toggle('cache', !libre);
   const c = THREE.MathUtils.degToRad(cam.cap);
   const avant = { x: Math.sin(c), z: -Math.cos(c) }, droite = { x: Math.cos(c), z: Math.sin(c) };
   let dx = avant.x * iy + droite.x * ix, dz = avant.z * iy + droite.z * ix;
@@ -308,6 +295,7 @@ function boucle() {
   }
   animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * Math.min(m, 1) : 0);
 
+  if (pnj) pnj.maj(dt, joueur);
   if (jeu) jeu.maj(dt);
   if (decor) decor.maj(joueur.position);
   if (reperes) reperes.maj(dt, joueur.position);
@@ -384,8 +372,12 @@ new GLTFLoader().load(GLB, async gltf => {
   try {
     noel = creerNoel({ scene, renderer, decor, gare, ajouterMur: indexerSegment });
   } catch (e) { console.error('[GMC] ambiance de Noël non chargée', e); }
+  try {
+    pnj = await creerPnj({ scene, murs, depart: joueur.position.clone(), surRoute: decor.surRoute, camera });
+    window.GMC.pnj = pnj;
+  } catch (e) { console.error('[GMC] passants et voitures non chargés', e); }
   jeu = creerJeu({
-    scene, joueur, murs,
+    scene, joueur, murs, pnj, modeles: pnj ? { tonton: pnj.fabriquerTonton } : {},
     replacer: () => { // retour au départ au début de chaque niveau
       joueur.position.set(DEPART.est, 0, -DEPART.nord);
       capJoueur = THREE.MathUtils.degToRad(DEPART.cap);

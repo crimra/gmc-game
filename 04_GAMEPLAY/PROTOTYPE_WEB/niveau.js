@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
+import { GAMMES, urlPaquet, textureBiscuit, prechargerBiscuits } from './produits.js';
 
 // ---------- Histoire et configuration ----------
 // Ordre et dates d'ouverture : À CONFIRMER. ouverture null = ouvert (test).
@@ -26,7 +27,7 @@ export const NIVEAUX = [
     fin: [dit(MASCOTTE, '« À VENDRE : le 25 décembre. Contacter Tonton. » Tonton a vendu Noël ?! Voilà déjà le « 2 ».')],
   },
   {
-    jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOCKER', 'GOOOL'], couleur: 0x8a5a2b,
+    jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'], couleur: 0x8a5a2b,
     fragment: '5', graine: 252, ouverture: null, tempsLimite: 150, objet: 'page',
     objectif: 'Trouve ce que Tonton a perdu',
     intro: [
@@ -45,7 +46,7 @@ export const NIVEAUX = [
       dit(MASCOTTE, 'Je ramasse des biscuits secs et je le rattrape. Il faut lui parler avec le cœur… et un biscuit.'),
     ],
     fin: [
-      dit(MASCOTTE, 'Tonton… Noël, c\'est aussi le bonheur qu\'on partage. Tiens, goûte.'),
+      { ...dit(MASCOTTE, 'Tonton… Noël, c\'est aussi le bonheur qu\'on partage. Tiens, goûte.'), img: 'biscuit' },
       dit(TONTON, '… Hmm. C\'est bon, ça. Bon. D\'accord, je remets le 25 à sa place.'),
       dit(FLASH, 'Dernière minute : le 25 décembre est de retour dans tous les calendriers !'),
       dit(TONTON, 'Mais celui qui me demande un iPhone, je supprime aussi le 1er janvier !'),
@@ -91,7 +92,7 @@ function ecrireSauvegarde(s) { try { localStorage.setItem(CLE_SAUVEGARDE, JSON.s
 const totalCumule = s => Object.values(s.niveaux).reduce((t, n) => t + (n.meilleur || 0), 0);
 
 // ---------- Zone praticable : remplissage depuis le départ, les murs bloquent ----------
-function zonePraticable(murs, depart) {
+export function zonePraticable(murs, depart) {
   const PAS = 2, N = Math.ceil(RAYON_ZONE / PAS);
   const grille = new Map(), C = 8;
   for (const s of murs) {
@@ -176,14 +177,23 @@ function texteSprite(texte) {
   s.scale.set(0.7, 0.7, 1);
   return s;
 }
-function creerBiscuit(couleur) {
+// Biscuit à ramasser : la vraie photo du produit (fournie par GMC), toujours face à la caméra, qui flotte.
+function creerBiscuit(texture, paquet) {
   const g = new THREE.Group();
-  const disque = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 24),
-    new THREE.MeshStandardMaterial({ color: couleur, roughness: 0.8, emissive: couleur, emissiveIntensity: 0.25 }));
-  disque.rotation.x = Math.PI / 2;
-  disque.position.y = 0.9;
-  g.add(disque, faisceau(0xfbb717));
-  g.userData.anime = (t) => { disque.rotation.z = t * 2; };
+  const largeur = paquet ? 1.4 : 1.1, r = texture.userData.ratio || 1;
+  const photo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, alphaTest: 0.05 }));
+  photo.scale.set(largeur, largeur / r, 1);
+  photo.position.y = 1.0;
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.55, 32),
+    new THREE.MeshBasicMaterial({ color: 0xfbb717, transparent: true, opacity: 0.55, depthWrite: false }));
+  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.05;
+  g.add(photo, halo, faisceau(0xfbb717));
+  const phase = Math.random() * 6;
+  g.userData.anime = (t) => {
+    photo.position.y = 1.0 + Math.sin(t * 2.2 + phase) * 0.12;
+    photo.material.rotation = Math.sin(t * 1.3 + phase) * 0.18;
+    halo.scale.setScalar(1 + Math.sin(t * 3 + phase) * 0.12);
+  };
   return g;
 }
 function creerCaisse() {
@@ -252,12 +262,16 @@ function creerTonton(modele) { // jour 3 : Tonton (modèle généré à venir ; 
 
 // ---------- Interface ----------
 const $ = id => document.getElementById(id);
-function toast(texte, duree = 2600) {
+function toast(texte, duree = 2600, image = null) {
   const t = $('toast');
-  t.textContent = texte; t.classList.add('visible');
+  t.textContent = texte;
+  if (image) t.insertAdjacentHTML('afterbegin', `<img class="vignette" src="${image}" alt="">`);
+  t.classList.add('visible');
   clearTimeout(toast.minuteur);
   toast.minuteur = setTimeout(() => t.classList.remove('visible'), duree);
 }
+const urlBiscuitDe = g => 'assets/produits/' + GAMMES[g].biscuit;
+const paquetsDe = n => n.gammes.flatMap(g => GAMMES[g].paquets).map(urlPaquet);
 const formatTemps = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function ouvert(n) { return !n.ouverture || new Date() >= new Date(n.ouverture); }
 
@@ -271,6 +285,7 @@ function jouerScene(lignes) {
       $('sceneOrateur').textContent = l.qui;
       $('sceneOrateur').className = 'orateur contour ' + (l.classe || '');
       $('sceneTexte').textContent = l.texte;
+      $('sceneImage').innerHTML = l.img ? `<img src="${l.img}" alt="">` : '';
     };
     const suivant = () => {
       i++;
@@ -285,7 +300,7 @@ function jouerScene(lignes) {
 }
 
 // ---------- Jeu ----------
-export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
+export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = null }) {
   const depart = joueur.position.clone();
   const cases = zonePraticable(murs, depart);
   console.log(`[GMC] zone praticable : ${cases.length} cases de 2 m autour du départ`);
@@ -307,6 +322,8 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
   async function demarrer(index) {
     vider();
     const n = NIVEAUX[index], alea = aleatoire(n.graine);
+    let textures = [];
+    try { textures = await prechargerBiscuits(n.gammes); } catch (e) { console.error('[GMC]', e); }
     const nb = NB_BISCUITS + NB_FAUSSES_PISTES + 1;
     const places = choisirPositions(cases, depart, nb, alea);
     if (places.length < nb) console.warn('[GMC] pas assez de places libres', places.length);
@@ -315,14 +332,17 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
     const [placeCible, ...reste] = places;
     const placesCaisses = reste.slice(0, NB_FAUSSES_PISTES), placesBiscuits = reste.slice(NB_FAUSSES_PISTES);
     const textes = [...FAUSSES_PISTES].sort(() => alea() - 0.5);
-    const objetCible = n.objet === 'affiche' ? creerAffiche() : n.objet === 'page' ? creerPage() : creerTonton(modeles.tonton);
+    const tonton = n.objet === 'tonton' && modeles.tonton ? modeles.tonton() : null;
+    const objetCible = n.objet === 'affiche' ? creerAffiche() : n.objet === 'page' ? creerPage() : creerTonton(tonton?.objet);
     objetCible.position.set(placeCible.x, 0, placeCible.z); scene.add(objetCible);
     etat = {
       index, n, score: 0, temps: 0, fini: false, faussesPistes: 0, ramasses: 0,
-      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0 },
+      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, anim: tonton },
       biscuits: placesBiscuits.map((p, i) => {
-        const objet = creerBiscuit(n.couleur); objet.position.set(p.x, 0, p.z); scene.add(objet);
-        return { objet, gamme: n.gammes[i % n.gammes.length], pris: false };
+        const k = i % n.gammes.length, gamme = n.gammes[k];
+        const objet = textures[k] ? creerBiscuit(textures[k], GAMMES[gamme].paquet) : creerCaisse();
+        objet.position.set(p.x, 0, p.z); scene.add(objet);
+        return { objet, gamme, pris: false };
       }),
       caisses: placesCaisses.map((p, i) => {
         const objet = creerCaisse(); objet.position.set(p.x, 0, p.z); scene.add(objet);
@@ -370,7 +390,8 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
     etat.bonus = bonus;
     etat.score += POINTS.objet + POINTS.mission + bonus;
     majHud();
-    await jouerScene(etat.n.fin);
+    const dernier = etat.biscuits.filter(b => b.pris).pop();
+    await jouerScene(etat.n.fin.map(l => l.img === 'biscuit' ? { ...l, img: dernier ? urlBiscuitDe(dernier.gamme) : null } : l));
     const s = lireSauvegarde();
     const precedent = s.niveaux[etat.index + 1] || {};
     const record = !precedent.meilleur || etat.score > precedent.meilleur;
@@ -407,6 +428,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
     $('ecranContenu').innerHTML = `
       <h1 class="contour">${finale ? 'Noël est sauvé !' : `Morceau retrouvé : « ${e.n.fragment} »`}</h1>
       ${finale ? '<div class="grand25 contour">25</div><p class="grand contour">DÉCEMBRE</p>' : `<p class="grand contour">${morceaux(s).join(' · ')}</p>`}
+      <div class="paquets">${paquetsDe(e.n).map(u => `<img src="${u}" alt="">`).join('')}</div>
       <p class="grand contour">${e.score} points${record ? ' · record !' : ''}</p>
       <p>Temps ${formatTemps(e.temps)} · bonus de vitesse ${e.bonus} · biscuits ${e.ramasses}/${e.biscuits.length} · fausses pistes ${e.faussesPistes}</p>
       <p>Total sur ce téléphone : <b>${total} points</b></p>
@@ -450,6 +472,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
         return `<button class="carte" data-i="${i}" ${ok ? '' : 'disabled'}>
           <span class="pastille contour">${ico(icone)}</span>
           <b>Jour ${n.jour} · ${n.titre}</b><span>${n.famille} : ${n.gammes.join(', ')}</span>
+          <span class="mini-paquets">${paquetsDe(n).slice(0, 4).map(u => `<img src="${u}" alt="">`).join('')}</span>
           <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : (n.ouverture ? 'Ouvert' : 'Date à fixer (ouvert pour le test)')) : `Ouvre le ${new Date(n.ouverture).toLocaleDateString('fr-FR')}`}</span>
         </button>`;
       }).join('')}</div>
@@ -481,7 +504,8 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
     const dx = c.suivante.x - o.position.x, dz = c.suivante.z - o.position.z, d = Math.hypot(dx, dz);
     const pas = Math.min(d, (fuite ? TONTON_FUITE : TONTON_MARCHE) * dt);
     if (d > 1e-3) { o.position.x += dx / d * pas; o.position.z += dz / d * pas; o.rotation.y = Math.atan2(dx, dz); }
-    o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;
+    if (c.anim) c.anim.maj(dt, fuite ? 'course' : 'marche');
+    else o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;
   }
 
   let horloge = 0;
@@ -499,7 +523,9 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {} }) {
       if (b.pris || Math.hypot(b.objet.position.x - p.x, b.objet.position.z - p.z) > DIST_RAMASSER) continue;
       b.pris = true; scene.remove(b.objet);
       etat.ramasses++; etat.score += POINTS.biscuit;
-      toast(`+${POINTS.biscuit} · ${b.gamme}`, 1200);
+      const paquets = GAMMES[b.gamme].paquets;
+      toast(`+${POINTS.biscuit} · ${b.gamme}`, 1400, urlPaquet(paquets[etat.ramasses % paquets.length]));
+      pnj?.reagir?.('biscuit', p);
     }
     caisseProche = null;
     for (const c of etat.caisses) if (!c.fouillee && Math.hypot(c.objet.position.x - p.x, c.objet.position.z - p.z) <= DIST_FOUILLER) caisseProche = c;

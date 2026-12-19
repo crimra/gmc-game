@@ -73,7 +73,7 @@
   .carte { display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; text-align: left; padding: 8px 10px; cursor: pointer;
            border: 3px solid var(--brun); border-radius: 5px; background: linear-gradient(#ffffff, #f4e6c4); color: var(--brun);
            box-shadow: inset 0 -4px 0 rgba(120,80,20,.15), 0 4px 0 rgba(0,0,0,.3); font-size: 14px; }
-  .carte .pastille { grid-row: span 3; display: flex; align-items: center; justify-content: center; border: 3px solid var(--brun);
+  .carte .pastille { grid-row: span 4; display: flex; align-items: center; justify-content: center; border: 3px solid var(--brun);
                      border-radius: 5px; background: linear-gradient(#ffd85a, #f2a600); color: #fff; }
   .carte .pastille .ico { width: 26px; height: 26px; }
   .carte b { font-size: 17px; color: var(--vert); font-weight: normal; }
@@ -94,6 +94,31 @@
   #scene .suite { text-align: right; font-size: 14px; color: var(--vert); margin-top: 6px; }
   #objectif { position: fixed; top: 52px; left: 8px; max-width: calc(100vw - 160px); padding: 5px 10px; font-size: 14px; z-index: 5;
               pointer-events: none; }
+
+  /* Manettes (T39) */
+  #commandes .stick { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); width: 128px; height: 128px; border-radius: 50%;
+    background: radial-gradient(rgba(255,255,255,.10), rgba(0,0,0,.30)); border: 4px solid rgba(42,28,16,.75);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), 0 5px 0 rgba(0,0,0,.3); touch-action: none; z-index: 7; }
+  #stickMarche { left: 18px; } #stickCam { right: 18px; }
+  #commandes .tete { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+    border: 3px solid var(--brun); display: flex; align-items: center; justify-content: center; pointer-events: none;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.2), 0 4px 0 rgba(0,0,0,.35); }
+  #stickMarche .tete { background: linear-gradient(#3fae55, #1E7332); }
+  #stickCam .tete { background: linear-gradient(#ffd85a, #f2a600); }
+  #commandes .stick.actif { border-color: #fff8e6; }
+  #commandes .etiquette { font-size: 11px; color: #fff; text-shadow: 1px 1px 0 var(--brun), -1px -1px 0 var(--brun), 1px -1px 0 var(--brun), -1px 1px 0 var(--brun); }
+  #zooms { position: fixed; right: 156px; bottom: calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; z-index: 7; }
+  .btn.mini { width: 44px; height: 44px; padding: 0; font-size: 24px; }
+  #boutonFouiller { bottom: calc(170px + env(safe-area-inset-bottom)) !important; }
+  #toast { display: flex; align-items: center; gap: 10px; }
+  #toast .vignette { height: 46px; max-width: 110px; object-fit: contain; }
+  #scene .corps { display: flex; gap: 12px; align-items: center; }
+  #sceneImage img { width: 96px; height: 80px; object-fit: contain; }
+  #sceneImage:empty { display: none; }
+  .paquets { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+  .paquets img { height: 54px; max-width: 30%; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+  .mini-paquets { display: flex; gap: 4px; margin-top: 2px; }
+  .mini-paquets img { height: 26px; max-width: 70px; object-fit: contain; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -116,15 +141,13 @@
 <button id="boutonFouiller" class="btn vert cache">Fouiller</button>
 <div id="ecran" class="cache"><div id="ecranContenu" class="panneau"></div></div>
 <div id="scene" class="cache"><div class="dialogue panneau"><div class="orateur contour" id="sceneOrateur"></div>
-  <div class="texte" id="sceneTexte"></div><div class="suite">Touche pour continuer</div></div></div>
-<details id="reglages">
-  <summary>Réglages caméra</summary>
-  <label>Inclinaison <span id="vIncl"></span>°<br><input id="incl" type="range" min="5" max="70" step="1"></label>
-  <label>Distance <span id="vDist"></span> m<br><input id="dist" type="range" min="3" max="20" step="0.5"></label>
-</details>
+  <div class="corps"><div id="sceneImage"></div><div class="texte" id="sceneTexte"></div></div><div class="suite">Touche pour continuer</div></div></div>
+<div id="commandes" class="cache">
+  <div id="stickMarche" class="stick"><div class="tete"><span class="etiquette">Marcher</span></div></div>
+  <div id="stickCam" class="stick"><div class="tete"><span class="etiquette">Caméra</span></div></div>
+  <div id="zooms"><button id="zoomPlus" class="btn mini">+</button><button id="zoomMoins" class="btn mini">-</button></div>
+</div>
 <div id="osm">Données cartographiques © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)</div>
-<div id="joyBase" class="joy"></div>
-<div id="joyBouton" class="joy"></div>
 <script type="module" src="jeu.js"></script>
 <canvas id="miniCarte" class="cache" title="Ouvrir la carte (M)"></canvas>
 <div id="grandeCarte" class="cache">

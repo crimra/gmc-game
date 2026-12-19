@@ -18,6 +18,8 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | `reperes.js` | Enseignes et épingles des lieux nommés d'OSM (T35) |
 | `carte.js` | Carte indicative (T36) : mini-carte et carte complète |
 | `icones.js` | Icônes Phosphor et police Lilita One (T37) |
+| `pnj.js` | Passants, voitures, Tonton animé (T39) |
+| `produits.js` | Photos des biscuits et paquets GMC (T39) |
 | `assets/` | `polices/` Lilita One (licence OFL) et `icones/` Phosphor pleines (licence MIT) |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
@@ -120,4 +122,9 @@ Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ART
 
 - Le dépôt est publié tel quel (site statique, sans compilation). Le `index.html` à la racine du dépôt redirige vers `04_GAMEPLAY/PROTOTYPE_WEB/index.html`.
 - Les fichiers chargés par le jeu (`02_ENVIRONMENTS/.../*.glb`, GeoJSON, POI, mascotte) sont dans le dépôt ; Three.js vient du CDN jsDelivr.
+
+## Quartier vivant et commandes (T39)
+
+- Manette verte à gauche : marcher (à fond = courir). Manette jaune à droite : tourner et incliner la caméra. Boutons + et - : distance. Ordinateur : ZQSD ou flèches, souris pour la caméra, molette pour la distance.
+- Passants et voitures : `pnj.js` (nombres en tête de fichier). Ressources et licences : `assets/LISEZMOI.md`.
 
