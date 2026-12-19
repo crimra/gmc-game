@@ -3,22 +3,23 @@
 // Position et nom : VERIFIED (OSM, non relevés sur le terrain). Apparence des enseignes : ARTISTIC, sans logo de marque.
 
 import * as THREE from 'three';
+import { POLICE, preparerImage, imageIcone } from './icones.js';
 
 const FICHIER = '../../02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_poi_2026-12-19_local_m.json';
 
 // Catégorie : pictogramme, libellé, couleur du panneau (couleurs neutres, pas celles des marques).
 export const CATEGORIES = {
-  boulangerie:    { icone: '🥐', libelle: 'Boulangerie', fond: '#c8742c' },
-  restaurant:     { icone: '🍽️', libelle: 'Restaurant', fond: '#b4472f' },
-  hotel:          { icone: '🏨', libelle: 'Hôtel', fond: '#1f7a78' },
-  banque:         { icone: '🏦', libelle: 'Banque', fond: '#24508f' },
-  police:         { icone: '🚓', libelle: 'Police', fond: '#2b3f73' },
-  ecole:          { icone: '🏫', libelle: 'École', fond: '#6b4fa0' },
-  poste:          { icone: '✉️', libelle: 'Poste', fond: '#3c6e8f' },
-  administration: { icone: '🏛️', libelle: 'Administration', fond: '#1e6b3a' },
-  entreprise:     { icone: '🏢', libelle: 'Entreprise', fond: '#4b5560' },
-  boutique:       { icone: '🛍️', libelle: 'Boutique', fond: '#a03d75' },
-  lieu:           { icone: '📍', libelle: '', fond: '#5a4a3a' },
+  boulangerie:    { icone: 'bread', libelle: 'Boulangerie', fond: '#c8742c' },
+  restaurant:     { icone: 'fork-knife', libelle: 'Restaurant', fond: '#b4472f' },
+  hotel:          { icone: 'bed', libelle: 'Hôtel', fond: '#1f7a78' },
+  banque:         { icone: 'bank', libelle: 'Banque', fond: '#24508f' },
+  police:         { icone: 'police-car', libelle: 'Police', fond: '#2b3f73' },
+  ecole:          { icone: 'graduation-cap', libelle: 'École', fond: '#6b4fa0' },
+  poste:          { icone: 'envelope-simple', libelle: 'Poste', fond: '#3c6e8f' },
+  administration: { icone: 'flag-banner', libelle: 'Administration', fond: '#1e6b3a' },
+  entreprise:     { icone: 'buildings', libelle: 'Entreprise', fond: '#4b5560' },
+  boutique:       { icone: 'shopping-bag', libelle: 'Boutique', fond: '#a03d75' },
+  lieu:           { icone: 'map-pin', libelle: '', fond: '#5a4a3a' },
 };
 
 function texteEnseigne(p) {
@@ -26,15 +27,16 @@ function texteEnseigne(p) {
   const nom = p.nom.length > 34 ? p.nom.slice(0, 32) + '…' : p.nom;
   const c = document.createElement('canvas'), g = c.getContext('2d');
   const H = 128;
-  g.font = 'bold 64px "Helvetica Neue", Arial, sans-serif';
+  g.font = `60px ${POLICE}`;
   const l = Math.ceil(Math.max(320, g.measureText(nom.toUpperCase()).width + 150));
   c.width = l; c.height = H;
   g.fillStyle = cat.fond; g.fillRect(0, 0, l, H);
-  g.strokeStyle = '#fbf3e0'; g.lineWidth = 6; g.strokeRect(6, 6, l - 12, H - 12);
-  g.font = '64px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-  g.textBaseline = 'middle'; g.fillText(cat.icone, 22, H / 2 + 4);
-  g.fillStyle = '#fbf3e0'; g.font = 'bold 64px "Helvetica Neue", Arial, sans-serif';
-  g.fillText(nom.toUpperCase(), 112, H / 2 + 4);
+  g.strokeStyle = '#2a1c10'; g.lineWidth = 10; g.strokeRect(5, 5, l - 10, H - 10);       // cadre sombre épais
+  g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.strokeRect(14, 14, l - 28, H - 28); // biseau clair
+  const im = imageIcone(cat.icone); if (im) g.drawImage(im, 24, 24, 80, 80);
+  g.font = `60px ${POLICE}`; g.textBaseline = 'middle';
+  g.lineWidth = 10; g.strokeStyle = '#2a1c10'; g.lineJoin = 'round'; g.strokeText(nom.toUpperCase(), 116, H / 2 + 4);
+  g.fillStyle = '#fff8e7'; g.fillText(nom.toUpperCase(), 116, H / 2 + 4);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return { t, ratio: l / H };
 }
@@ -45,14 +47,14 @@ function textureEpingle(p) { // pastille ronde vue de loin, au-dessus du lieu
   const g = c.getContext('2d');
   g.fillStyle = cat.fond; g.beginPath(); g.arc(64, 60, 54, 0, 7); g.fill();
   g.beginPath(); g.moveTo(30, 100); g.lineTo(98, 100); g.lineTo(64, 156); g.fill();
-  g.strokeStyle = '#fbf3e0'; g.lineWidth = 6; g.beginPath(); g.arc(64, 60, 50, 0, 7); g.stroke();
-  g.font = '58px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(cat.icone, 64, 64);
+  g.strokeStyle = '#2a1c10'; g.lineWidth = 7; g.beginPath(); g.arc(64, 60, 51, 0, 7); g.stroke();
+  const im = imageIcone(cat.icone); if (im) g.drawImage(im, 34, 30, 60, 60);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 export async function creerReperes({ scene, murs, surRoute, surBatiment }) {
   const donnees = await (await fetch(FICHIER)).json();
+  await Promise.all(Object.values(CATEGORIES).map(c => preparerImage(c.icone)));
   const reperes = [], P = new THREE.Vector2(), A = new THREE.Vector2(), B = new THREE.Vector2();
   let surFacade = 0, totems = 0;
   for (const p of donnees.poi) {

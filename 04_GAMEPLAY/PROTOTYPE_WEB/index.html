@@ -22,41 +22,78 @@
   #reglages label { display: block; margin-top: 6px; }
   #reglages input { width: 140px; vertical-align: middle; }
   .cache { display: none !important; }
-  /* Charte GMC : vert, jaune, beige, blanc. Pas de rouge. */
-  #hud { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
-         background: rgba(30,115,50,.92); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 14px;
-         font-weight: 600; pointer-events: none; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 160px); margin-left: -68px; }
-  #miniCarte { position: fixed; top: 8px; right: 8px; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.35);
-               cursor: pointer; z-index: 6; touch-action: none; }
-  #grandeCarte { position: fixed; inset: 0; background: rgba(20,30,22,.82); z-index: 20; display: flex;
-                 flex-direction: column; align-items: center; justify-content: center; padding: 10px; gap: 8px; }
-  #carteCanvas { width: min(96vw, 82vh); height: min(96vw, 82vh); border-radius: 14px; border: 3px solid #1E7332; background: #e4d6b8; }
-  #grandeCarte .legende { color: #fff8e7; font: 13px sans-serif; text-align: center; max-width: 96vw; }
-  #fermerCarte { background: #FBB717; color: #1E7332; border: 0; border-radius: 22px; padding: 10px 26px; font: bold 16px sans-serif; cursor: pointer; }
-  #hudJauge { width: 70px; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
-  #jauge { height: 100%; width: 0; background: #fbb717; transition: width .3s; }
-  #toast { position: fixed; left: 50%; bottom: 22%; transform: translateX(-50%); max-width: min(90vw, 460px);
-           background: #fff8e7; color: #1e3d24; border: 2px solid #fbb717; border-radius: 12px; padding: 10px 14px;
-           font-size: 15px; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  /* ---------- Style « jeu mobile » (T37) : police Lilita One, cadres épais, boutons en relief. Charte GMC. ---------- */
+  @font-face { font-family: "Lilita One"; src: url("assets/polices/LilitaOne-Regular.ttf") format("truetype"); font-display: swap; }
+  :root { --vert: #1E7332; --vertF: #0f4a1f; --or: #FBB717; --orF: #c98600; --beige: #fff3d6; --brun: #2a1c10; }
+  body, button { font-family: "Lilita One", "Arial Black", sans-serif; }
+  .ico { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+  .ico svg { width: 100%; height: 100%; }
+  .contour { color: #fff; text-shadow: 2px 0 var(--brun), -2px 0 var(--brun), 0 2px var(--brun), 0 -2px var(--brun),
+             2px 2px var(--brun), -2px 2px var(--brun), 2px -2px var(--brun), -2px -2px var(--brun), 0 4px 0 var(--brun); }
+  .panneau { background: linear-gradient(#fff8e6, #f1dba8); border: 4px solid var(--brun); border-radius: 6px; color: var(--brun);
+             box-shadow: inset 0 3px 0 rgba(255,255,255,.8), inset 0 -6px 0 rgba(120,80,20,.18), 0 6px 0 rgba(0,0,0,.35); }
+  .btn { font-size: 19px; letter-spacing: .5px; padding: 11px 18px; border: 3px solid var(--brun); border-radius: 6px; cursor: pointer;
+         color: #fff; background: linear-gradient(#ffd85a, #f2a600); display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+         box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.18), 0 5px 0 var(--brun);
+         text-shadow: 1.5px 0 var(--brun), -1.5px 0 var(--brun), 0 1.5px var(--brun), 0 -1.5px var(--brun), 0 3px 0 var(--brun); }
+  .btn.vert { background: linear-gradient(#3fae55, #1E7332); }
+  .btn.gris { background: linear-gradient(#b9b2a3, #857c6c); }
+  .btn:active { transform: translateY(3px); box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.18), 0 2px 0 var(--brun); }
+  .btn:disabled { filter: grayscale(.8); opacity: .7; }
+
+  #hud { position: fixed; top: 8px; left: 8px; right: 148px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; z-index: 5; }
+  .plaque { background: linear-gradient(#3fae55, #1E7332); border: 3px solid var(--brun); border-radius: 5px; padding: 4px 10px;
+            font-size: 15px; box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 rgba(0,0,0,.35); }
+  .compteur { background: rgba(42,28,16,.82); border: 3px solid var(--brun); border-radius: 5px; padding: 3px 10px 3px 6px;
+              font-size: 18px; display: flex; gap: 6px; align-items: center; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+  .compteur .ico { color: var(--or); width: 22px; height: 22px; }
+  #hudChrono.urgent { background: rgba(150,40,20,.9); animation: pulse .6s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.08); } }
+  #miniCarte { position: fixed; top: 8px; right: 8px; cursor: pointer; z-index: 6; touch-action: none; box-shadow: 0 5px 0 rgba(0,0,0,.35); }
+  #grandeCarte { position: fixed; inset: 0; background: rgba(20,14,8,.78); z-index: 20; display: flex;
+                 flex-direction: column; align-items: center; justify-content: center; padding: 10px; gap: 10px; }
+  #carteCanvas { width: min(96vw, 80vh); height: min(96vw, 80vh); border: 5px solid var(--brun); border-radius: 4px;
+                 box-shadow: 0 0 0 3px var(--or), 0 8px 0 rgba(0,0,0,.4); background: #e4d6b8; }
+  #grandeCarte .legende { font-size: 14px; text-align: center; max-width: 96vw; }
+  #grandeCarte .legende small { font-family: system-ui, sans-serif; font-size: 11px; opacity: .85; }
+  #toast { position: fixed; left: 50%; bottom: 20%; transform: translateX(-50%); max-width: min(90vw, 460px); z-index: 8;
+           padding: 10px 16px; font-size: 17px; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
   #toast.visible { opacity: 1; }
-  #boutonFouiller { position: fixed; right: 7%; bottom: 14%; width: 96px; height: 96px; border-radius: 50%;
-                    border: 3px solid #fff; background: #fbb717; color: #1e3d24; font-size: 16px; font-weight: 700; }
-  #ecran { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
-           background: rgba(20,60,30,.55); }
-  #ecranContenu { background: #fff8e7; color: #1e3d24; border-radius: 16px; padding: 18px 20px; max-width: 440px;
-                  width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
-  #ecranContenu h1 { margin: 0 0 8px; color: #1e7332; font-size: 24px; }
-  #ecranContenu .grand { font-size: 26px; font-weight: 700; color: #1e7332; margin: 6px 0; }
+  #boutonFouiller { position: fixed; right: 6%; bottom: 13%; font-size: 20px; padding: 16px 20px; z-index: 7; }
+  #ecran { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 15;
+           background: radial-gradient(rgba(20,60,30,.45), rgba(10,20,12,.8)); }
+  #ecranContenu { padding: 18px 18px 14px; max-width: 440px; width: 100%; text-align: center; max-height: 92vh; overflow: auto; }
+  #ecranContenu h1 { margin: -40px auto 10px; display: inline-block; padding: 8px 22px; font-size: 26px; font-weight: normal;
+                     background: linear-gradient(#3fae55, #1E7332); border: 4px solid var(--brun); border-radius: 5px;
+                     box-shadow: inset 0 3px 0 rgba(255,255,255,.4), 0 5px 0 rgba(0,0,0,.35); }
+  #ecranContenu p { font-family: system-ui, sans-serif; font-size: 15px; margin: 8px 0; }
+  #ecranContenu .grand { font-family: "Lilita One", sans-serif; font-size: 30px; margin: 6px 0; }
   #ecranContenu .petit { font-size: 12px; opacity: .75; }
-  .niveaux { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-  .carte { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px;
-           border: 2px solid #1e7332; background: #fff; color: #1e3d24; font-size: 13px; }
-  .carte b { font-size: 15px; color: #1e7332; }
-  .carte:disabled { opacity: .5; }
-  .boutons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 4px; }
-  .boutons button { padding: 10px 14px; border-radius: 22px; border: 2px solid #1e7332; background: #fff; color: #1e7332;
-                    font-size: 15px; font-weight: 600; }
-  .boutons .principal { background: #1e7332; color: #fff; }
+  .niveaux { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .carte { display: grid; grid-template-columns: 46px 1fr; gap: 2px 10px; text-align: left; padding: 8px 10px; cursor: pointer;
+           border: 3px solid var(--brun); border-radius: 5px; background: linear-gradient(#ffffff, #f4e6c4); color: var(--brun);
+           box-shadow: inset 0 -4px 0 rgba(120,80,20,.15), 0 4px 0 rgba(0,0,0,.3); font-size: 14px; }
+  .carte .pastille { grid-row: span 3; display: flex; align-items: center; justify-content: center; border: 3px solid var(--brun);
+                     border-radius: 5px; background: linear-gradient(#ffd85a, #f2a600); color: #fff; }
+  .carte .pastille .ico { width: 26px; height: 26px; }
+  .carte b { font-size: 17px; color: var(--vert); font-weight: normal; }
+  .carte span { font-family: system-ui, sans-serif; font-size: 12px; }
+  .carte:disabled { filter: grayscale(.9); opacity: .6; }
+  .boutons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 6px; }
+  .grand25 { font-size: 92px; line-height: 1; margin: 4px 0; color: var(--or); }
+
+  /* Scènes de l'histoire : boîte de dialogue en bas de l'écran */
+  #scene { position: fixed; inset: 0; z-index: 18; display: flex; align-items: flex-end; justify-content: center; padding: 16px 12px 9vh;
+           background: linear-gradient(transparent 40%, rgba(10,8,4,.65)); cursor: pointer; }
+  #scene .dialogue { position: relative; max-width: 520px; width: 100%; padding: 26px 18px 14px; }
+  #scene .orateur { position: absolute; top: -20px; left: 14px; font-size: 18px; padding: 4px 14px; border: 3px solid var(--brun);
+                    border-radius: 5px; background: linear-gradient(#3fae55, #1E7332); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+  #scene .orateur.alerte { background: linear-gradient(#e2573a, #a8321c); }
+  #scene .orateur.tonton { background: linear-gradient(#8a5a2b, #5c3716); }
+  #scene .texte { font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.35; }
+  #scene .suite { text-align: right; font-size: 14px; color: var(--vert); margin-top: 6px; }
+  #objectif { position: fixed; top: 52px; left: 8px; max-width: calc(100vw - 160px); padding: 5px 10px; font-size: 14px; z-index: 5;
+              pointer-events: none; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -68,11 +105,18 @@
 <body>
 <div id="chargement">Chargement du quartier Lumumba…</div>
 <div id="infos" class="cache"></div>
-<div id="hud" class="cache"><span id="hudNiveau"></span><span id="hudScore"></span><span id="hudBiscuits"></span>
-  <span id="hudJauge"><span id="jauge" style="display:block"></span></span><span id="hudTemps"></span></div>
-<div id="toast"></div>
-<button id="boutonFouiller" class="cache">Fouiller</button>
-<div id="ecran" class="cache"><div id="ecranContenu"></div></div>
+<div id="hud" class="cache">
+  <div class="plaque contour" id="hudNiveau"></div>
+  <div class="compteur contour" id="hudChrono"><span id="icoChrono"></span><span id="hudTemps"></span></div>
+  <div class="compteur contour"><span id="icoBiscuit"></span><span id="hudBiscuits"></span></div>
+  <div class="compteur contour"><span id="icoScore"></span><span id="hudScore"></span></div>
+</div>
+<div id="objectif" class="panneau cache"></div>
+<div id="toast" class="panneau"></div>
+<button id="boutonFouiller" class="btn vert cache">Fouiller</button>
+<div id="ecran" class="cache"><div id="ecranContenu" class="panneau"></div></div>
+<div id="scene" class="cache"><div class="dialogue panneau"><div class="orateur contour" id="sceneOrateur"></div>
+  <div class="texte" id="sceneTexte"></div><div class="suite">Touche pour continuer</div></div></div>
 <details id="reglages">
   <summary>Réglages caméra</summary>
   <label>Inclinaison <span id="vIncl"></span>°<br><input id="incl" type="range" min="5" max="70" step="1"></label>
@@ -85,9 +129,9 @@
 <canvas id="miniCarte" class="cache" title="Ouvrir la carte (M)"></canvas>
 <div id="grandeCarte" class="cache">
   <canvas id="carteCanvas"></canvas>
-  <div class="legende">Carte indicative du quartier Lumumba · flèche verte : toi · 🟡 biscuits · « ? » caisses à fouiller<br>
-  Données cartographiques © les contributeurs d'OpenStreetMap (ODbL)</div>
-  <button id="fermerCarte">Fermer la carte</button>
+  <div class="legende contour">Carte du quartier Lumumba : flèche verte = toi, points jaunes = biscuits, « ? » = caisses<br>
+  <small>Données cartographiques © les contributeurs d'OpenStreetMap (ODbL)</small></div>
+  <button id="fermerCarte" class="btn">Fermer la carte</button>
 </div>
 </body>
 </html>

@@ -54,3 +54,21 @@ Pas de rouge (ancienne charte GMC). Palette : vert, jaune, beige, blanc. Les paq
 ## Mise en œuvre
 
 Première version jouable le 2026-12-19 : T31, `04_GAMEPLAY/PROTOTYPE_WEB/niveau.js` (détails dans le LISEZMOI du prototype).
+
+## Histoire du jeu (décisions du 2026-12-19, d'après le film du deck)
+
+Le film : les calendriers passent du 24 au 26 ; Tonton a volé la page du 25 pour échapper aux cadeaux ; des héros suivent les indices (affiche « 24, 26 », guirlandes rangées, page qui dépasse d'une poche) ; le plus jeune offre un biscuit GMC, Tonton remet la page. Règle du deck : le produit fait avancer l'histoire, le partage (pas la magie) change Tonton.
+
+| Niveau | Acte | Famille | Ce qu'on trouve |
+|---|---|---|---|
+| 1 | L'alerte : flash TV « 24 → 26 », voisins paniqués, témoignages | Gaufrettes | l'affiche « À vendre : le 25 décembre », morceau « 2 » |
+| 2 | Recherché : filature, guirlandes rangées, témoins, fausses pistes | Biscuits sandwich | la page qui dépassait de la poche de Tonton, morceau « 5 » |
+| 3 | Le coupable : Tonton coincé, il refuse, on lui offre un biscuit GMC | Biscuits secs | la page entière, le coffre de Tonton s'ouvre, le 25 revient partout |
+
+- **Version simplifiée retenue (oral, 2026-12-19)** : même règle chaque jour. Bulles d'histoire, on ramasse les biscuits, on trouve l'objet signalé par un faisceau (affiche, puis page), scène de fin. Au jour 3, on rattrape Tonton qui fuit ; sans biscuit il refuse, avec un biscuit il cède.
+- Abandonné car trop « casse-tête » : témoins à interroger, biscuit échangé contre un indice, lieux à chercher sur la carte. La carte reste une aide.
+- Compte à rebours (2 min 30, 3 min au jour 3), bonus de 5 points par seconde restante, 2 caisses « fausse piste » drôles par jour.
+- Tonton : modèle 3D à générer à partir d'une image fournie par le responsable (coût annoncé avant génération) ; silhouette provisoire en attendant.
+- Passants, voitures : packs libres CC0 (Quaternius, Kenney) autorisés, à intégrer.
+- Style : police Lilita One, icônes Phosphor pleines, aucun emoji, cadres épais et boutons en relief.
+- Textes (dialogues, humour) : brouillons à faire valider par GMC.

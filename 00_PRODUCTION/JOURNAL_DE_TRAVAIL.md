@@ -152,3 +152,13 @@
 - Demande du responsable : une carte indicative.
 - `carte.js` : mini-carte tournante en haut à droite et carte complète (nord en haut) dessinées depuis les données OSM du carré de 600 m, avec noms de rues, lieux OSM, joueur, biscuits et caisses. Ouverture au toucher ou touche M.
 - Vérifié dans le navigateur (ordinateur et format téléphone simulé 375 × 812). Non testé sur un vrai téléphone.
+
+## 2026-12-19, histoire simplifiée et style de l'interface : T37 (Claude Code, application)
+
+- Logique validée à l'oral par le responsable : simple et ludique. Chaque jour : 2 ou 3 bulles d'histoire, on ramasse les biscuits, on trouve l'objet signalé par un faisceau, petite scène de fin, morceau du 25. Jour 1 affiche « À vendre » (« 2 »), jour 2 page perdue (« 5 »), jour 3 Tonton à rattraper ; il refuse si on vient sans biscuit, il cède quand on lui en offre un.
+- Abandonnés : témoins à interroger, échange biscuit contre indice, recherche de lieux sur la carte (jugés trop « casse-tête »).
+- Compte à rebours (2 min 30, 3 min au jour 3) apprécié par le responsable : bonus de 5 points par seconde restante ; écran « Temps écoulé » sinon. 2 caisses « fausse piste » drôles par jour.
+- Style demandé : police Lilita One (Google Fonts, OFL, copie locale `assets/polices/`), icônes Phosphor version pleine (MIT, 23 SVG dans `assets/icones/`) à la place de tous les emojis (enseignes, carte, interface), plus de bulles très arrondies : cadres sombres épais, boutons en relief.
+- Packs Quaternius et Kenney (passants, voitures) autorisés mais pas encore téléchargés : ils sont distribués via itch.io / Patreon, sans lien direct.
+- Vérifié au navigateur : menu, scènes, ramassage, affiche, fin de jour 1, refus puis réussite avec Tonton, temps écoulé ; 61 fps ; scores de test effacés.
+

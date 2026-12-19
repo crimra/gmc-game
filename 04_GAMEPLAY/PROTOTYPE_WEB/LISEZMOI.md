@@ -17,6 +17,8 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | `noel.js` | Ambiance de Noël au crépuscule (T35), désactivable avec `?jour` |
 | `reperes.js` | Enseignes et épingles des lieux nommés d'OSM (T35) |
 | `carte.js` | Carte indicative (T36) : mini-carte et carte complète |
+| `icones.js` | Icônes Phosphor et police Lilita One (T37) |
+| `assets/` | `polices/` Lilita One (licence OFL) et `icones/` Phosphor pleines (licence MIT) |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -105,3 +107,12 @@ Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ART
 - Toucher la mini-carte (ou touche M) ouvre la carte complète du carré de 600 m, nord en haut : bâtiments, voies (principales en jaune), rail, gare, îlot du rond-point, noms des rues et des lieux OSM, position et orientation de la mascotte. Bouton « Fermer la carte ».
 - Fond dessiné dans le navigateur depuis `lumumba_carre600_2026-12-18_local_m.geojson` (OSM, ODbL, attribution sous la carte). Carte simplifiée, indicative.
 - Le chrono continue pendant que la carte est ouverte.
+
+## Histoire et style (T37)
+
+- Jour 1 « L'alerte » : trouver l'affiche « À vendre : le 25 décembre », morceau « 2 ».
+- Jour 2 « Recherché » : trouver la page perdue par Tonton, morceau « 5 ».
+- Jour 3 « Le coupable » : rattraper Tonton (il fuit quand on approche) avec au moins un biscuit ; il rend la page.
+- Compte à rebours, bonus de 5 points par seconde restante. Textes dans `NIVEAUX` (niveau.js), brouillons à valider par GMC.
+- Pas d'emoji : icônes Phosphor (MIT) et police Lilita One (OFL), copies locales dans `assets/`.
+

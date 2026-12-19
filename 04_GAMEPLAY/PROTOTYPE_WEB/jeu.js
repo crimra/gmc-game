@@ -10,6 +10,7 @@ import { creerDetails } from './details.js';
 import { creerReperes } from './reperes.js';
 import { creerNoel } from './noel.js';
 import { creerCarte } from './carte.js';
+import { chargerIcones } from './icones.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -341,6 +342,7 @@ function boucle() {
 }
 
 new GLTFLoader().load(GLB, async gltf => {
+  await chargerIcones(); // police Lilita One et icônes Phosphor avant toute interface
   const racine = gltf.scene;
   let nbVis = 0, nbCol = 0;
   racine.traverse(o => {

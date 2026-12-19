@@ -3,6 +3,14 @@
 // Carte simplifiée, sans échelle garantie au mètre près : indicative pour le joueur. Données © contributeurs OSM, ODbL.
 
 import { CATEGORIES } from './reperes.js';
+import { POLICE, imageIcone } from './icones.js';
+
+// pictogramme de lieu : carré de la couleur de la catégorie, cadre sombre, icône blanche
+function badge(g, x, y, t, cat) {
+  g.fillStyle = '#2a1c10'; g.fillRect(x - t / 2 - 1.5, y - t / 2 - 1.5, t + 3, t + 3);
+  g.fillStyle = cat.fond; g.fillRect(x - t / 2, y - t / 2, t, t);
+  const im = imageIcone(cat.icone); if (im) g.drawImage(im, x - t * 0.38, y - t * 0.38, t * 0.76, t * 0.76);
+}
 
 const GEOJSON = '../../02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson';
 const DEMI = 300, PX = 2;                    // fond : 2 px par mètre, 1200 x 1200 px
@@ -53,7 +61,7 @@ function dessinerFond(geo) {
     if (gare) {
       const cs = f.geometry.coordinates[0].slice(0, -1);
       const [u, v] = px(cs.reduce((a, p) => a + p[0], 0) / cs.length, cs.reduce((a, p) => a + p[1], 0) / cs.length);
-      g.fillStyle = '#fff'; g.font = `bold ${9 * PX}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff'; g.font = `${9 * PX}px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('GARE CFCO', u, v);
     }
   }
@@ -103,7 +111,7 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
   const pastille = (g, x, y, r, couleur, texte) => {
     g.fillStyle = couleur; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, r / 4); g.stroke();
-    if (texte) { g.fillStyle = '#fff'; g.font = `bold ${r * 1.3}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, x, y + 1); }
+    if (texte) { g.fillStyle = '#fff'; g.font = `${r * 1.3}px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, x, y + 1); }
   };
 
   function dessinerMini() {
@@ -111,7 +119,7 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const jx = joueur.position.x, jy = -joueur.position.z;
     const capRad = cam.cap * Math.PI / 180;
     mg.save(); mg.clearRect(0, 0, T, T);
-    mg.beginPath(); mg.arc(R, R, R - 2 * dpr, 0, 7); mg.clip();
+    mg.beginPath(); mg.rect(3 * dpr, 3 * dpr, T - 6 * dpr, T - 6 * dpr); mg.clip();
     mg.fillStyle = COULEURS.sol; mg.fillRect(0, 0, T, T);
     mg.translate(R, R); mg.rotate(-capRad);               // la direction de la caméra est en haut
     const k = ech / PX;
@@ -120,15 +128,15 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const pt = (x, y) => [(x - jx) * ech, -(y - jy) * ech];
     for (const [x, y] of o.b) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 4 * dpr, '#FBB717'); mg.restore(); }
     for (const [x, y] of o.c) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 6 * dpr, '#1E7332', '?'); mg.restore(); }
-    mg.font = `${11 * dpr}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; mg.textAlign = 'center'; mg.textBaseline = 'middle';
     for (const l of lieux) {
-      const [u, v] = pt(l.x, l.y); if (Math.hypot(u, v) > R) continue;
-      mg.save(); mg.translate(u, v); mg.rotate(capRad); mg.fillText((CATEGORIES[l.categorie] || CATEGORIES.lieu).icone, 0, 0); mg.restore();
+      const [u, v] = pt(l.x, l.y); if (Math.abs(u) > R || Math.abs(v) > R) continue;
+      mg.save(); mg.translate(u, v); mg.rotate(capRad); badge(mg, 0, 0, 13 * dpr, CATEGORIES[l.categorie] || CATEGORIES.lieu); mg.restore();
     }
     mg.restore();
     fleche(mg, R, R, cap - capRad, 9 * dpr);                // orientation réelle de la mascotte
     // anneau et nord
-    mg.strokeStyle = '#1E7332'; mg.lineWidth = 3 * dpr; mg.beginPath(); mg.arc(R, R, R - 2 * dpr, 0, 7); mg.stroke();
+    mg.strokeStyle = '#2a1c10'; mg.lineWidth = 6 * dpr; mg.strokeRect(3 * dpr, 3 * dpr, T - 6 * dpr, T - 6 * dpr);
+    mg.strokeStyle = '#FBB717'; mg.lineWidth = 2 * dpr; mg.strokeRect(6 * dpr, 6 * dpr, T - 12 * dpr, T - 12 * dpr);
     const nx = R + Math.sin(-capRad) * (R - 9 * dpr), ny = R - Math.cos(-capRad) * (R - 9 * dpr);
     pastille(mg, nx, ny, 7 * dpr, '#b4472f', 'N');
   }
@@ -143,14 +151,14 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     for (const r of rues) {
       const [u, v] = pt(r.x, r.y);
       gg.save(); gg.translate(u, v); gg.rotate(r.ang);
-      gg.font = `${r.principale ? 'bold ' : ''}${(r.principale ? 11 : 9) * dpr}px sans-serif`;
+      gg.font = `${(r.principale ? 11 : 9) * dpr}px ${POLICE}`;
       gg.lineWidth = 3 * dpr; gg.strokeStyle = 'rgba(255,255,255,0.85)'; gg.strokeText(r.nom, 0, 0);
       gg.fillStyle = '#5b5148'; gg.fillText(r.nom, 0, 0); gg.restore();
     }
     for (const l of lieux) {
       const [u, v] = pt(l.x, l.y), cat = CATEGORIES[l.categorie] || CATEGORIES.lieu;
-      gg.font = `${15 * dpr}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; gg.fillText(cat.icone, u, v);
-      gg.font = `bold ${9 * dpr}px sans-serif`; gg.lineWidth = 3 * dpr; gg.strokeStyle = 'rgba(255,255,255,0.9)';
+      badge(gg, u, v, 16 * dpr, cat);
+      gg.font = `${10 * dpr}px ${POLICE}`; gg.lineWidth = 3 * dpr; gg.strokeStyle = 'rgba(255,255,255,0.9)';
       gg.strokeText(l.nom, u, v + 13 * dpr); gg.fillStyle = COULEURS.texte; gg.fillText(l.nom, u, v + 13 * dpr);
     }
     const o = objets();
