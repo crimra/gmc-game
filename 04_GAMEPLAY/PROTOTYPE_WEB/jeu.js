@@ -9,6 +9,7 @@ import { creerDecor } from './decor.js';
 import { creerDetails } from './details.js';
 import { creerReperes } from './reperes.js';
 import { creerNoel } from './noel.js';
+import { creerCarte } from './carte.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -273,7 +274,7 @@ const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null;
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null;
 if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
 
 function boucle() {
@@ -310,6 +311,7 @@ function boucle() {
   if (decor) decor.maj(joueur.position);
   if (reperes) reperes.maj(dt, joueur.position);
   if (noel) noel.maj(dt);
+  if (carte) carte.maj(dt);
 
   // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
   const i = THREE.MathUtils.degToRad(cam.inclinaison);
@@ -390,6 +392,10 @@ new GLTFLoader().load(GLB, async gltf => {
     },
   });
   window.GMC.jeu = jeu;
+  try {
+    carte = await creerCarte({ joueur, cam, getJeu: () => jeu, reperes });
+    window.GMC.carte = carte;
+  } catch (e) { console.error('[GMC] carte non chargée', e); }
   boucle();
 }, undefined, err => {
   document.getElementById('chargement').textContent =

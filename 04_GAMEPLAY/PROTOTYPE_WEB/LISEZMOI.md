@@ -16,6 +16,7 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | `details.js` | Détails d'après les planches de concept (T34) : gare, rond-point, trottoirs, marquages, voitures, marché |
 | `noel.js` | Ambiance de Noël au crépuscule (T35), désactivable avec `?jour` |
 | `reperes.js` | Enseignes et épingles des lieux nommés d'OSM (T35) |
+| `carte.js` | Carte indicative (T36) : mini-carte et carte complète |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -97,3 +98,10 @@ Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ART
 - Guirlandes clignotantes entre lampadaires voisins (18 à 42 m), festons sur l'avant-toit et le pignon de la gare, sapin lumineux avec étoile dorée GMC sur le parvis (collision). Tout est ARTISTIC.
 - Repères : `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_poi_2026-12-19_local_m.json` (39 lieux OSM). Chaque lieu reçoit une enseigne avec pictogramme et nom, posée sur le mur le plus proche à moins de 16 m, sinon un totem ; une épingle flottante de taille constante le signale à moins de 140 m. Couleurs par catégorie, aucun logo de marque.
 - Pour ajouter une pâtisserie ou une boutique absente d'OSM : l'idéal est de la cartographier dans OpenStreetMap puis de relancer la requête et `poi_vers_local.py` ; sinon l'ajouter à la main dans le JSON avec `"statut": "APPROXIMATE (fourni par le responsable)"`.
+
+## Carte indicative (T36)
+
+- Mini-carte ronde en haut à droite pendant un niveau : 70 m autour de la mascotte, tournée dans le sens de la caméra (pastille N pour le nord), biscuits restants en jaune, caisses « ? » en vert, pictogrammes des lieux.
+- Toucher la mini-carte (ou touche M) ouvre la carte complète du carré de 600 m, nord en haut : bâtiments, voies (principales en jaune), rail, gare, îlot du rond-point, noms des rues et des lieux OSM, position et orientation de la mascotte. Bouton « Fermer la carte ».
+- Fond dessiné dans le navigateur depuis `lumumba_carre600_2026-12-18_local_m.geojson` (OSM, ODbL, attribution sous la carte). Carte simplifiée, indicative.
+- Le chrono continue pendant que la carte est ouverte.

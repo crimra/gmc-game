@@ -146,3 +146,9 @@
 - `reperes.js` : enseignes et épingles par catégorie, sans logo. `noel.js` : crépuscule, lampadaires et fenêtres allumés, 138 guirlandes de rue, 6 716 ampoules, sapin sur le parvis.
 - Vérifié dans le navigateur : 60 images/s sur ordinateur, enseigne « Grande Poste » lisible, partie complète niveau 2 (900 points), score de test effacé. Non testé sur téléphone.
 - Limites : OSM ne recense qu'une boulangerie-pâtisserie (GYF) dans le carré ; liste des commerces à compléter. Afficher des noms d'enseignes réelles dans un jeu de marque : accord juridique à vérifier.
+
+## 2026-12-19, carte indicative : T36 (Claude Code, application)
+
+- Demande du responsable : une carte indicative.
+- `carte.js` : mini-carte tournante en haut à droite et carte complète (nord en haut) dessinées depuis les données OSM du carré de 600 m, avec noms de rues, lieux OSM, joueur, biscuits et caisses. Ouverture au toucher ou touche M.
+- Vérifié dans le navigateur (ordinateur et format téléphone simulé 375 × 812). Non testé sur un vrai téléphone.
