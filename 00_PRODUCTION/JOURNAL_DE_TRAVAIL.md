@@ -138,3 +138,11 @@
 - Écart constaté : le plan des planches ne correspond pas à OSM ; OSM fait foi. Noms « Rond-point Kassaï », « Place Emery-Patrice-Lumumba », « Marché central » absents de l'extraction OSM : non utilisés.
 - `details.js` : gare stylisée sur l'empreinte OSM, rond-point OSM fleuri, trottoirs et bordures, marquages, taxis, marché ; palette et toits revus dans `decor.js` ; soleil orienté vers la façade de la gare.
 - Vérifié dans le navigateur : 60 images/s sur ordinateur, partie complète niveau 3 (900 points), score de test effacé. Non testé sur téléphone.
+
+## 2026-12-19, ambiance de Noël et points de repère : T35 (Claude Code, application)
+
+- Demande du responsable : guirlandes, lampadaires allumés, et reconnaître boutiques, entreprises, pâtisseries d'après la carte.
+- Nouvelle requête Overpass (points d'intérêt, même carré de 600 m) exécutée le 2026-12-19 : 84 éléments, archivés sans modification dans `01_REFERENCES/OSM/2026-12-19_overpass_api_carre600_poi/`. Conversion reproductible `09_TOOLS/GIS/poi_vers_local.py` : 39 lieux nommés (doublons fusionnés, points CFCO situés dans la gare ignorés).
+- `reperes.js` : enseignes et épingles par catégorie, sans logo. `noel.js` : crépuscule, lampadaires et fenêtres allumés, 138 guirlandes de rue, 6 716 ampoules, sapin sur le parvis.
+- Vérifié dans le navigateur : 60 images/s sur ordinateur, enseigne « Grande Poste » lisible, partie complète niveau 2 (900 points), score de test effacé. Non testé sur téléphone.
+- Limites : OSM ne recense qu'une boulangerie-pâtisserie (GYF) dans le carré ; liste des commerces à compléter. Afficher des noms d'enseignes réelles dans un jeu de marque : accord juridique à vérifier.

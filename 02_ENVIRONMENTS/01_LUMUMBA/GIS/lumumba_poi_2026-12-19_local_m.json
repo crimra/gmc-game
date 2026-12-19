@@ -1,0 +1,320 @@
+{
+ "source": "01_REFERENCES/OSM/2026-12-19_overpass_api_carre600_poi/overpass_reponse_brute.json",
+ "date_osm": "2026-12-19T01:46:48Z",
+ "licence": "Données © contributeurs OpenStreetMap, ODbL",
+ "repere": "x = est, y = nord, mètres",
+ "poi": [
+  {
+   "nom": "Chambre de Commerce, d'industrie, d'agriculture et des métiers",
+   "categorie": "administration",
+   "x": 239.5,
+   "y": 120.1,
+   "osm": "way/644759453",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Grande Poste",
+   "categorie": "administration",
+   "x": 192.5,
+   "y": 5.8,
+   "osm": "way/644757125",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Préfecture",
+   "categorie": "administration",
+   "x": 211.2,
+   "y": -73.4,
+   "osm": "way/644756705",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "BGFI",
+   "categorie": "banque",
+   "x": 249.5,
+   "y": -167.8,
+   "osm": "node/3323401282",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "BSCA Bank",
+   "categorie": "banque",
+   "x": 227.7,
+   "y": -97.5,
+   "osm": "node/6138830019",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "LCB BANK",
+   "categorie": "banque",
+   "x": 282.6,
+   "y": 54.4,
+   "osm": "way/644758621",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Maouene",
+   "categorie": "banque",
+   "x": -27.8,
+   "y": 33.3,
+   "osm": "node/6257868337",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "MoneyGram",
+   "categorie": "banque",
+   "x": 202.9,
+   "y": 36.1,
+   "osm": "node/6257868223",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Oméga finance",
+   "categorie": "banque",
+   "x": 193.0,
+   "y": 91.8,
+   "osm": "node/6257868375",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "GYF",
+   "categorie": "boulangerie",
+   "x": 278.0,
+   "y": 225.4,
+   "osm": "node/3323401878",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Kenny's",
+   "categorie": "boutique",
+   "x": 191.7,
+   "y": 73.1,
+   "osm": "node/6257868376",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Pieces equip auto",
+   "categorie": "boutique",
+   "x": -115.2,
+   "y": 270.1,
+   "osm": "node/6257868335",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Complexe scolaire les Biquettes",
+   "categorie": "ecole",
+   "x": 283.8,
+   "y": -97.9,
+   "osm": "node/5741219522",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "EST LITTORAL",
+   "categorie": "ecole",
+   "x": 216.0,
+   "y": 165.4,
+   "osm": "node/9009622317",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "CCA",
+   "categorie": "entreprise",
+   "x": 170.7,
+   "y": 66.8,
+   "osm": "node/6257868372",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Cfco",
+   "categorie": "entreprise",
+   "x": -36.2,
+   "y": 40.1,
+   "osm": "node/6257868419",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Dangote cement",
+   "categorie": "entreprise",
+   "x": -31.0,
+   "y": 161.2,
+   "osm": "node/6257868336",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "J.milandou",
+   "categorie": "entreprise",
+   "x": 229.7,
+   "y": -22.1,
+   "osm": "node/6257868369",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Mtn",
+   "categorie": "entreprise",
+   "x": 6.5,
+   "y": 119.6,
+   "osm": "way/644755453",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Hotel tchitembo",
+   "categorie": "hotel",
+   "x": -275.0,
+   "y": 158.3,
+   "osm": "node/6257868428",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Palm Beach Hotel",
+   "categorie": "hotel",
+   "x": -101.6,
+   "y": -212.6,
+   "osm": "node/442870518",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Sea side",
+   "categorie": "hotel",
+   "x": -293.1,
+   "y": 164.7,
+   "osm": "node/3323403601",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Consul de France",
+   "categorie": "lieu",
+   "x": 28.0,
+   "y": -258.0,
+   "osm": "node/3323401530",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Guest Total",
+   "categorie": "lieu",
+   "x": -159.2,
+   "y": 8.8,
+   "osm": "node/3323401921",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "L.P.betsaleel",
+   "categorie": "lieu",
+   "x": 39.0,
+   "y": 187.9,
+   "osm": "node/6257868291",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Les petits pas",
+   "categorie": "lieu",
+   "x": 154.0,
+   "y": 172.9,
+   "osm": "node/6257868405",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Place Nelson Mandela",
+   "categorie": "lieu",
+   "x": 80.2,
+   "y": -5.4,
+   "osm": "node/6138726527",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Commissariat central",
+   "categorie": "police",
+   "x": 88.9,
+   "y": 75.5,
+   "osm": "way/719040717",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Gendarmerie nationale",
+   "categorie": "police",
+   "x": -181.9,
+   "y": 245.2,
+   "osm": "node/6257868334",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Immigration",
+   "categorie": "police",
+   "x": 127.9,
+   "y": 51.8,
+   "osm": "node/6257868406",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "La bac",
+   "categorie": "police",
+   "x": 39.0,
+   "y": 112.5,
+   "osm": "node/6257868407",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Cms poste express",
+   "categorie": "poste",
+   "x": 238.8,
+   "y": -6.0,
+   "osm": "node/6257868371",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Le trésor",
+   "categorie": "restaurant",
+   "x": 242.0,
+   "y": 11.4,
+   "osm": "node/6257868370",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Résidence de la villa",
+   "categorie": "restaurant",
+   "x": -65.7,
+   "y": -143.9,
+   "osm": "node/6257868408",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Sea Club",
+   "categorie": "restaurant",
+   "x": -184.3,
+   "y": -95.0,
+   "osm": "node/3123968476",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Viladmir",
+   "categorie": "restaurant",
+   "x": -266.4,
+   "y": 112.8,
+   "osm": "node/6257868431",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Wladimir",
+   "categorie": "restaurant",
+   "x": -213.7,
+   "y": 86.1,
+   "osm": "node/4407006101",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Yes Club",
+   "categorie": "restaurant",
+   "x": -283.6,
+   "y": 25.0,
+   "osm": "way/644754759",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  },
+  {
+   "nom": "Zoko",
+   "categorie": "restaurant",
+   "x": 116.1,
+   "y": 151.9,
+   "osm": "node/9910136817",
+   "statut": "VERIFIED (position OSM, non relevée sur le terrain)"
+  }
+ ]
+}

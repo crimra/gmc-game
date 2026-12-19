@@ -1,0 +1,3496 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T01:46:48Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 442870518,
+  "lat": -4.8030575,
+  "lon": 11.8389893,
+  "timestamp": "2014-10-11T13:16:04Z",
+  "version": 2,
+  "changeset": 26003576,
+  "user": "pierrepo",
+  "uid": 2309800,
+  "tags": {
+    "name": "Palm Beach Hotel",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3123968476,
+  "lat": -4.8019940,
+  "lon": 11.8382436,
+  "timestamp": "2014-10-11T13:26:47Z",
+  "version": 1,
+  "changeset": 26003708,
+  "user": "pierrepo",
+  "uid": 2309800,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Sea Club"
+  }
+},
+{
+  "type": "node",
+  "id": 3323401282,
+  "lat": -4.8026517,
+  "lon": 11.8421544,
+  "timestamp": "2016-12-17T12:51:53Z",
+  "version": 2,
+  "changeset": 44469429,
+  "user": "Axane",
+  "uid": 4877985,
+  "tags": {
+    "amenity": "bank",
+    "name": "BGFI"
+  }
+},
+{
+  "type": "node",
+  "id": 3323401530,
+  "lat": -4.8034677,
+  "lon": 11.8401571,
+  "timestamp": "2015-01-31T13:50:16Z",
+  "version": 1,
+  "changeset": 28523610,
+  "user": "iero",
+  "uid": 509635,
+  "tags": {
+    "building": "house",
+    "name": "Consul de France"
+  }
+},
+{
+  "type": "node",
+  "id": 3323401878,
+  "lat": -4.7990962,
+  "lon": 11.8424114,
+  "timestamp": "2015-01-31T13:50:24Z",
+  "version": 1,
+  "changeset": 28523610,
+  "user": "iero",
+  "uid": 509635,
+  "tags": {
+    "name": "GYF",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 3323401921,
+  "lat": -4.8010546,
+  "lon": 11.8384695,
+  "timestamp": "2015-01-31T13:50:26Z",
+  "version": 1,
+  "changeset": 28523610,
+  "user": "iero",
+  "uid": 509635,
+  "tags": {
+    "building": "apartments",
+    "name": "Guest Total"
+  }
+},
+{
+  "type": "node",
+  "id": 3323403601,
+  "lat": -4.7996453,
+  "lon": 11.8372630,
+  "timestamp": "2015-01-31T13:51:04Z",
+  "version": 1,
+  "changeset": 28523610,
+  "user": "iero",
+  "uid": 509635,
+  "tags": {
+    "name": "Sea side",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4407006101,
+  "lat": -4.8003557,
+  "lon": 11.8379787,
+  "timestamp": "2016-09-18T17:04:32Z",
+  "version": 1,
+  "changeset": 42251747,
+  "user": "frollop",
+  "uid": 2934848,
+  "tags": {
+    "addr:housenumber": "107",
+    "addr:street": "Avenue N'Teta",
+    "amenity": "restaurant",
+    "cuisine": "french",
+    "name": "Wladimir",
+    "name:fr": "Wladimir",
+    "phone": "+242056293985",
+    "website": "https://m.facebook.com/Wladimir.Restaurateur/"
+  }
+},
+{
+  "type": "node",
+  "id": 5741219522,
+  "lat": -4.8020200,
+  "lon": 11.8424633,
+  "timestamp": "2018-07-05T12:41:25Z",
+  "version": 1,
+  "changeset": 60436031,
+  "user": "Vangsy Yala",
+  "uid": 5460515,
+  "tags": {
+    "amenity": "school",
+    "name": "Complexe scolaire les Biquettes"
+  }
+},
+{
+  "type": "node",
+  "id": 6138726527,
+  "lat": -4.8011833,
+  "lon": 11.8406282,
+  "timestamp": "2018-12-15T09:54:12Z",
+  "version": 1,
+  "changeset": 65495111,
+  "user": "Sadly",
+  "uid": 9141051,
+  "tags": {
+    "addr:city": "Pointe Noire",
+    "addr:street": "Avenue Marien Ngouabi",
+    "name": "Place Nelson Mandela"
+  }
+},
+{
+  "type": "node",
+  "id": 6138830019,
+  "lat": -4.8020159,
+  "lon": 11.8419576,
+  "timestamp": "2021-01-22T16:01:49Z",
+  "version": 2,
+  "changeset": 97985007,
+  "user": "Jean-Marc Liotier",
+  "uid": 160042,
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "name": "BSCA Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868223,
+  "lat": -4.8008080,
+  "lon": 11.8417338,
+  "timestamp": "2023-10-24T14:22:24Z",
+  "version": 2,
+  "changeset": 143068195,
+  "user": "WalkerB",
+  "uid": 4399830,
+  "tags": {
+    "amenity": "money_transfer",
+    "brand": "MoneyGram",
+    "brand:wikidata": "Q1944412",
+    "name": "MoneyGram"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868291,
+  "lat": -4.7994356,
+  "lon": 11.8402562,
+  "timestamp": "2019-02-04T13:35:25Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "education": "college",
+    "name": "L.P.betsaleel"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868334,
+  "lat": -4.7989175,
+  "lon": 11.8382647,
+  "timestamp": "2019-02-04T13:35:27Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "police",
+    "name": "Gendarmerie nationale"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868335,
+  "lat": -4.7986922,
+  "lon": 11.8388667,
+  "timestamp": "2019-02-04T13:35:27Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Pieces equip auto",
+    "shop": "car_parts"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868336,
+  "lat": -4.7996771,
+  "lon": 11.8396257,
+  "timestamp": "2019-02-04T13:35:27Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Dangote cement",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868337,
+  "lat": -4.8008334,
+  "lon": 11.8396542,
+  "timestamp": "2019-02-04T13:35:27Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "money_transfer",
+    "name": "Maouene"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868369,
+  "lat": -4.8013342,
+  "lon": 11.8419753,
+  "timestamp": "2019-02-04T13:35:28Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "office",
+    "name": "J.milandou",
+    "office": "lawyer"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868370,
+  "lat": -4.8010311,
+  "lon": 11.8420866,
+  "timestamp": "2019-02-04T13:35:28Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Le trésor"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868371,
+  "lat": -4.8011893,
+  "lon": 11.8420578,
+  "timestamp": "2019-09-12T08:35:37Z",
+  "version": 2,
+  "changeset": 74382915,
+  "user": "lionelson",
+  "uid": 4352052,
+  "tags": {
+    "amenity": "post_office",
+    "name": "Cms poste express"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868372,
+  "lat": -4.8005305,
+  "lon": 11.8414433,
+  "timestamp": "2019-02-04T13:35:28Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "CCA",
+    "office": "insurance"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868375,
+  "lat": -4.8003043,
+  "lon": 11.8416448,
+  "timestamp": "2019-02-04T13:35:28Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "microfinance_bank",
+    "name": "Oméga finance"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868376,
+  "lat": -4.8004732,
+  "lon": 11.8416326,
+  "timestamp": "2019-02-04T13:35:28Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Kenny's",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868405,
+  "lat": -4.7995708,
+  "lon": 11.8412932,
+  "timestamp": "2019-02-04T13:35:29Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "education": "school",
+    "name": "Les petits pas"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868406,
+  "lat": -4.8006662,
+  "lon": 11.8410582,
+  "timestamp": "2019-02-04T13:35:29Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "police",
+    "name": "Immigration"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868407,
+  "lat": -4.8001174,
+  "lon": 11.8402564,
+  "timestamp": "2019-02-04T13:35:30Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "police",
+    "name": "La bac"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868408,
+  "lat": -4.8024356,
+  "lon": 11.8393124,
+  "timestamp": "2019-02-04T13:35:30Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Résidence de la villa"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868409,
+  "lat": -4.8028868,
+  "lon": 11.8388566,
+  "timestamp": "2021-01-13T00:14:21Z",
+  "version": 2,
+  "changeset": 97401613,
+  "user": "Jean-Marc Liotier",
+  "uid": 160042,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868419,
+  "lat": -4.8007717,
+  "lon": 11.8395787,
+  "timestamp": "2019-02-04T13:35:30Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Cfco",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868420,
+  "lat": -4.8006281,
+  "lon": 11.8403091,
+  "timestamp": "2021-01-13T00:14:21Z",
+  "version": 2,
+  "changeset": 97401613,
+  "user": "Jean-Marc Liotier",
+  "uid": 160042,
+  "tags": {
+    "alt_name": "Hotel de Police",
+    "amenity": "police",
+    "name": "Commissariat central"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868428,
+  "lat": -4.7997030,
+  "lon": 11.8374256,
+  "timestamp": "2019-02-04T13:35:30Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Hotel tchitembo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868431,
+  "lat": -4.8001147,
+  "lon": 11.8375037,
+  "timestamp": "2019-02-04T13:35:30Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Viladmir"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868433,
+  "lat": -4.8001137,
+  "lon": 11.8400160,
+  "timestamp": "2023-10-24T14:22:24Z",
+  "version": 2,
+  "changeset": 143068195,
+  "user": "WalkerB",
+  "uid": 4399830,
+  "tags": {
+    "man_made": "tower",
+    "name": "Mtn",
+    "operator": "MTN",
+    "operator:wikidata": "Q1813361",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868434,
+  "lat": -4.8001184,
+  "lon": 11.8399335,
+  "timestamp": "2023-10-24T14:22:24Z",
+  "version": 2,
+  "changeset": 143068195,
+  "user": "WalkerB",
+  "uid": 4399830,
+  "tags": {
+    "man_made": "tower",
+    "name": "Mtn",
+    "operator": "MTN",
+    "operator:wikidata": "Q1813361",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6257868436,
+  "lat": -4.8013121,
+  "lon": 11.8401661,
+  "timestamp": "2019-02-04T13:35:31Z",
+  "version": 1,
+  "changeset": 66903706,
+  "user": "IMMERGIS CAMEROUN SAS",
+  "uid": 6804882,
+  "tags": {
+    "name": "Cfco",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 9009622317,
+  "lat": -4.7996392,
+  "lon": 11.8418518,
+  "timestamp": "2021-08-16T08:23:40Z",
+  "version": 1,
+  "changeset": 109734985,
+  "user": "Ossokam",
+  "uid": 13938836,
+  "tags": {
+    "amenity": "school",
+    "name": "EST LITTORAL"
+  }
+},
+{
+  "type": "node",
+  "id": 9910136817,
+  "lat": -4.7997613,
+  "lon": 11.8409517,
+  "timestamp": "2022-07-25T17:53:05Z",
+  "version": 1,
+  "changeset": 124063123,
+  "user": "Enkou Bostepha Franck",
+  "uid": 10993732,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Zoko"
+  }
+},
+{
+  "type": "way",
+  "id": 307300297,
+  "timestamp": "2018-06-06T18:29:40Z",
+  "version": 4,
+  "changeset": 59611661,
+  "user": "zaizone",
+  "uid": 1122708,
+  "center": {
+    "lat": -4.8013132,
+    "lon": 11.8401662
+  },
+  "nodes": [
+    3123975960,
+    3123975961,
+    3123975962,
+    3123975963,
+    3123975960
+  ],
+  "tags": {
+    "building": "station",
+    "name": "Gare de Pointe-Noire"
+  }
+},
+{
+  "type": "way",
+  "id": 644753390,
+  "timestamp": "2019-08-27T21:41:59Z",
+  "version": 2,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7996818,
+    "lon": 11.8428104
+  },
+  "nodes": [
+    6062806260,
+    6062806259,
+    6062806258,
+    6062806257,
+    6062806256,
+    6062806255,
+    6062806254,
+    6062806253,
+    6751245084,
+    6751245085,
+    6751245086,
+    6751245087,
+    6062806260
+  ],
+  "tags": {
+    "building": "office",
+    "name": "CFCO",
+    "note": "Chemin de Fer Congo Ocean",
+    "office": "company"
+  }
+},
+{
+  "type": "way",
+  "id": 644754759,
+  "timestamp": "2019-08-27T21:41:59Z",
+  "version": 2,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8009082,
+    "lon": 11.8373485
+  },
+  "nodes": [
+    6062812618,
+    6062812623,
+    6062812622,
+    6062812621,
+    6062812620,
+    6062812619,
+    6062812618
+  ],
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Yes Club"
+  }
+},
+{
+  "type": "way",
+  "id": 644755453,
+  "timestamp": "2019-08-27T21:41:59Z",
+  "version": 2,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8000532,
+    "lon": 11.8399636
+  },
+  "nodes": [
+    6062817361,
+    6751245238,
+    6751245237,
+    6751245236,
+    6751245235,
+    6062817360,
+    6751245234,
+    6751245233,
+    6751245231,
+    6751245232,
+    6062817359,
+    6062817358,
+    6062817357,
+    6751245244,
+    6751245243,
+    6751245242,
+    6062817356,
+    6751245241,
+    6751245240,
+    6751245239,
+    6062817355,
+    6062817361
+  ],
+  "tags": {
+    "addr:housename": "PhoneHouse MTN",
+    "building": "yes",
+    "name": "MTN",
+    "office": "telecommunication"
+  }
+},
+{
+  "type": "way",
+  "id": 644756705,
+  "timestamp": "2021-01-13T00:14:24Z",
+  "version": 3,
+  "changeset": 97401613,
+  "user": "Jean-Marc Liotier",
+  "uid": 160042,
+  "center": {
+    "lat": -4.8017983,
+    "lon": 11.8418091
+  },
+  "nodes": [
+    6062825763,
+    6062825770,
+    6062825769,
+    6062825768,
+    6062825767,
+    6062825766,
+    6062825765,
+    6062825764,
+    6062825763
+  ],
+  "tags": {
+    "building": "office",
+    "name": "Préfecture",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 644757125,
+  "timestamp": "2021-01-13T00:14:24Z",
+  "version": 4,
+  "changeset": 97401613,
+  "user": "Jean-Marc Liotier",
+  "uid": 160042,
+  "center": {
+    "lat": -4.8010817,
+    "lon": 11.8416404
+  },
+  "nodes": [
+    6062830041,
+    6062830040,
+    6062830039,
+    6062830038,
+    6062830037,
+    6062830036,
+    6062830041
+  ],
+  "tags": {
+    "building": "office",
+    "name": "Grande Poste",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 644758621,
+  "timestamp": "2019-08-27T21:41:59Z",
+  "version": 2,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8006431,
+    "lon": 11.8424521
+  },
+  "nodes": [
+    6062839133,
+    6062839136,
+    6062839135,
+    6062839134,
+    6062839133
+  ],
+  "tags": {
+    "amenity": "bank",
+    "atm": "yes",
+    "building": "yes",
+    "name": "LCB BANK",
+    "note": "La Congolaise de Banque"
+  }
+},
+{
+  "type": "way",
+  "id": 644759453,
+  "timestamp": "2023-10-17T22:47:35Z",
+  "version": 3,
+  "changeset": 142733027,
+  "user": "b-jazz-bot",
+  "uid": 9451067,
+  "center": {
+    "lat": -4.8000488,
+    "lon": 11.8420636
+  },
+  "nodes": [
+    6062843432,
+    6062843435,
+    6751245153,
+    6751245152,
+    6751245151,
+    6751245150,
+    6062843434,
+    6751245154,
+    6751245155,
+    6751245156,
+    6751245157,
+    6062843433,
+    6751245146,
+    6751245147,
+    6751245148,
+    6751245149,
+    6062843432
+  ],
+  "tags": {
+    "addr:city": "Pointe Noire",
+    "building": "public",
+    "name": "Chambre de Commerce, d'industrie, d'agriculture et des métiers",
+    "office": "government",
+    "website": "https://www.cciampnr.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 718924989,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7984088,
+    "lon": 11.8399954
+  },
+  "nodes": [
+    6750175307,
+    6750175306,
+    6750175305,
+    6750175304,
+    6750175307
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925120,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8028612,
+    "lon": 11.8400296
+  },
+  "nodes": [
+    6750176080,
+    6750176079,
+    6750176078,
+    6750176077,
+    6750176080
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925121,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8026824,
+    "lon": 11.8398181
+  },
+  "nodes": [
+    6750176084,
+    6750176081,
+    6750176082,
+    6750176083,
+    6750176084
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925122,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8025575,
+    "lon": 11.8397195
+  },
+  "nodes": [
+    6750176088,
+    6750176085,
+    6750176086,
+    6750176087,
+    6750176088
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925124,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8022445,
+    "lon": 11.8396794
+  },
+  "nodes": [
+    6750176096,
+    6750176093,
+    6750176094,
+    6750176095,
+    6750176096
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925127,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8026435,
+    "lon": 11.8387512
+  },
+  "nodes": [
+    6750176166,
+    6750176165,
+    6750176164,
+    6750176163,
+    6750176162,
+    6750176161,
+    6750176160,
+    6750176159,
+    6750176158,
+    6750176157,
+    6750176156,
+    6750176155,
+    6750176154,
+    6750176153,
+    6750176152,
+    6750176151,
+    6750176150,
+    6750176149,
+    6750176148,
+    6750176147,
+    6750176146,
+    6750176145,
+    6750176144,
+    6750176143,
+    6750176142,
+    6750176141,
+    6750176140,
+    6750176139,
+    6750176138,
+    6750176137,
+    6750176136,
+    6750176135,
+    6750176134,
+    6750176133,
+    6750176132,
+    6750176131,
+    6750176130,
+    6750176129,
+    6750176128,
+    6750176127,
+    6750176126,
+    6750176125,
+    6750176124,
+    6750176123,
+    6750176122,
+    6750176121,
+    6750176120,
+    6750176119,
+    6750176118,
+    6750176117,
+    6750176116,
+    6750176115,
+    6750176114,
+    6750176113,
+    6750176112,
+    6750176111,
+    6750176166
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925129,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8021020,
+    "lon": 11.8384011
+  },
+  "nodes": [
+    6750176174,
+    6750176171,
+    6750176172,
+    6750176173,
+    6750176174
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925138,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8018143,
+    "lon": 11.8390198
+  },
+  "nodes": [
+    6750176229,
+    6750176228,
+    6750176227,
+    6750176226,
+    6750176229
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 718925172,
+  "timestamp": "2019-08-27T14:52:37Z",
+  "version": 1,
+  "changeset": 73803028,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8000451,
+    "lon": 11.8371989
+  },
+  "nodes": [
+    6750176377,
+    6750176376,
+    6750176375,
+    6750176374,
+    6750176377
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040482,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7988271,
+    "lon": 11.8425871
+  },
+  "nodes": [
+    6751239454,
+    6751239453,
+    6751239452,
+    6751239451,
+    6751239454
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040487,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7989205,
+    "lon": 11.8410340
+  },
+  "nodes": [
+    6751239482,
+    6751239481,
+    6751239480,
+    6751239479,
+    6751239482
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040488,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7987473,
+    "lon": 11.8413319
+  },
+  "nodes": [
+    6751243790,
+    6751243789,
+    6751243788,
+    6751243787,
+    6751243790
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040492,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7989386,
+    "lon": 11.8407392
+  },
+  "nodes": [
+    6751243808,
+    6751243804,
+    6751243805,
+    6751243806,
+    6751243803,
+    6751243807,
+    6751243808
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040493,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7987899,
+    "lon": 11.8409700
+  },
+  "nodes": [
+    6751243814,
+    6751243809,
+    6751243811,
+    6751243812,
+    6751243810,
+    6751243813,
+    6751243814
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040506,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7991612,
+    "lon": 11.8413232
+  },
+  "nodes": [
+    6751243874,
+    6751243873,
+    6751243872,
+    6751243871,
+    6751243874
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040514,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7990602,
+    "lon": 11.8418671
+  },
+  "nodes": [
+    6751243908,
+    6751243907,
+    6751243906,
+    6751243905,
+    6751243904,
+    6751243903,
+    6751243908
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040515,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7991388,
+    "lon": 11.8416848
+  },
+  "nodes": [
+    6751243914,
+    6751243913,
+    6751243912,
+    6751243909,
+    6751243910,
+    6751243911,
+    6751243914
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040526,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7985279,
+    "lon": 11.8419521
+  },
+  "nodes": [
+    6751243968,
+    6751243967,
+    6751243966,
+    6751243965,
+    6751243968
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040530,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7986019,
+    "lon": 11.8417860
+  },
+  "nodes": [
+    6751243994,
+    6751243993,
+    6751243992,
+    6751243991,
+    6751243994
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040531,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7986636,
+    "lon": 11.8416158
+  },
+  "nodes": [
+    6751243998,
+    6751243997,
+    6751243996,
+    6751243995,
+    6751243998
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040532,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7985285,
+    "lon": 11.8416352
+  },
+  "nodes": [
+    6751244002,
+    6751243999,
+    6751244000,
+    6751244001,
+    6751244002
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040540,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7983833,
+    "lon": 11.8423499
+  },
+  "nodes": [
+    6751244043,
+    6751244040,
+    6751244041,
+    6751244042,
+    6751244043
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040542,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7984618,
+    "lon": 11.8421217
+  },
+  "nodes": [
+    6751244051,
+    6751244050,
+    6751244049,
+    6751244048,
+    6751244051
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040661,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8032443,
+    "lon": 11.8424020
+  },
+  "nodes": [
+    6751244808,
+    6751244807,
+    6751244806,
+    6751244805,
+    6751244808
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040717,
+  "timestamp": "2019-09-12T08:35:37Z",
+  "version": 2,
+  "changeset": 74382915,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.8004519,
+    "lon": 11.8407067
+  },
+  "nodes": [
+    6751245176,
+    6751245175,
+    6751245174,
+    6751245173,
+    6751245172,
+    6751245171,
+    6751245170,
+    6751245169,
+    6751245168,
+    6751245167,
+    6751245166,
+    6751245165,
+    6751245164,
+    6751245163,
+    6751245162,
+    6751245161,
+    6751245160,
+    6751245176
+  ],
+  "tags": {
+    "landuse": "military",
+    "name": "Commissariat central"
+  }
+},
+{
+  "type": "way",
+  "id": 719040718,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7998125,
+    "lon": 11.8405336
+  },
+  "nodes": [
+    6751245180,
+    6751245179,
+    6751245178,
+    6751245177,
+    6751245180
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040740,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7993986,
+    "lon": 11.8400172
+  },
+  "nodes": [
+    6751245319,
+    6751245315,
+    6751245307,
+    6751245312,
+    6751245310,
+    6751245313,
+    6751245309,
+    6751245311,
+    6751245308,
+    6751245314,
+    6751245316,
+    6751245317,
+    6751245318,
+    6751245319
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040741,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7993111,
+    "lon": 11.8400871
+  },
+  "nodes": [
+    6751245323,
+    6751245322,
+    6751245321,
+    6751245320,
+    6751245323
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040746,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7988658,
+    "lon": 11.8399166
+  },
+  "nodes": [
+    6751245353,
+    6751245352,
+    6751245351,
+    6751245350,
+    6751245353
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040747,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7989787,
+    "lon": 11.8397624
+  },
+  "nodes": [
+    6751245357,
+    6751245354,
+    6751245355,
+    6751245356,
+    6751245357
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040750,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7988960,
+    "lon": 11.8403516
+  },
+  "nodes": [
+    6751245400,
+    6751245399,
+    6751245398,
+    6751245397,
+    6751245396,
+    6751245395,
+    6751245394,
+    6751245393,
+    6751245392,
+    6751245391,
+    6751245390,
+    6751245389,
+    6751245388,
+    6751245387,
+    6751245386,
+    6751245385,
+    6751245384,
+    6751245383,
+    6751245382,
+    6751245381,
+    6751245380,
+    6751245379,
+    6751245400
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040755,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7986666,
+    "lon": 11.8402126
+  },
+  "nodes": [
+    6751245428,
+    6751245427,
+    6751245426,
+    6751245425,
+    6751245428
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040756,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7985138,
+    "lon": 11.8407201
+  },
+  "nodes": [
+    6751245432,
+    6751245431,
+    6751245430,
+    6751245429,
+    6751245432
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "way",
+  "id": 719040757,
+  "timestamp": "2019-08-27T21:35:59Z",
+  "version": 1,
+  "changeset": 73815080,
+  "user": "lionelson",
+  "uid": 4352052,
+  "center": {
+    "lat": -4.7983782,
+    "lon": 11.8404385
+  },
+  "nodes": [
+    6751245436,
+    6751245433,
+    6751245434,
+    6751245435,
+    6751245436
+  ],
+  "tags": {
+    "leisure": "swimming_pool"
+  }
+},
+{
+  "type": "relation",
+  "id": 1789163,
+  "timestamp": "2026-04-03T11:53:15Z",
+  "version": 38,
+  "changeset": 180807587,
+  "user": "Peter in s",
+  "uid": 9013663,
+  "center": {
+    "lat": -4.4609089,
+    "lon": 13.5649529
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 555711304,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 442744361,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404254,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404298,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404221,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404273,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404293,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1203268988,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1203268987,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404215,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404282,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404281,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404284,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404270,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404216,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404301,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404203,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404288,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404258,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404275,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404261,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404233,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404249,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404264,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404207,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404202,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404267,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404272,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404223,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404292,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404236,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404295,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404241,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404294,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722083,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722082,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404300,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404228,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404263,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404289,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404208,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404266,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404253,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404257,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404205,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1135981674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1135981673,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404302,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404206,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1211369005,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1211369006,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722096,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722095,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 842489374,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 842489373,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404285,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575288,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404252,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404269,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594479929,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214102523,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214102524,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214107318,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214107319,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594479928,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575287,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575285,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594699631,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501597,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501596,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501598,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501599,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594699630,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722350,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501600,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501601,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501603,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501602,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501605,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501604,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501606,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501607,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501608,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501609,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1495824902,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1495824901,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722347,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722349,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722348,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214812356,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214812355,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722352,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603199,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603200,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72286092,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603193,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603194,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324716746,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72286106,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589985,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72844307,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589987,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589991,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1190386616,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1190386617,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72844306,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 277878972,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "name": "Ligne de Chemin de Fer Congo-Océan",
+    "network": "Congo-Océan",
+    "operator": "CFCO",
+    "route": "railway",
+    "type": "route",
+    "usage": "main"
+  }
+},
+{
+  "type": "relation",
+  "id": 3947631,
+  "timestamp": "2026-04-19T15:12:48Z",
+  "version": 21,
+  "changeset": 181543193,
+  "user": "ËdzëronK",
+  "uid": 211154,
+  "center": {
+    "lat": -4.8618168,
+    "lon": 12.0457812
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 2448258134,
+      "role": "admin_centre"
+    },
+    {
+      "type": "node",
+      "ref": 11148199973,
+      "role": "label"
+    },
+    {
+      "type": "way",
+      "ref": 1201761894,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1499989997,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201761895,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201761886,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1501120238,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201761885,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201761889,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795355,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795356,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 474024998,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1498916756,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201761892,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1498916741,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 14377566,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 296763638,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 14377993,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 708446576,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202553903,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 14377063,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202059984,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 661353423,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202641188,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 663864722,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795347,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795349,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790849,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795354,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500299393,
+      "role": "outer"
+    },
+    {
+      "type": "relation",
+      "ref": 16251140,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 16250886,
+      "role": "subarea"
+    }
+  ],
+  "tags": {
+    "ISO3166-2": "CG-16",
+    "admin_level": "4",
+    "boundary": "administrative",
+    "name": "Pointe-Noire (département)",
+    "name:ceb": "Pointe-Noire (departamento)",
+    "name:fr": "Pointe-Noire (département)",
+    "name:zh": "黑角省 (部门)",
+    "name:zh-Hans": "黑角省 (部门)",
+    "source": "https://www.sgg.cg/textes-officiels/lois/2011/congo-loi-2011-19.pdf",
+    "type": "boundary",
+    "wikidata": "Q31929492",
+    "wikipedia": "fr:Pointe-Noire (département)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8360001,
+  "timestamp": "2026-04-03T11:53:15Z",
+  "version": 15,
+  "changeset": 180807587,
+  "user": "Peter in s",
+  "uid": 9013663,
+  "center": {
+    "lat": -4.4609089,
+    "lon": 13.5649529
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 3312362171,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 2456739254,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030444,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030446,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030424,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030433,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391122,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391123,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391124,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391142,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391125,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030427,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030432,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030439,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030441,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391328,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030437,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5478446680,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391373,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670391380,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030434,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670207984,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030428,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030438,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030442,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030418,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030425,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030430,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030426,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3302030419,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398036,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398035,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670206720,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670206714,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670207830,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398034,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398033,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670206696,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398032,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3323391137,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398031,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5670206651,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398030,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398029,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 5274398028,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1539417629,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 555711304,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 442744361,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404254,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404298,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404221,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404273,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404293,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1203268988,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1203268987,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404215,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404282,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404281,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404284,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404270,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404216,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404301,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404203,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404288,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404258,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404275,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404261,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404233,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404249,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404264,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404207,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404202,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404267,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404272,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404223,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404292,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404236,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404295,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404241,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404294,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722083,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722082,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404300,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404228,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404263,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404289,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404208,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404266,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404253,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404257,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404205,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1135981674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1135981673,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404302,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404206,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1211369005,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1211369006,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722096,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594722095,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 842489374,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 842489373,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404285,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575288,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404252,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 323404269,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594479929,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214102523,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214102524,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214107318,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214107319,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594479928,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575287,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594575285,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594699631,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501597,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501596,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501598,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501599,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 594699630,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722350,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501600,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501601,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501603,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501602,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501605,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501604,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501606,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501607,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501608,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 723501609,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1495824902,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1495824901,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722347,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722349,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722348,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214812356,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214812355,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325722352,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603199,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603200,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72286092,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603193,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1214603194,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324716746,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72286106,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589985,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72844307,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589987,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324589991,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1190386616,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1190386617,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 72844306,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 277878972,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "duration": "14:00-16:00",
+    "from": "Pointe noire",
+    "interval": "twice daily",
+    "length": "502 km",
+    "name": "La Gazelle Pointe Noire - Brazzaville",
+    "network": "Congo-Océan",
+    "operator": "CFCO",
+    "route": "train",
+    "to": "Brazzville",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 9316591,
+  "timestamp": "2026-02-11T15:52:58Z",
+  "version": 4,
+  "changeset": 178413160,
+  "user": "Yunan973",
+  "uid": 19979346,
+  "center": {
+    "lat": -4.8080717,
+    "lon": 11.8577909
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 14377993,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 708446576,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 669736307,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 669736308,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 669735415,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Lumumba (arrondissement 1)",
+    "source": "https://www.sgg.cg/textes-officiels/lois/2011/congo-loi-2011-16.pdf",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 16250886,
+  "timestamp": "2026-04-18T16:51:15Z",
+  "version": 6,
+  "changeset": 181507772,
+  "user": "ËdzëronK",
+  "uid": 211154,
+  "center": {
+    "lat": -4.8038805,
+    "lon": 11.8961178
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 2448258134,
+      "role": "admin_centre"
+    },
+    {
+      "type": "way",
+      "ref": 1202059984,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 661353423,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202641188,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 663864722,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790860,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790839,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790840,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790850,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202056785,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790851,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790846,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795343,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790857,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201729646,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790856,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201729648,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1500790854,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201729647,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795342,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1201795341,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 296763638,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 14377993,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 708446576,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 1202553903,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 14377063,
+      "role": "outer"
+    },
+    {
+      "type": "relation",
+      "ref": 9316591,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 9316600,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 16243251,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 16243463,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 16243462,
+      "role": "subarea"
+    },
+    {
+      "type": "relation",
+      "ref": 9316592,
+      "role": "subarea"
+    }
+  ],
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Pointe-Noire (commune)",
+    "source": "https://www.sgg.cg/textes-officiels/lois/2011/congo-loi-2011-17.pdf",
+    "type": "boundary"
+  }
+}
+
+  ]
+}

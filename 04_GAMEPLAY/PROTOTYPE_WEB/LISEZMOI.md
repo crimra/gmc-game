@@ -14,6 +14,8 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | `niveau.js` | Jeu « Retrouve le 25 » (T31) : menu, placement des objets, score, sauvegarde, partage |
 | `decor.js` | Habillage du décor (T32) : matières, lumière, ciel, végétation, mobilier |
 | `details.js` | Détails d'après les planches de concept (T34) : gare, rond-point, trottoirs, marquages, voitures, marché |
+| `noel.js` | Ambiance de Noël au crépuscule (T35), désactivable avec `?jour` |
+| `reperes.js` | Enseignes et épingles des lieux nommés d'OSM (T35) |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -88,3 +90,10 @@ Direction artistique : `01_REFERENCES/CONCEPT/LUMUMBA/` (images générées, ART
 - Tirets d'axe sur les voies principales, passages piétons à 8 m de l'anneau.
 - Voitures garées (surtout taxis jaunes comme sur la planche ; couleur réelle des taxis de Pointe-Noire non vérifiée), marché de 26 étals ; collisions simples.
 - Façades : palette des planches, un bâtiment sur deux avec vitrines et bandeau de store coloré au rez-de-chaussée, 40 % de toits en tuiles.
+
+## Noël et points de repère (T35)
+
+- Ambiance par défaut : soir de Noël (ciel orangé, soleil bas, lampadaires allumés avec halo et flaque de lumière, une fenêtre sur deux allumée, arcades de la gare éclairées). `?jour` dans l'adresse rend l'ambiance de jour.
+- Guirlandes clignotantes entre lampadaires voisins (18 à 42 m), festons sur l'avant-toit et le pignon de la gare, sapin lumineux avec étoile dorée GMC sur le parvis (collision). Tout est ARTISTIC.
+- Repères : `02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_poi_2026-12-19_local_m.json` (39 lieux OSM). Chaque lieu reçoit une enseigne avec pictogramme et nom, posée sur le mur le plus proche à moins de 16 m, sinon un totem ; une épingle flottante de taille constante le signale à moins de 140 m. Couleurs par catégorie, aucun logo de marque.
+- Pour ajouter une pâtisserie ou une boutique absente d'OSM : l'idéal est de la cartographier dans OpenStreetMap puis de relancer la requête et `poi_vers_local.py` ; sinon l'ajouter à la main dans le JSON avec `"statut": "APPROXIMATE (fourni par le responsable)"`.

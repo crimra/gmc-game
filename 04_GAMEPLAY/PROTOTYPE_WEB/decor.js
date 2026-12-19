@@ -19,6 +19,9 @@ function alea(graine) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+// Ambiance du soir (T35) : 0 = jour, 1 = soir de Noël. Partagé par les matières qui allument leurs fenêtres.
+export const NUIT = { value: 0 };
+
 // ---------- Morceaux de shader communs ----------
 const BRUIT = `
   varying vec3 vWPos; varying vec3 vWNor;
@@ -56,11 +59,14 @@ function materiauSol(c1, c2, echelle, grain) {
 function materiauBatiment() {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
   m.onBeforeCompile = sh => {
+    sh.uniforms.uNuit = NUIT;
     avecMonde(sh, '\nattribute float aToit; varying float vToit;');
     sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvToit = aToit;');
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vToit;')
+      .replace('#include <common>', '#include <common>\nvarying float vToit; uniform float uNuit;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.68, 0.32) * gmcLum * uNuit * 0.55;')
       .replace('#include <color_fragment>', `#include <color_fragment>
+        float gmcLum = 0.0;
         vec3 c = diffuseColor.rgb;
         if (vWNor.y > 0.5) {
           if (vToit < 0.4) {                                                     // tuiles terre cuite (planche)
@@ -81,6 +87,8 @@ function materiauBatiment() {
           c = mix(c, vitre, fen * (1.0 - rez) + fen * rez * (1.0 - boutique) * (1.0 - step(0.5, fract(u / 9.6))));
           float vitrine = rez * boutique * step(0.12, fract(u / 4.0)) * step(fract(u / 4.0), 0.88) * step(0.25, y) * step(y, 2.4);
           c = mix(c, vec3(0.20, 0.24, 0.27), vitrine);
+          float allume = step(0.5, h21(vec2(floor(u / 3.2), floor(y / 3.0)) + vToit * 17.0));   // le soir, une fenêtre sur deux est allumée
+          gmcLum = max(fen * allume * (1.0 - rez), vitrine * 0.8);
           vec3 store = fract(vToit * 13.0) < 0.33 ? vec3(0.80, 0.25, 0.20) : (fract(vToit * 13.0) < 0.66 ? vec3(0.17, 0.45, 0.75) : vec3(0.18, 0.50, 0.25));
           c = mix(c, store, rez * boutique * step(2.45, y) * step(y, 2.95));      // bandeau de store coloré
           c *= mix(1.0, 0.78, step(y, 0.45));                                      // soubassement
@@ -247,7 +255,8 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   scene.add(soleil.target);
 
   scene.background = null;
-  scene.add(creerCiel());
+  const ciel = creerCiel();
+  scene.add(ciel);
   scene.fog.color.setHex(0xd6ebf5);
   scene.fog.near = 140; scene.fog.far = 520;
 
@@ -327,7 +336,7 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   console.log(`[GMC] décor : ${nbBat} bâtiments colorés, ${palmiers.length} palmiers, ${arbres.length} arbres, ${lampes.length} lampadaires`);
 
   return {
-    surRoute, surBatiment,
+    surRoute, surBatiment, lampes, ciel, soleil, hemi, matLampe, DIR_SOLEIL,
     maj(cible) { // le soleil suit le joueur pour garder des ombres nettes autour de lui
       soleil.target.position.copy(cible);
       soleil.position.copy(cible).addScaledVector(DIR_SOLEIL, 120);

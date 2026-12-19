@@ -7,6 +7,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
 import { creerDecor } from './decor.js';
 import { creerDetails } from './details.js';
+import { creerReperes } from './reperes.js';
+import { creerNoel } from './noel.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -271,7 +273,7 @@ const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null;
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null;
 if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
 
 function boucle() {
@@ -306,6 +308,8 @@ function boucle() {
 
   if (jeu) jeu.maj(dt);
   if (decor) decor.maj(joueur.position);
+  if (reperes) reperes.maj(dt, joueur.position);
+  if (noel) noel.maj(dt);
 
   // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
   const i = THREE.MathUtils.degToRad(cam.inclinaison);
@@ -366,9 +370,16 @@ new GLTFLoader().load(GLB, async gltf => {
   document.getElementById('chargement').remove();
   decor = creerDecor({ scene, renderer, racine, ajouterMur: indexerSegment, depart: joueur.position.clone() });
   try {
-    await creerDetails({ scene, racine, surRoute: decor.surRoute, surBatiment: decor.surBatiment,
-      ajouterMur: indexerSegment, depart: joueur.position.clone() });
+    reperes = await creerReperes({ scene, murs, surRoute: decor.surRoute, surBatiment: decor.surBatiment });
+  } catch (e) { console.error('[GMC] repères non chargés', e); }
+  let gare = null;
+  try {
+    ({ gare } = await creerDetails({ scene, racine, surRoute: decor.surRoute, surBatiment: decor.surBatiment,
+      ajouterMur: indexerSegment, depart: joueur.position.clone() }));
   } catch (e) { console.error('[GMC] détails du décor non chargés', e); }
+  try {
+    noel = creerNoel({ scene, renderer, decor, gare, ajouterMur: indexerSegment });
+  } catch (e) { console.error('[GMC] ambiance de Noël non chargée', e); }
   jeu = creerJeu({
     scene, joueur, murs,
     replacer: () => { // retour au départ au début de chaque niveau

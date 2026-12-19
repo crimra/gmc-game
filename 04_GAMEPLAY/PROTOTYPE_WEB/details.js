@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { NUIT } from './decor.js';
 
 const GEOJSON = '../../02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson';
 const vers3 = ([x, y]) => [x, -y]; // repère local (x est, y nord) vers Three.js (x, z = -nord)
@@ -84,11 +85,14 @@ function materiauTuiles() {
 function materiauGare() {
   const m = std(0xf4e6c8, { roughness: 0.9 });
   m.onBeforeCompile = sh => {
+    sh.uniforms.uNuit = NUIT;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; varying vec3 vN;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = transformed; vN = objectNormal;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; varying vec3 vN;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; varying vec3 vN; uniform float uNuit;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.7, 0.35) * gmcLum * uNuit * 1.4;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 c = diffuseColor.rgb;
+        float gmcLum = 0.0;
         if (abs(vN.y) < 0.5) {
           float u = abs(vN.x) > abs(vN.z) ? vL.z : vL.x;
           float y = vL.y;
@@ -98,6 +102,7 @@ function materiauGare() {
           float cadre = step(abs(cx), 1.35) * step(0.55, y) * step(y, 3.4) + step(length(vec2(cx, y - 3.4)), 1.35) - arc;
           c = mix(c, vec3(0.93, 0.88, 0.78), clamp(cadre, 0.0, 1.0));
           c = mix(c, vec3(0.30, 0.22, 0.17), clamp(arc, 0.0, 1.0) * 0.9);               // menuiseries bois sombre
+          gmcLum = clamp(arc, 0.0, 1.0);                                                 // arcades éclairées le soir
           c = mix(c, vec3(0.55, 0.55, 0.53), step(y, 0.6));                            // soubassement
           float haut = step(5.0, y);
           float colomb = max(step(abs(fract(u / 1.4) - 0.5), 0.05), step(abs(fract(y / 1.2) - 0.5), 0.04));
@@ -193,7 +198,7 @@ function construireGare(scene, empreinte, rondPoint) {
 
   g.traverse(o => { if (o.isMesh) { o.castShadow = o !== parvis; o.receiveShadow = true; } });
   scene.add(g);
-  return g;
+  return { groupe: g, L, W, H, lp, hp };
 }
 function textureDrapeau() { // drapeau de la République du Congo : diagonale vert, jaune, rouge
   const c = document.createElement('canvas'); c.width = 240; c.height = 160;
@@ -281,12 +286,13 @@ export async function creerDetails({ scene, racine, surRoute, surBatiment, ajout
   }
 
   // 2. Gare CFCO stylisée sur l'empreinte OSM.
+  let gare = null;
   const fGare = geo.features.find(f => f.properties.name === 'Gare de Pointe-Noire');
   if (fGare) {
     const ring = fGare.geometry.coordinates[0].slice(0, 4).map(vers3);
     const vis = racine.getObjectByProperty('name', 'VIS_BAT_NOMME_way_307300297_Gare_de_Pointe-Noire');
     if (vis) vis.visible = false;
-    construireGare(scene, ring, centreRP);
+    gare = construireGare(scene, ring, centreRP);
     rapport.gare = 'empreinte OSM 69 x 21 m, façade ARTISTIC';
   }
 
@@ -474,5 +480,5 @@ export async function creerDetails({ scene, racine, surRoute, surBatiment, ajout
   rapport.marche = `${nP} étals`;
 
   console.log('[GMC] détails :', JSON.stringify(rapport));
-  return rapport;
+  return { rapport, gare };
 }
