@@ -118,3 +118,10 @@
 - Trompe de la mascotte abaissée à la demande du responsable : script `09_TOOLS/BLENDER/ajuster_trompe_mascotte.py` (sommets pliés de 32° au bout, normales conservées ; un premier essai avait rendu le modèle facetté, corrigé). Nouveau fichier `mascotte_gmc_meshy_rig_marche_trompe.glb`, utilisé par le jeu ; vérifié en rendu Blender et dans le navigateur, marche intacte.
 - Trompe abaissée davantage (2e demande : orientée vers le bas) : script relancé à 75° au bout, valeur par défaut mise à jour. Vérifié en rendu Blender et dans le navigateur.
 - Trompe : finalement alignée sur la planche et sur Mascotte.jpeg (courbée sur le côté gauche du personnage, bout relevé : côté 55°, relevée 35°, longueur x0,85). Essai à 70° écarté (trompe dans la joue). Vérifié en gros plan Blender et dans le navigateur.
+
+## 2026-12-19, niveaux jouables « Retrouve le 25 » : T31 (Claude Code, application)
+
+- `04_GAMEPLAY/PROTOTYPE_WEB/niveau.js` : menu des 3 niveaux, 8 biscuits et 4 caisses par niveau (1 vrai indice), barème du deck, chrono, écran de fin, meilleur score par niveau et total cumulé dans le navigateur, partage (natif ou WhatsApp sans numéro).
+- Placement des objets limité à la zone réellement accessible depuis le départ (remplissage sur grille de 2 m, 5 243 cases) : pas d'objet dans un bâtiment ou une cour fermée.
+- Vérifié dans le navigateur : partie complète (8 biscuits = 400, fausse piste -100, vrai indice +500, total 800, sauvegarde écrite puis effacée après le test), affichage au format téléphone simulé (375 × 812). Pas encore testé sur un vrai téléphone.
+- En attente du responsable : dates d'ouverture et ordre des niveaux, packshots des biscuits, textes validés par GMC, orthographe JOCKER ou Joker.

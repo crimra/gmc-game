@@ -11,6 +11,7 @@ Statut au 2026-12-19 : **testé dans le navigateur de l'ordinateur** (60 images/
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Page du jeu : affichage de test, réglages caméra, mention OSM |
+| `niveau.js` | Jeu « Retrouve le 25 » (T31) : menu, placement des objets, score, sauvegarde, partage |
 | `jeu.js` | Chargement du quartier et de la mascotte, caméra, joystick, collisions |
 | `../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb` | Quartier (556 Ko), généré par `09_TOOLS/BLENDER/export_lumumba_web.py` |
 
@@ -57,3 +58,13 @@ Pour l'ouvrir sur un téléphone, la page doit être en ligne (par exemple GitHu
 - Hauteurs toutes à 6 m et largeurs de voie estimées (`APPROXIMATE`) en attendant T13 et T14.
 - Mention OSM provisoire en bas à droite (l'interface finale est T26).
 - Le quartier `.glb` est une géométrie dérivée d'OSM : question du partage à l'identique ouverte (T25).
+
+## Jeu « Retrouve le 25 » (T31)
+
+- Menu : 3 niveaux (Gaufrettes, Biscuits sandwich, Biscuits secs). Ordre et dates d'ouverture **à confirmer** : réglés dans `NIVEAUX` en haut de `niveau.js` (`ouverture: '2026-12-21'` verrouille le niveau avant cette date ; `null` = ouvert).
+- Dans un niveau : 8 biscuits (+50, ramassés en passant dessus), 4 caisses « ? » à fouiller (bouton Fouiller, ou E / Espace) : 3 fausses pistes (-100) et 1 vrai indice (+300 et +200 mission). Le vrai indice termine le niveau. Score maximal : 900.
+- Placement : tiré au hasard mais identique pour tous les joueurs (graine par niveau), seulement dans la zone accessible à pied depuis le départ (remplissage sur une grille de 2 m, les murs bloquent), dans un rayon de 90 m. Les caisses prennent les places les plus éloignées.
+- Sauvegarde : `localStorage` clé `gmc25_lumumba`, meilleur score par niveau ; le total cumulé est la somme des meilleurs scores (rejouer ne fait pas gonfler le total). Un joueur averti peut modifier ces valeurs : pas de lot sans contrôle.
+- Partage : partage natif du téléphone, sinon WhatsApp (sans numéro), avec le score et le lien du jeu.
+- Provisoire : biscuits en disques de couleur (packshots officiels attendus), textes d'humour non validés par GMC, morceaux du 25 par niveau « 2 », « 5 », « 25 » (à valider).
+- `?debug` dans l'adresse affiche le panneau technique (coordonnées, images/s).

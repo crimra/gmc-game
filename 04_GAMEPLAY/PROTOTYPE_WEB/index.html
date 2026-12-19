@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>GAME GMC : prototype Lumumba</title>
+<title>Retrouve le 25 : GMC</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #8fb8dc; font-family: system-ui, sans-serif; }
   canvas { display: block; touch-action: none; }
@@ -16,11 +16,40 @@
   .joy { position: fixed; border-radius: 50%; pointer-events: none; display: none; }
   #joyBase { border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
   #joyBouton { background: rgba(255,255,255,.75); }
-  #reglages { position: fixed; top: 8px; right: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px;
+  #reglages { position: fixed; bottom: 26px; left: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px;
               border-radius: 6px; padding: 6px 10px; }
   #reglages summary { cursor: pointer; }
   #reglages label { display: block; margin-top: 6px; }
   #reglages input { width: 140px; vertical-align: middle; }
+  .cache { display: none !important; }
+  /* Charte GMC : vert, jaune, beige, blanc. Pas de rouge. */
+  #hud { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+         background: rgba(30,115,50,.92); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 14px;
+         font-weight: 600; pointer-events: none; flex-wrap: wrap; justify-content: center; max-width: 94vw; }
+  #hudJauge { width: 70px; height: 8px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; }
+  #jauge { height: 100%; width: 0; background: #fbb717; transition: width .3s; }
+  #toast { position: fixed; left: 50%; bottom: 22%; transform: translateX(-50%); max-width: min(90vw, 460px);
+           background: #fff8e7; color: #1e3d24; border: 2px solid #fbb717; border-radius: 12px; padding: 10px 14px;
+           font-size: 15px; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #toast.visible { opacity: 1; }
+  #boutonFouiller { position: fixed; right: 7%; bottom: 14%; width: 96px; height: 96px; border-radius: 50%;
+                    border: 3px solid #fff; background: #fbb717; color: #1e3d24; font-size: 16px; font-weight: 700; }
+  #ecran { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+           background: rgba(20,60,30,.55); }
+  #ecranContenu { background: #fff8e7; color: #1e3d24; border-radius: 16px; padding: 18px 20px; max-width: 440px;
+                  width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+  #ecranContenu h1 { margin: 0 0 8px; color: #1e7332; font-size: 24px; }
+  #ecranContenu .grand { font-size: 26px; font-weight: 700; color: #1e7332; margin: 6px 0; }
+  #ecranContenu .petit { font-size: 12px; opacity: .75; }
+  .niveaux { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .carte { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px;
+           border: 2px solid #1e7332; background: #fff; color: #1e3d24; font-size: 13px; }
+  .carte b { font-size: 15px; color: #1e7332; }
+  .carte:disabled { opacity: .5; }
+  .boutons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 4px; }
+  .boutons button { padding: 10px 14px; border-radius: 22px; border: 2px solid #1e7332; background: #fff; color: #1e7332;
+                    font-size: 15px; font-weight: 600; }
+  .boutons .principal { background: #1e7332; color: #fff; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -31,7 +60,12 @@
 </head>
 <body>
 <div id="chargement">Chargement du quartier Lumumba…</div>
-<div id="infos"></div>
+<div id="infos" class="cache"></div>
+<div id="hud" class="cache"><span id="hudNiveau"></span><span id="hudScore"></span><span id="hudBiscuits"></span>
+  <span id="hudJauge"><span id="jauge" style="display:block"></span></span><span id="hudTemps"></span></div>
+<div id="toast"></div>
+<button id="boutonFouiller" class="cache">Fouiller</button>
+<div id="ecran" class="cache"><div id="ecranContenu"></div></div>
 <details id="reglages">
   <summary>Réglages caméra</summary>
   <label>Inclinaison <span id="vIncl"></span>°<br><input id="incl" type="range" min="5" max="70" step="1"></label>

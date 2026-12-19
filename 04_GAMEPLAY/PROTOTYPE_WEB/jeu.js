@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { creerJeu } from './niveau.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -268,14 +269,16 @@ const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap);
+let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null;
+if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
 
 function boucle() {
   const dt = Math.min(horloge.getDelta(), 0.05);
   fps += ((dt > 0 ? 1 / dt : 60) - fps) * 0.05;
 
   const k = lireClavier();
-  const ix = k.x || entree.x, iy = k.y || entree.y;
+  const libre = !jeu || !jeu.enPause; // pas de déplacement sur les écrans de menu et de fin
+  const ix = libre ? (k.x || entree.x) : 0, iy = libre ? (k.y || entree.y) : 0;
   const course = k.course || entree.course;
   const c = THREE.MathUtils.degToRad(cam.cap);
   const avant = { x: Math.sin(c), z: -Math.cos(c) }, droite = { x: Math.cos(c), z: Math.sin(c) };
@@ -298,6 +301,8 @@ function boucle() {
     joueur.rotation.y = capJoueur;
   }
   animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * Math.min(m, 1) : 0);
+
+  if (jeu) jeu.maj(dt);
 
   // Caméra troisième personne, rapprochée si un bâtiment masque le personnage.
   const i = THREE.MathUtils.degToRad(cam.inclinaison);
@@ -356,6 +361,16 @@ new GLTFLoader().load(GLB, gltf => {
   racine.updateMatrixWorld(true);
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
   document.getElementById('chargement').remove();
+  jeu = creerJeu({
+    scene, joueur, murs,
+    replacer: () => { // retour au départ au début de chaque niveau
+      joueur.position.set(DEPART.est, 0, -DEPART.nord);
+      capJoueur = THREE.MathUtils.degToRad(DEPART.cap);
+      joueur.rotation.y = capJoueur;
+      cam.cap = DEPART.cap;
+    },
+  });
+  window.GMC.jeu = jeu;
   boucle();
 }, undefined, err => {
   document.getElementById('chargement').textContent =

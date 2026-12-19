@@ -50,3 +50,7 @@ Barème repris du deck de concept : biscuit +50, vrai indice +300, mission +200,
 ## Règle de charte
 
 Pas de rouge (ancienne charte GMC). Palette : vert, jaune, beige, blanc. Les paquets et biscuits passent avant la mascotte. Jamais de tiret long dans les textes visibles.
+
+## Mise en œuvre
+
+Première version jouable le 2026-12-19 : T31, `04_GAMEPLAY/PROTOTYPE_WEB/niveau.js` (détails dans le LISEZMOI du prototype).

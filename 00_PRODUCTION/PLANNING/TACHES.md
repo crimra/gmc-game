@@ -44,6 +44,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T28 | Prototype web jouable Three.js sur le blockout (export glTF, personnage temporaire, caméra, joystick tactile, collisions) | À VALIDER : tourne dans le navigateur de l'ordinateur (60 images/s, déplacements et collisions vérifiés). Reste le test sur téléphone | T23 | `04_GAMEPLAY/PROTOTYPE_WEB/`, `02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/` | 2026-12-19 |
 | T29 | Conception du jeu « Retrouve le 25 » : 3 niveaux (biscuits secs, gaufrettes, sandwich) dans Lumumba, parties de 1 à 3 min, mascotte héros | À VALIDER : brouillon de boucle de jeu et liste des points à trancher | T28 | `04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md` | 2026-12-19 |
 | T30 | Mascotte 3D : génération image vers 3D (Higgsfield Meshy, 30 crédits) et intégration dans le prototype web | À VALIDER : modèle généré (30 crédits) puis squelette et marche (8 crédits), visible et animé dans le jeu, vérifié dans le navigateur | T28 | `03_CHARACTERS/GMC/MODELE_3D/`, `04_GAMEPLAY/PROTOTYPE_WEB/jeu.js` | 2026-12-19 |
+| T31 | Niveaux jouables « Retrouve le 25 » : menu des 3 niveaux, biscuits à ramasser, caisses à fouiller (3 fausses pistes, 1 vrai indice), score, chrono, points cumulés dans le navigateur, partage | À VALIDER : boucle complète vérifiée dans le navigateur (ordinateur et format téléphone simulé). Dates d'ouverture, ordre des niveaux, textes et visuels des biscuits à fournir | T29, T30 | `04_GAMEPLAY/PROTOTYPE_WEB/niveau.js` | 2026-12-19 |
 
 ## Prochaine tâche à lancer
 
