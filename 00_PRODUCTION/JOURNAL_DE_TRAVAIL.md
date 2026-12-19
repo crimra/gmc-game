@@ -162,3 +162,7 @@
 - Packs Quaternius et Kenney (passants, voitures) autorisés mais pas encore téléchargés : ils sont distribués via itch.io / Patreon, sans lien direct.
 - Vérifié au navigateur : menu, scènes, ramassage, affiche, fin de jour 1, refus puis réussite avec Tonton, temps écoulé ; 61 fps ; scores de test effacés.
 
+## 2026-12-19, mise en ligne Vercel : T38 (Claude Code, application)
+
+- Le responsable a déployé le dépôt sur Vercel : 404 NOT_FOUND à la racine. Cause : aucun `index.html` à la racine, le jeu est dans `04_GAMEPLAY/PROTOTYPE_WEB/`.
+- Ajout d'un `index.html` racine qui redirige vers le jeu. Fichiers chargés par le jeu vérifiés présents dans le dépôt.
