@@ -36,7 +36,7 @@ def lisser(a, b, x):
 
 def main():
     args = argparse.ArgumentParser()
-    args.add_argument("--angle", type=float, default=32.0, help="angle de flexion au bout, en degrés")
+    args.add_argument("--angle", type=float, default=75.0, help="angle de flexion au bout, en degrés")
     args.add_argument("--force", action="store_true", help="remplacer la sortie si elle existe")
     a = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 

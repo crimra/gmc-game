@@ -28,4 +28,4 @@ Pistes : alléger la texture (1024 px) pour le téléphone ; refaire l'écusson 
 
 ## Trompe abaissée (version actuelle du jeu)
 
-`MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb`, produit par `09_TOOLS/BLENDER/ajuster_trompe_mascotte.py` (relançable, refuse d'écraser sans `--force`) à partir de la version avec squelette, qui n'est pas modifiée. Demande du responsable le 2026-12-19 : trompe plus basse et plus naturelle. La trompe n'a pas d'os : 255 sommets pliés vers le bas, 32° au bout, flexion progressive depuis la base ; normales d'origine conservées et tournées. Squelette et marche inchangés. Valeurs `ARTISTIC`.
+`MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb`, produit par `09_TOOLS/BLENDER/ajuster_trompe_mascotte.py` (relançable, refuse d'écraser sans `--force`) à partir de la version avec squelette, qui n'est pas modifiée. Demande du responsable le 2026-12-19 : trompe plus basse et plus naturelle. La trompe n'a pas d'os : 255 sommets pliés vers le bas, 75° au bout (trompe orientée vers le bas, 2e demande), flexion progressive depuis la base ; normales d'origine conservées et tournées. Squelette et marche inchangés. Valeurs `ARTISTIC`.
