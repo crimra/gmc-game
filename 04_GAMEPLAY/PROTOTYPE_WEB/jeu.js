@@ -206,6 +206,7 @@ function manette(id, sortie, avecCourse) {
   let doigt = null;
   const lire = e => {
     const r = base.getBoundingClientRect(), R = r.width / 2;
+    if (!R) return relacher(); // manette masquée (dialogue, fin de partie) : ne pas diviser par zéro
     let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
     const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
     sortie.x = dx; sortie.y = -dy;
@@ -214,15 +215,16 @@ function manette(id, sortie, avecCourse) {
   };
   base.addEventListener('pointerdown', e => { doigt = e.pointerId; base.setPointerCapture(doigt); base.classList.add('actif'); lire(e); e.preventDefault(); });
   base.addEventListener('pointermove', e => { if (e.pointerId === doigt) lire(e); });
-  const fin = e => {
-    if (e.pointerId !== doigt) return;
+  function relacher() {
     doigt = null; sortie.x = sortie.y = 0; if (avecCourse) sortie.course = false;
     tete.style.transform = ''; base.classList.remove('actif');
-  };
+  }
+  const fin = e => { if (e.pointerId === doigt) relacher(); };
   base.addEventListener('pointerup', fin); base.addEventListener('pointercancel', fin);
+  base.addEventListener('lostpointercapture', fin);
+  return relacher;
 }
-manette('stickMarche', entree, true);
-manette('stickCam', camStick, false);
+const manettes = [manette('stickMarche', entree, true), manette('stickCam', camStick, false)];
 const zoom = d => { cam.distance = Math.max(4, Math.min(16, cam.distance + d)); };
 document.getElementById('zoomPlus').addEventListener('click', () => zoom(-1.5));
 document.getElementById('zoomMoins').addEventListener('click', () => zoom(1.5));
@@ -272,6 +274,7 @@ function boucle() {
   // manette caméra : vitesse proportionnelle à l'inclinaison de la manette
   cam.cap += camStick.x * VITESSE_CAP * dt;
   cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison - camStick.y * VITESSE_INCL * dt));
+  if (!libre && !commandes.classList.contains('cache')) for (const relacher of manettes) relacher(); // pouce encore posé
   commandes.classList.toggle('cache', !libre);
   const c = THREE.MathUtils.degToRad(cam.cap);
   const avant = { x: Math.sin(c), z: -Math.cos(c) }, droite = { x: Math.cos(c), z: Math.sin(c) };

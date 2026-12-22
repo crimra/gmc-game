@@ -121,6 +121,17 @@
   .mini-paquets img { height: 26px; max-width: 70px; object-fit: contain; }
   #hudBoost { background: linear-gradient(#ffd85a, #f2a600); animation: pulse .35s infinite alternate; }
   #hudBoost .ico { color: #fff; }
+  /* T41 : téléphone étroit. Compteurs serrés sur deux lignes, objectif dessous, paquets dans leur carte */
+  .carte > * { min-width: 0; }
+  .mini-paquets img { flex: 0 1 auto; min-width: 0; }
+  #toast { width: max-content; }
+  @media (max-width: 640px) {
+    #hud { gap: 5px; }
+    .plaque, .compteur { font-size: 14px; padding: 2px 7px; }
+    .compteur { padding-left: 4px; }
+    .compteur .ico { width: 18px; height: 18px; }
+    #objectif { top: 158px; max-width: calc(100vw - 16px); font-size: 13px; }
+  }
 </style>
 <script type="importmap">
 { "imports": {

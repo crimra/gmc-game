@@ -187,3 +187,12 @@
 - Caméra de départ : inclinaison 30°, distance 11 m.
 - Vérifié au navigateur : boost actif (x1,5), Tonton rattrapé en 15 s en ligne droite sans murs (test simplifié), écran de fin « Tonton attrapé ! Morceau 2 », scores de test effacés.
 
+## 2026-12-22, test au format téléphone : T41 (Claude Code, application)
+
+- Méthode : fenêtre simulée 375 x 812, joueur automatique (visée imprécise, vrais murs, vraies collisions), jeu avancé image par image. Ce n'est pas un test sur un vrai téléphone.
+- Constat sur la version T40 : Tonton attrapé en 11 à 33 s, même sans biscuit (bloqué contre les murs, départ au bord de la zone, course en zigzag).
+- Après réglage (jour 3 à 8,5 m/s) : jour 1 de 18 à 102 s, jour 2 de 9 à 253 s, jour 3 de 9 à 274 s et une partie perdue sur 8. Jour 3 ramené à 8,2 m/s : 12 à 63 s et une partie perdue sur 6 (sans chercher les biscuits). Résultats très variables : à confirmer par de vrais joueurs.
+- Bug corrigé : manette masquée pendant qu'un doigt est posé = division par zéro, caméra invalide, écran noir.
+- Affichage corrigé : objectif sur les compteurs, paquets hors des cartes du menu, message de biscuit trop étroit.
+- Attention pour les prochains tests : le serveur local laisse le navigateur garder les anciens modules `.js` ; `?v=` ne recharge que la page. Recharger les modules (fetch cache reload) avant de mesurer.
+- Images par seconde : environ 30 pendant ce test (fenêtre en partie masquée), non concluant ; à mesurer sur téléphone.

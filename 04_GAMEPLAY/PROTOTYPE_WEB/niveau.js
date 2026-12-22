@@ -19,7 +19,7 @@ const dit = (o, texte) => ({ ...o, texte });
 export const NIVEAUX = [
   {
     jour: 1, titre: "L'alerte", famille: 'Gaufrettes', gammes: ['TURBO', 'CROCOO', 'CROUSTY'],
-    fragment: '2', graine: 251, ouverture: null, tempsLimite: 300, vitesseTonton: 5.6,
+    fragment: '2', graine: 251, ouverture: null, tempsLimite: 300, vitesseTonton: 7.3,
     objectif: 'Rattrape Tonton ! Les biscuits te donnent de la vitesse',
     intro: [
       dit(FLASH, 'Alerte ! Le 25 décembre a mystérieusement disparu des calendriers. Après le 24, c\'est directement le 26 !'),
@@ -33,7 +33,7 @@ export const NIVEAUX = [
   },
   {
     jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'],
-    fragment: '5', graine: 252, ouverture: null, tempsLimite: 300, vitesseTonton: 6.3,
+    fragment: '5', graine: 252, ouverture: null, tempsLimite: 300, vitesseTonton: 7.9,
     objectif: 'Tonton est recherché : rattrape-le !',
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
@@ -46,7 +46,7 @@ export const NIVEAUX = [
   },
   {
     jour: 3, titre: 'Le coupable', famille: 'Biscuits secs', gammes: ['DÉLICE', 'GALETTY'],
-    fragment: '25', graine: 253, ouverture: null, tempsLimite: 300, vitesseTonton: 7.0, partage: true,
+    fragment: '25', graine: 253, ouverture: null, tempsLimite: 300, vitesseTonton: 8.2, partage: true,
     objectif: 'Rattrape Tonton et partage un biscuit avec lui',
     intro: [
       dit(MASCOTTE, 'Le voilà ! Tonton, avec la page du 25 décembre !'),
@@ -64,8 +64,12 @@ export const NIVEAUX = [
 const POINTS = { biscuit: 50, attrape: 1000, faussePiste: -100, parSeconde: 5 };
 const NB_BISCUITS = 14, NB_FAUSSES_PISTES = 0;
 const RAYON_ZONE = 90, DIST_MIN_DEPART = 12, ECART_OBJETS = 9; // mètres (ARTISTIC)
+const RAYON_FUITE = 150, DEPART_TONTON = 50; // Tonton peut fuir plus loin que la zone des biscuits ; il part à environ 50 m
 const DIST_RAMASSER = 1.2, DIST_FOUILLER = 2.0, DIST_TONTON = 1.8;
-const TONTON_MARCHE = 2.0, TONTON_ALERTE = 14; // la mascotte court à 7 m/s, marche à 4 m/s
+const TONTON_MARCHE = 2.0, TONTON_ALERTE = 16; // la mascotte court à 7 m/s (10,5 avec un biscuit), marche à 4 m/s
+// T41 : Tonton court plus vite que la mascotte sans biscuit, mais il s'essouffle : on peut toujours le rattraper
+const SOUFFLE = { sprint: 10, pause: 2.5, vitesse: 5 }; // secondes, secondes, m/s
+const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points)
 const BOOST = { facteur: 1.5, duree: 5 }; // chaque biscuit : +50 % de vitesse pendant 5 s (cumulable en durée)
 const CLE_SAUVEGARDE = 'gmc25_lumumba';
 
@@ -101,8 +105,8 @@ function ecrireSauvegarde(s) { try { localStorage.setItem(CLE_SAUVEGARDE, JSON.s
 const totalCumule = s => Object.values(s.niveaux).reduce((t, n) => t + (n.meilleur || 0), 0);
 
 // ---------- Zone praticable : remplissage depuis le départ, les murs bloquent ----------
-export function zonePraticable(murs, depart) {
-  const PAS = 2, N = Math.ceil(RAYON_ZONE / PAS);
+export function zonePraticable(murs, depart, rayon = RAYON_ZONE) {
+  const PAS = 2, N = Math.ceil(rayon / PAS);
   const grille = new Map(), C = 8;
   for (const s of murs) {
     const i0 = Math.floor(Math.min(s.ax, s.bx) / C), i1 = Math.floor(Math.max(s.ax, s.bx) / C);
@@ -150,10 +154,14 @@ export function zonePraticable(murs, depart) {
   }
   const index = new Map(cases.map(c => [c.i + ',' + c.j, c]));
   for (const c of cases) c.voisins = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => index.get((c.i + a) + ',' + (c.j + b))).filter(Boolean);
+  // diagonales pour la course de Tonton, seulement si les deux cases de côté sont libres (pas de coin de mur coupé)
+  const aCase = (i, j) => index.get(i + ',' + j);
+  for (const c of cases) c.voisins8 = c.voisins.concat([[1, 1], [1, -1], [-1, 1], [-1, -1]]
+    .map(([a, b]) => aCase(c.i + a, c.j) && aCase(c.i, c.j + b) && aCase(c.i + a, c.j + b)).filter(Boolean));
   return cases;
 }
 function choisirPositions(cases, depart, nombre, alea) {
-  const candidats = cases.filter(c => c.dMur >= 1.5 && Math.hypot(c.x - depart.x, c.z - depart.z) >= DIST_MIN_DEPART);
+  const candidats = cases.filter(c => c.dMur >= 1.5 && Math.hypot(c.x - depart.x, c.z - depart.z) <= RAYON_ZONE && Math.hypot(c.x - depart.x, c.z - depart.z) >= DIST_MIN_DEPART);
   const pris = [];
   for (let essai = 0; essai < 4000 && pris.length < nombre; essai++) {
     const c = candidats[Math.floor(alea() * candidats.length)];
@@ -277,7 +285,7 @@ function jouerScene(lignes) {
 // ---------- Jeu ----------
 export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = null }) {
   const depart = joueur.position.clone();
-  const cases = zonePraticable(murs, depart);
+  const cases = zonePraticable(murs, depart, RAYON_FUITE);
   console.log(`[GMC] zone praticable : ${cases.length} cases de 2 m autour du départ`);
   $('icoChrono').innerHTML = ico('timer');
   $('icoBiscuit').innerHTML = ico('cookie');
@@ -303,8 +311,9 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     const nb = NB_BISCUITS + NB_FAUSSES_PISTES + 1;
     const places = choisirPositions(cases, depart, nb, alea);
     if (places.length < nb) console.warn('[GMC] pas assez de places libres', places.length);
-    // l'objet de l'histoire prend la place la plus éloignée, puis les caisses : il faut explorer
-    places.sort((a, b) => Math.hypot(b.x - depart.x, b.z - depart.z) - Math.hypot(a.x - depart.x, a.z - depart.z));
+    // Tonton prend la place la plus proche de DEPART_TONTON, les biscuits prennent les autres
+    const ecart = c => Math.abs(Math.hypot(c.x - depart.x, c.z - depart.z) - DEPART_TONTON);
+    places.sort((a, b) => ecart(a) - ecart(b));
     const [placeCible, ...reste] = places;
     const placesCaisses = reste.slice(0, NB_FAUSSES_PISTES), placesBiscuits = reste.slice(NB_FAUSSES_PISTES);
     const textes = [...FAUSSES_PISTES].sort(() => alea() - 0.5);
@@ -313,7 +322,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     objetCible.position.set(placeCible.x, 0, placeCible.z); scene.add(objetCible);
     etat = {
       index, n, score: 0, temps: 0, fini: false, faussesPistes: 0, ramasses: 0, boost: 0,
-      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, anim: tonton },
+      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, souffle: 0, anim: tonton },
       biscuits: placesBiscuits.map((p, i) => {
         const k = i % n.gammes.length, gamme = n.gammes[k];
         const objet = textures[k] ? creerBiscuit(textures[k], GAMMES[gamme].paquet) : creerCaisse();
@@ -369,7 +378,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     etat.score += POINTS.attrape + bonus;
     etat.boost = 0;
     majHud();
-    const dernier = etat.biscuits.filter(b => b.pris).pop();
+    const dernier = etat.dernier;
     await jouerScene(etat.n.fin.map(l => l.img === 'biscuit' ? { ...l, img: dernier ? urlBiscuitDe(dernier.gamme) : null } : l));
     const s = lireSauvegarde();
     const precedent = s.niveaux[etat.index + 1] || {};
@@ -467,6 +476,37 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if ((e.code === 'KeyE' || e.code === 'Space') && caisseProche && !enPause && $('scene').classList.contains('cache')) ouvrirCaisse(caisseProche);
   });
 
+  // Parcours en largeur : nombre de cases depuis `debut` ; `permis(case, pas)` limite la zone.
+  function parcourir(debut, permis) {
+    const pas = new Map([[debut, 0]]), venu = new Map(), file = [debut];
+    for (let i = 0; i < file.length; i++) {
+      const c = file[i], d = pas.get(c) + 1;
+      for (const n of c.voisins8) if (!pas.has(n) && (!permis || permis(n, d))) { pas.set(n, d); venu.set(n, c); file.push(n); }
+    }
+    return { pas, venu, file };
+  }
+  // Itinéraire de fuite : uniquement des cases que Tonton atteint avant la mascotte, vers une case loin d'elle.
+  function cheminFuite(depuis, p) {
+    let plusProche = cases[0], dm = Infinity;
+    for (const c of cases) { const d = (c.x - p.x) ** 2 + (c.z - p.z) ** 2; if (d < dm) { dm = d; plusProche = c; } }
+    const joueurPas = parcourir(plusProche).pas;
+    const { pas, venu, file } = parcourir(depuis, (n, d) => d <= 45 && d < (joueurPas.get(n) ?? 0));
+    let but = null, mieux = -Infinity;
+    for (const c of file) {
+      const d = pas.get(c); if (d < 3) continue;
+      const note = (joueurPas.get(c) ?? 0) + Math.random() * 12; // un peu de hasard : fuite différente à chaque fois
+      if (note > mieux) { mieux = note; but = c; }
+    }
+    if (!but) return depuis.voisins.length ? [depuis.voisins.reduce((a, b) => (joueurPas.get(b) ?? 0) > (joueurPas.get(a) ?? 0) ? b : a)] : [];
+    const chemin = [];
+    for (let c = but; c !== depuis; c = venu.get(c)) chemin.unshift(c);
+    return chemin;
+  }
+  // la mascotte est-elle passée devant, sur la suite du chemin ?
+  function cheminCoupe(chemin, p, t) {
+    return chemin.slice(0, 8).some(c => Math.hypot(c.x - p.x, c.z - p.z) < Math.hypot(c.x - t.x, c.z - t.z));
+  }
+
   // Tonton se promène de case en case ; il s'enfuit quand la mascotte approche.
   function deplacerTonton(dt) {
     const c = etat.cible, o = c.objet, p = joueur.position;
@@ -475,14 +515,18 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if (!c.suivante || Math.hypot(o.position.x - c.suivante.x, o.position.z - c.suivante.z) < 0.15) {
       if (c.suivante) c.caseActuelle = c.suivante;
       const v = c.caseActuelle.voisins;
-      // en fuite : s'éloigner de la mascotte en évitant les culs-de-sac (regarde deux cases plus loin)
-      const note = n => Math.hypot(n.x - p.x, n.z - p.z) + 0.8 * n.voisins.length
-        + Math.max(...n.voisins.map(m => Math.hypot(m.x - p.x, m.z - p.z))) * 0.5 + Math.random() * 0.6;
-      c.suivante = fuite ? v.reduce((a, b) => note(b) > note(a) ? b : a, v[0]) : v[Math.floor(Math.random() * v.length)];
+      if (fuite) {
+        if (!c.chemin?.length || cheminCoupe(c.chemin, p, o.position)) c.chemin = cheminFuite(c.caseActuelle, p);
+        c.suivante = c.chemin.shift() || v[Math.floor(Math.random() * v.length)];
+      } else { c.chemin = null; c.suivante = v[Math.floor(Math.random() * v.length)]; }
     }
     if (!c.suivante) return;
     const dx = c.suivante.x - o.position.x, dz = c.suivante.z - o.position.z, d = Math.hypot(dx, dz);
-    const pas = Math.min(d, (fuite ? etat.n.vitesseTonton : TONTON_MARCHE) * dt);
+    if (fuite) c.souffle = (c.souffle + dt) % (SOUFFLE.sprint + SOUFFLE.pause);
+    const essouffle = fuite && c.souffle > SOUFFLE.sprint;
+    if (essouffle && !c.essouffle) toast('Tonton est essoufflé, fonce !', 1600);
+    c.essouffle = essouffle;
+    const pas = Math.min(d, (essouffle ? SOUFFLE.vitesse : fuite ? etat.n.vitesseTonton : TONTON_MARCHE) * dt);
     if (d > 1e-3) { o.position.x += dx / d * pas; o.position.z += dz / d * pas; o.rotation.y = Math.atan2(dx, dz); }
     if (c.anim) c.anim.maj(dt, fuite ? 'course' : 'marche');
     else o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;
@@ -500,9 +544,11 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if (restant() <= 0) { majHud(); echouer(); return; }
     const p = joueur.position;
     for (const b of etat.biscuits) {
+      if (b.pris && etat.temps - b.prisA > BISCUIT_RETOUR) { b.pris = false; scene.add(b.objet); }
       if (b.pris || Math.hypot(b.objet.position.x - p.x, b.objet.position.z - p.z) > DIST_RAMASSER) continue;
-      b.pris = true; scene.remove(b.objet);
-      etat.ramasses++; etat.score += POINTS.biscuit;
+      b.pris = true; b.prisA = etat.temps; scene.remove(b.objet);
+      etat.dernier = b;
+      if (!b.compte) { b.compte = true; etat.ramasses++; etat.score += POINTS.biscuit; }
       etat.boost = Math.min(12, etat.boost + BOOST.duree);
       const paquets = GAMMES[b.gamme].paquets;
       toast(`${b.gamme} : vitesse +${Math.round((BOOST.facteur - 1) * 100)} % !`, 1400, urlPaquet(paquets[etat.ramasses % paquets.length]));
