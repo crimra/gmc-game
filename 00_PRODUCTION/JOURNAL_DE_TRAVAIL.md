@@ -299,3 +299,5 @@
 - Demandes du responsable : l'heure ne doit pas venir du téléphone du joueur ; la mission 1 est gardée pour le 24 même si le jeu est lancé le 23 au soir. Remplace ce qui est écrit pour T56.
 - `heure.js` lit l'heure du serveur du site (en-tête Date). Si elle est inconnue, les missions restent fermées et le jeu redemande.
 - Vérifié sur le Mac : téléphone réglé en janvier, les missions restent fermées ; heure de serveur simulée le 25 et le 26, elles s'ouvrent.
+- Changement demandé juste après : la mission 1 reste ouverte dès maintenant, pour les tests des collaborateurs. Les missions 2 et 3 gardent leurs dates.
+- T54 : site créé et mis en ligne, https://retrouve-le-25-gmc.netlify.app, équipe Netlify « sOmedia dev », compte confirmé par le responsable. Cette équipe héberge aussi d'autres sites, qui partagent les mêmes crédits.

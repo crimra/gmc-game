@@ -10,7 +10,7 @@ import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscui
 
 // ---------- Histoire et configuration ----------
 // Une mission s'ouvre chaque jour à minuit, heure de Pointe-Noire (UTC+1), puis reste ouverte (T56).
-// PREMIER_JOUR : date de la mission 1, donnée par le responsable le 2026-12-23. Avant, tout est sous cadenas.
+// PREMIER_JOUR : date de la mission 1, donnée par le responsable le 2026-12-23. La mission 1 est toujours ouverte (tests des collaborateurs).
 const FLASH = { qui: 'Flash info', classe: 'alerte' };
 const MASCOTTE = { qui: 'Mascotte GMC', classe: '' };
 const TONTON = { qui: 'Tonton', classe: 'tonton' };
@@ -297,7 +297,7 @@ const DEBUT = new Date(PREMIER_JOUR + 'T00:00:00+01:00').getTime();
 const LOCAL = /^(localhost|127\.|192\.168\.|10\.|.*\.local$)/.test(location.hostname); // ?missions=toutes : essais sur ce Mac seulement
 const TOUTES = LOCAL && new URLSearchParams(location.search).get('missions') === 'toutes';
 const ouverture = n => DEBUT + (n.jour - 1) * 86400e3;
-const ouvert = n => TOUTES || (maintenant() !== null && maintenant() >= ouverture(n)); // heure du serveur
+const ouvert = n => n.jour === 1 || TOUTES || (maintenant() !== null && maintenant() >= ouverture(n)); // heure du serveur
 function attente(n) { // « Ouvre dans 5 h 12 min »
   if (maintenant() === null) return 'Bientôt';
   const m = Math.max(1, Math.ceil((ouverture(n) - maintenant()) / 60e3)), h = Math.floor(m / 60), j = Math.floor(h / 24);
