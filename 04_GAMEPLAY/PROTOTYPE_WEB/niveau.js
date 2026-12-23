@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
-import { creerStory, partagerStory, partageDirect } from './story.js';
+import { creerStory, partagerStory, partageDirect, COMPTE } from './story.js';
 import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
@@ -479,7 +479,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
         <button id="bRejouer" class="btn">${ico('play')} Rejouer</button>
         <button id="bMenu" class="btn gris">Menu</button>
       </div>
-      <p class="petit" id="aidePartage">${direct ? 'Choisis Instagram, Facebook ou TikTok. Le lien du jeu est copié : colle-le dans ta story.'
+      <p class="petit" id="aidePartage">${direct ? `Choisis Instagram, Facebook ou TikTok, puis colle le texte déjà copié : hashtag${COMPTE ? ', tag GMC' : ''} et lien du jeu.`
         : 'Fais une capture ou appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.'}</p>
       <p class="petit">Total : <b>${totalCumule(s)} points</b> · ${morceaux(s).join(' · ')}</p>`;
     $('hud').classList.add('cache');

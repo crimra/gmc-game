@@ -3,6 +3,10 @@
 import * as THREE from 'three';
 import { POLICE } from './icones.js';
 
+// T51 : hashtag et compte GMC, écrits sur l'image et copiés avec le lien au moment du partage.
+export const HASHTAG = '#SauvonsLe25';
+export const COMPTE = ''; // nom exact du compte GMC, avec @ (attendu du responsable). Vide : rien n'est affiché.
+
 const L = 1080, H = 1920;
 // Les applications recouvrent environ 250 px en haut et 340 px en bas d'une story : rien d'important à ces endroits.
 const HAUT = 250, BAS = H - 340;
@@ -63,7 +67,7 @@ function cadre(g, x, y, l, h, haut, bas) {
   g.fillStyle = d; g.fillRect(x + 9, y + 9, l - 18, h - 18);
 }
 
-// infos : { titre, score, detail: [[nom, points]], date, paquets: [url], record }
+// infos : { compte (facultatif), titre, score, detail: [[nom, points]], date, paquets: [url], record }
 export async function creerStory(photo, infos) {
   const c = document.createElement('canvas'); c.width = L; c.height = H;
   const g = c.getContext('2d'), m = L / 2;
@@ -93,7 +97,7 @@ export async function creerStory(photo, infos) {
     g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 8;
     g.drawImage(im, -im.width * e / 2, -im.height * e / 2, im.width * e, im.height * e); g.restore();
   });
-  texte(g, `${infos.date}  ·  #SauvonsLe25`, m, BAS + 28, 42, '#FBB717', 900);
+  texte(g, [infos.date, HASHTAG, infos.compte ?? COMPTE].filter(Boolean).join('  ·  '), m, BAS + 28, 42, '#FBB717', 900);
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
   if (!blob) throw new Error('image de score non créée');
   return new File([blob], `GMC_retrouve_le_25_${infos.score}.jpg`, { type: 'image/jpeg' });
@@ -103,7 +107,7 @@ export async function creerStory(photo, infos) {
 export const partageDirect = f => !!(f && navigator.canShare && navigator.canShare({ files: [f] }));
 export async function partagerStory(f, lien) { // 'partage' | 'annule' | 'impossible'
   if (!partageDirect(f)) return 'impossible';
-  try { navigator.clipboard?.writeText(lien).catch(() => {}); } catch { /* copie du lien facultative */ }
+  try { navigator.clipboard?.writeText([HASHTAG, COMPTE, lien].filter(Boolean).join(' ')).catch(() => {}); } catch { /* copie du lien facultative */ }
   try { await navigator.share({ files: [f] }); return 'partage'; }
   catch (e) { return e.name === 'AbortError' ? 'annule' : 'impossible'; }
 }

@@ -261,3 +261,8 @@
 - T50 : les voitures faisaient demi-tour au bout de chaque morceau de rue OSM, changeaient de voie d'un coup et se traversaient. Rues, sens uniques et rond-point : OSM (VERIFIED). Conduite, vitesses, priorités : ARTISTIC.
 - Vérifié sur le Mac : 1 heure de circulation simulée (12 voitures) sans saut visible, environ 24 secondes de contact cumulées ; 24 parties simulées sur 24 gagnées en 11 à 95 s ; environ 60 images par seconde ; affichage en 320 x 568, 375 x 812 et 812 x 375.
 - Pas vérifié : vrai téléphone, réseau mobile lent, encoches réelles.
+
+## 2026-12-23, hashtag et tag : T51 (Claude Code, application)
+
+- T48 à T50 envoyés sur GitHub avec l'accord du responsable.
+- Au partage, le jeu copie maintenant le hashtag avec le lien. Le tag GMC est prêt (image et texte copié) mais vide : aucun nom de compte trouvé dans les documents, il est attendu du responsable. Vérifié sur le Mac avec un partage simulé et un nom fictif, non enregistré.
