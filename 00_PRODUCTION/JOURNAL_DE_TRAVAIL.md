@@ -311,3 +311,4 @@
 - T59, demande du responsable : certains joueurs ne regardent pas la carte. Ajout d'un repère à l'écran : visage de Tonton, flèche vers lui, distance en mètres. Le même visage remplace le « ! » sur la mini-carte et la grande carte. Une bulle l'explique pendant 8 secondes au début de chaque mission. Portrait pris sur le modèle 3D du jeu, aucun fichier ajouté.
 - Vérifié sur le Mac : 375 x 812, 320 x 568, 812 x 375 ; 12 parties sur 12 gagnées. Limite : pas encore vu sur un vrai téléphone.
 - T60 : `00_PRODUCTION/PLANNING/SUIVI_CREDITS_NETLIFY.md` et e-mail de rappel. Correction : l'offre est à 1000 crédits par mois, pas 300. Le solde exact n'est pas lisible de façon fiable par l'outil Netlify (il affiche 0 utilisé après trois mises en ligne), donc pas d'alerte automatique à 100.
+- T58 et T59 mis en ligne ensemble avec l'accord du responsable (4e mise en ligne, 15 crédits).
