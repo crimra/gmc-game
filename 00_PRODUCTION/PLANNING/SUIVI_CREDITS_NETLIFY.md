@@ -23,4 +23,4 @@ Informations relevées le 2026-12-23 dans le compte et la documentation Netlify.
 ## Mises en ligne du jeu
 | Date | Nombre | Crédits |
 |---|---|---|
-| 2026-12-23 | 5 | 75 |
+| 2026-12-23 | 6 | 90 |

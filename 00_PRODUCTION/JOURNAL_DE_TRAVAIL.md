@@ -339,3 +339,4 @@
 - Pour que la mission 1 ne se gagne pas en 15 secondes : comme un boss de jeu vidéo, Tonton s'échappe 3, 3 puis 4 fois avant de se laisser prendre. Message à la dernière échappée : « la prochaine est la bonne ».
 - Essais avec le robot : 56 parties sur 56 gagnées. Habile : 18 à 57 s, 37 à 69 s, 41 à 81 s (missions 1, 2, 3). Moyen : 28 à 86 s, 43 à 80 s, 72 à 160 s. En ignorant les biscuits : 6 parties sur 6 perdues.
 - Limite : robot sur le Mac, pas de vrais joueurs ni de vrai téléphone. Pas encore en ligne : accord du responsable à demander.
+- T63 et T64 mis en ligne avec l'accord du responsable (6e mise en ligne, 15 crédits). Contrôlé en ligne depuis le Mac : 2 biscuits demandés, Tonton impossible à attraper sans biscuit, image de fin affichée, missions 2 et 3 fermées, aucun fichier en erreur.
