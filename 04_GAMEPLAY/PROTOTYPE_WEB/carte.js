@@ -197,7 +197,7 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
       mini.classList.toggle('cache', !visible);
       if (!visible && ouverte) basculer(false);
       acc += dt;
-      if (visible && acc > 1 / 30) { acc = 0; dessinerMini(); if (ouverte) dessinerGrande(); }
+      if (visible && acc > 1 / 15) { acc = 0; dessinerMini(); if (ouverte) dessinerGrande(); }
     },
   };
 }

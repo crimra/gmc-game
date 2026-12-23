@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { zonePraticable } from './niveau.js';
 import { POLICE } from './icones.js';
+import { fusionner, colorer, matiereColoree } from './fluidite.js';
 
 const HUMAINS = ['homme1', 'homme2', 'homme_manches', 'femme', 'femme_casual', 'femme_debardeur', 'femme_robe'];
 const VEHICULES = ['taxi', 'voiture1', 'voiture2', 'suv'];
@@ -43,8 +44,48 @@ function bulle(texte) {
   return s;
 }
 
+function oterBulle(o) { // libère aussi la mémoire de l'image, sinon le jeu ralentit au fil de la partie
+  o.pivot.remove(o.bulle); o.bulle.material.map.dispose(); o.bulle.material.dispose(); o.bulle = null;
+}
+
 function charger(url) {
   return new Promise((ok, ko) => new GLTFLoader().load(url, ok, undefined, ko));
+}
+
+// T45 : les 7 morceaux d'un passant (peau, chemise, cheveux...) deviennent un seul maillage, donc un seul dessin.
+const C = new THREE.Color();
+const MATIERE_PNJ = matiereColoree(0.32);
+function unSeulMaillage(objet, modele, couleurDe) {
+  const parts = []; objet.traverse(o => { if (o.isMesh) parts.push(o); });
+  const a = parts[0];
+  const compatible = parts.every(o => o.isSkinnedMesh && !o.material.map && o.bindMatrix.equals(a.bindMatrix)
+    && o.skeleton.bones.length === a.skeleton.bones.length
+    && o.skeleton.bones.every((b, i) => b === a.skeleton.bones[i] && o.skeleton.boneInverses[i].equals(a.skeleton.boneInverses[i])));
+  if (!compatible) return null;
+  modele.fusion ??= fusionner(parts, ['position', 'normal', 'skinIndex', 'skinWeight']) || false;
+  if (!modele.fusion) return null;
+  const m = new THREE.SkinnedMesh(colorer(modele.fusion, couleurDe), MATIERE_PNJ);
+  m.bind(a.skeleton, a.bindMatrix); m.castShadow = true; m.frustumCulled = false;
+  a.parent.add(m);
+  for (const o of parts) o.removeFromParent();
+  return m;
+}
+
+// Voiture : carrosserie en un seul maillage, phares à part (ils brillent).
+const MATIERE_VOITURE = matiereColoree(0, { roughness: 0.45, metalness: 0.15 });
+function preparerVoiture(modele) {
+  modele.scene.updateMatrixWorld(true);
+  const inv = modele.scene.matrixWorld.clone().invert(), corps = [], phares = [];
+  modele.scene.traverse(o => { if (o.isMesh) (/Headlights|TailLights/.test(o.material.name) ? phares : corps).push(o); });
+  if (corps.some(o => o.material.map)) return;
+  const cuits = corps.map(o => ({ material: o.material, geometry: o.geometry.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld)) }));
+  const f = fusionner(cuits, ['position', 'normal']);
+  if (!f) return;
+  for (const o of corps) o.geometry = new THREE.BufferGeometry(), o.visible = false;
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(colorer(f, m => m.couleur), MATIERE_VOITURE));
+  for (const o of phares) { const p = new THREE.Mesh(o.geometry, o.material); inv.clone().multiply(o.matrixWorld).decompose(p.position, p.quaternion, p.scale); g.add(p); }
+  modele.scene = g;
 }
 
 // Personnage : clone avec son propre squelette, ses couleurs et ses animations.
@@ -52,7 +93,10 @@ function fabriquer(modele, couleurs = {}) {
   const objet = SkeletonUtils.clone(modele.scene);
   const tissu = couleurs.tissu ?? hasard(TISSUS), tissu2 = couleurs.tissu2 ?? hasard(TISSUS);
   const peau = couleurs.peau ?? hasard(PEAUX), cheveux = hasard(CHEVEUX);
-  objet.traverse(o => {
+  const couleurDe = m => C.setHex(m.nom.startsWith('Skin') ? peau : /^(Shirt|Dress|Jacket|LightJacket)$/.test(m.nom) ? tissu
+    : /^(Shirt2|Pants)$/.test(m.nom) ? tissu2 : /^Hair/.test(m.nom) ? cheveux : m.couleur.getHex());
+  const corps = unSeulMaillage(objet, modele, couleurDe);
+  if (!corps) objet.traverse(o => {
     if (!o.isMesh) return;
     o.castShadow = true; o.frustumCulled = false;
     o.material = o.material.clone();
@@ -83,7 +127,7 @@ function fabriquer(modele, couleurs = {}) {
     const a = clips[nom] || clips.Idle; if (!a || a === courante) return;
     a.reset().fadeIn(fondu).play(); if (courante) courante.fadeOut(fondu); courante = a;
   };
-  return { pivot, mixer, jouer };
+  return { pivot, mixer, jouer, corps };
 }
 
 export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
@@ -146,7 +190,7 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
   }
 
   function parler(g, texte, duree = 3) {
-    if (g.bulle) g.pivot.remove(g.bulle);
+    if (g.bulle) oterBulle(g);
     g.bulle = bulle(texte); g.bulle.position.y = TAILLE + 0.55; g.pivot.add(g.bulle); g.bulleT = duree;
   }
 
@@ -165,12 +209,13 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
     const p = a.clone().lerp(b, Math.min(1, Math.max(0, u))), d = b.clone().sub(a).normalize();
     return { p, d };
   };
+  vehicules.forEach(preparerVoiture);
   const voitures = [];
   for (let i = 0; i < NB_VOITURES && rues.length; i++) {
     const r = rues[i % Math.min(5, rues.length)]; // les voitures circulent autour de la mascotte, pas au bout du quartier
     const modele = vehicules[i % vehicules.length];
     const corps = modele.scene.clone(true);
-    corps.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material = o.material.clone(); } });
+    corps.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material !== MATIERE_VOITURE) o.material = o.material.clone(); } });
     const boite = new THREE.Box3().setFromObject(corps), t = boite.getSize(new THREE.Vector3());
     const long = Math.max(t.x, t.z), e = LONGUEUR_VOITURE / long;
     corps.scale.setScalar(e);
@@ -183,17 +228,24 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
       v: VITESSE_VOITURE * (0.8 + Math.random() * 0.4), vit: 0, arret: 0, bulle: null, bulleT: 0, klaxon: 0 });
   }
 
-  let reactionGlobale = 0;
+  let reactionGlobale = 0, image = 0;
+  const champ = new THREE.Frustum(), vue = new THREE.Matrix4(), bulleVue = new THREE.Sphere(new THREE.Vector3(), 1.8);
 
   function maj(dt, joueur) {
     const px = joueur.position.x, pz = joueur.position.z;
     reactionGlobale -= dt;
+    image++;
+    champ.setFromProjectionMatrix(vue.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (const g of gens) {
       const dx = g.pivot.position.x - px, dz = g.pivot.position.z - pz, d = Math.hypot(dx, dz);
-      const vis = d < DIST_VISIBLE; g.pivot.visible = vis;
+      const vis = d < DIST_VISIBLE;
+      bulleVue.center.set(g.pivot.position.x, 1.1, g.pivot.position.z);
+      g.pivot.visible = vis && champ.intersectsSphere(bulleVue); // hors écran : il continue sa vie, sans être dessiné
       if (!vis) continue;
-      g.mixer.update(dt);
-      if (g.bulle && (g.bulleT -= dt) <= 0) { g.pivot.remove(g.bulle); g.bulle = null; }
+      if (g.corps) g.corps.castShadow = d < 16;
+      g.retard = (g.retard || 0) + dt;
+      if (g.pivot.visible && (d < 25 || (image + gens.indexOf(g)) % 3 === 0)) { g.mixer.update(g.retard); g.retard = 0; } // loin : animé une image sur trois
+      if (g.bulle && (g.bulleT -= dt) <= 0) oterBulle(g);
       // on ne traverse pas les passants
       if (d < 0.55 && d > 1e-3) { joueur.position.x = g.pivot.position.x - dx / d * 0.55; joueur.position.z = g.pivot.position.z - dz / d * 0.55; }
       // réaction quand la mascotte passe près
@@ -225,11 +277,11 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
       const bloque = devant > 0 && devant < 7 && cote < 2.2;
       v.vit += ((bloque ? 0 : v.v) - v.vit) * Math.min(1, (bloque ? 6 : 1.2) * dt);
       if (bloque && v.klaxon <= 0 && Math.hypot(rx, rz) < 6) {
-        v.klaxon = 6; if (v.bulle) v.pivot.remove(v.bulle);
+        v.klaxon = 6; if (v.bulle) oterBulle(v);
         v.bulle = bulle(hasard(KLAXON)); v.bulle.position.y = 2.3; v.pivot.add(v.bulle); v.bulleT = 2.2;
       }
       v.klaxon -= dt;
-      if (v.bulle && (v.bulleT -= dt) <= 0) { v.pivot.remove(v.bulle); v.bulle = null; }
+      if (v.bulle && (v.bulleT -= dt) <= 0) oterBulle(v);
       v.s += v.vit * dt * v.sens;
       if (v.s > v.rue.L || v.s < 0) { v.sens *= -1; v.s = Math.min(v.rue.L, Math.max(0, v.s)); }
       v.pivot.position.copy(pos);

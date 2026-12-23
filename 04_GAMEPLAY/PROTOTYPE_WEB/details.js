@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NUIT } from './decor.js';
+import { decouper } from './fluidite.js';
 
 const GEOJSON = '../../02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson';
 const vers3 = ([x, y]) => [x, -y]; // repère local (x est, y nord) vers Three.js (x, z = -nord)
@@ -365,7 +366,7 @@ export async function creerDetails({ scene, racine, surRoute, surBatiment, ajout
     iBord.setColorAt(i, col.setHex(b.principale ? (b.k % 2 ? 0xf4f1ea : 0xc8402e) : 0xbdb8ae));
   });
   iBord.receiveShadow = true;
-  scene.add(iBord);
+  scene.add(...decouper(iBord, 40, 110)); // bordures : invisibles à l'œil au-delà
   rapport.trottoirs = `${dalles.length / 18} dalles de 1 m, ${bordures.length} bordures`;
 
   // 4. Marquages : tirets blancs sur l'axe des voies principales, passages piétons autour du rond-point.

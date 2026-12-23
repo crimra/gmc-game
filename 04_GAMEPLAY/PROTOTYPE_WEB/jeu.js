@@ -5,10 +5,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
+import { qualiteAuto, masquerLoin } from './fluidite.js';
 import { creerDecor } from './decor.js';
 import { creerDetails } from './details.js';
 import { creerReperes } from './reperes.js';
-import { creerNoel } from './noel.js';
+import { creerNoel, textureRonde } from './noel.js';
 import { creerCarte } from './carte.js';
 import { chargerIcones } from './icones.js';
 import { creerPnj } from './pnj.js';
@@ -22,7 +23,7 @@ const M_LAT = 110582.085, M_LON = 110931.4615;
 
 // Personnage (ARTISTIC).
 const RAYON = 0.28, HAUTEUR = 1.0; // T40 : mascotte plus petite que les passants (1,80 m), à hauteur de poitrine
-const VITESSE_MARCHE = 4, VITESSE_COURSE = 7;
+const VITESSE_MARCHE = 4.5, VITESSE_COURSE = 8; // T45 : plus vive
 // Départ : milieu de la route principale la plus proche du centre de la gare (le centre tombe dans le bâtiment).
 const DEPART = { est: 52.7, nord: 3.8, cap: 322 };
 
@@ -37,7 +38,7 @@ const cam = {
 
 // ---------- Rendu ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const mesurerQualite = qualiteAuto(renderer);
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.prepend(renderer.domElement);
 
@@ -53,11 +54,12 @@ const soleil = new THREE.DirectionalLight(0xffffff, 1.3);
 soleil.position.set(-80, 150, 60);
 scene.add(soleil);
 
+let fovBase = 60, elan = 0; // elan : 0 à 1, effet de vitesse pendant un coup de vitesse
 function ajusterEcran() {
   const l = window.innerWidth, h = window.innerHeight;
   renderer.setSize(l, h);
   camera.aspect = l / h;
-  camera.fov = l < h ? 75 : 60; // portrait : champ vertical plus large pour garder de la largeur
+  fovBase = l < h ? 75 : 60; camera.fov = fovBase + elan * 14; // portrait : champ vertical plus large pour garder de la largeur
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', ajusterEcran);
@@ -210,7 +212,10 @@ function manette(id, sortie, avecCourse) {
     let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
     const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
     sortie.x = dx; sortie.y = -dy;
-    if (avecCourse) sortie.course = m >= 0.92;
+    if (avecCourse) { // T45 : on court dès la moitié de la manette, à pleine vitesse (avant : 92 %, trop dur au pouce)
+      sortie.course = m >= 0.5;
+      if (sortie.course) { const n = Math.hypot(dx, dy); sortie.x = dx / n; sortie.y = -dy / n; }
+    }
     tete.style.transform = `translate(${dx * R * 0.55}px, ${dy * R * 0.55}px)`;
   };
   base.addEventListener('pointerdown', e => { doigt = e.pointerId; base.setPointerCapture(doigt); base.classList.add('actif'); lire(e); e.preventDefault(); });
@@ -261,7 +266,36 @@ const rayon = new THREE.Raycaster();
 const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
 let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
-if (new URLSearchParams(location.search).has('debug')) document.getElementById('infos').classList.remove('cache');
+const debug = new URLSearchParams(location.search).has('debug');
+let numero = 0;
+const traits = document.getElementById('vitesse');
+const trainee = creerTrainee();
+if (debug) document.getElementById('infos').classList.remove('cache');
+
+function creerTrainee() { // poussière dorée laissée pendant le coup de vitesse
+  const N = 36, pos = new Float32Array(N * 3).fill(-50), col = new Float32Array(N * 3), vie = new Float32Array(N);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.5, map: textureRonde(0.1), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.frustumCulled = false; pts.visible = false; scene.add(pts);
+  let k = 0, acc = 0;
+  return { maj(dt, p, force) {
+    if (force < 0.05 && !pts.visible) return;
+    acc += dt;
+    if (force > 0.3 && acc > 0.02) {
+      acc = 0; vie[k] = 0.7;
+      pos.set([p.x + (Math.random() - 0.5) * 0.7, 0.15 + Math.random() * 0.8, p.z + (Math.random() - 0.5) * 0.7], k * 3);
+      k = (k + 1) % N;
+    }
+    let vivants = 0;
+    for (let i = 0; i < N; i++) {
+      vie[i] = Math.max(0, vie[i] - dt); if (vie[i] > 0) vivants++;
+      const f = vie[i] / 0.7; col.set([f, 0.72 * f, 0.12 * f], i * 3);
+    }
+    pts.visible = vivants > 0 || force > 0.3;
+    g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true;
+  } };
+}
 
 function boucle() {
   const dt = Math.min(horloge.getDelta(), 0.05);
@@ -301,6 +335,18 @@ function boucle() {
   if (pnj) pnj.maj(dt, joueur);
   if (jeu) jeu.maj(dt);
   if (decor) decor.maj(joueur.position);
+  numero++;
+  renderer.shadowMap.needsUpdate = numero % 2 === 0;
+  if (numero % 15 === 0) masquerLoin(joueur.position);
+  mesurerQualite(jeu && !jeu.enPause);
+  // coup de vitesse : le champ s'élargit, traînée dorée derrière la mascotte, traits de vitesse à l'écran
+  const cibleElan = jeu && jeu.vitesse > 1 && m > 0.01 ? 1 : 0;
+  if (Math.abs(cibleElan - elan) > 0.002) {
+    elan += (cibleElan - elan) * Math.min(1, dt * 6);
+    camera.fov = fovBase + elan * 14; camera.updateProjectionMatrix();
+    traits.style.opacity = elan.toFixed(2); traits.classList.toggle('actif', elan > 0.05);
+  }
+  trainee.maj(dt, joueur.position, elan);
   if (reperes) reperes.maj(dt, joueur.position);
   if (noel) noel.maj(dt);
   if (carte) carte.maj(dt);
@@ -320,13 +366,15 @@ function boucle() {
   camera.lookAt(pivot);
 
   const p = joueur.position;
+  if (debug) {
   const lat = LAT0 + (-p.z) / M_LAT, lon = LON0 + p.x / M_LON;
   infos.textContent =
     'Prototype Lumumba : blockout OSM, hauteurs 6 m (APPROXIMATE)\n' +
     (mascotte ? 'Mascotte GMC (modèle généré, à valider)\n' : 'Chargement de la mascotte...\n') +
     `est ${p.x.toFixed(1)} m, nord ${(-p.z).toFixed(1)} m\n` +
     `≈ ${lat.toFixed(6)}, ${lon.toFixed(6)} (APPROXIMATE)\n` +
-    `${Math.round(fps)} images/s`;
+    `${Math.round(fps)} images/s, finesse ${renderer.getPixelRatio()}, ${renderer.info.render.calls} dessins`;
+  }
 
   renderer.render(scene, camera);
   requestAnimationFrame(boucle);
@@ -359,7 +407,7 @@ new GLTFLoader().load(GLB, async gltf => {
     }
   });
   scene.add(racine);
-  window.GMC = { scene, camera, joueur, cam, murs, get marche() { return marche; } }; // inspection depuis la console du navigateur
+  window.GMC = { scene, renderer, camera, joueur, cam, murs, get marche() { return marche; } }; // inspection depuis la console du navigateur
   racine.updateMatrixWorld(true);
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
   document.getElementById('chargement').remove();

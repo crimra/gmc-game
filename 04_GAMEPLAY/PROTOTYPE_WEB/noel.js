@@ -7,7 +7,7 @@ import { NUIT } from './decor.js';
 
 const TEINTES = [0xff3b30, 0xffcc00, 0x34c759, 0x0a84ff, 0xff9f0a, 0xffffff];
 
-function textureRonde(dur = 0.0) {
+export function textureRonde(dur = 0.0) {
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d'), d = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   d.addColorStop(0, 'rgba(255,255,255,1)'); d.addColorStop(dur, 'rgba(255,255,255,0.9)');

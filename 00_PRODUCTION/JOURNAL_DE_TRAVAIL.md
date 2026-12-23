@@ -217,3 +217,12 @@
 - Commande : `python3 09_TOOLS/TEST_MOBILE/tester_sur_mobile.py`, puis scanner le QR code avec le téléphone (même réseau que le Mac, ou iPhone qui partage sa connexion).
 - Sécurité : liste limitée aux fichiers du jeu ; `gh/`, `.git/`, `AGENTS.md` et les listes de dossiers sont refusés (vérifié). Aucune mise en cache : recharger suffit.
 - Vérifié depuis le Mac avec l'adresse réseau : jeu chargé en entier, QR code relu correctement. Pas encore confirmé sur le téléphone.
+
+## 2026-12-23, retour du test sur téléphone : T45 (Claude Code, application)
+
+- Retour du responsable : le jeu rame par moments, l'éléphant est lent, le coup de vitesse ne se voit pas, c'est un peu dur, la fuite de Tonton doit être plus aléatoire.
+- Fluidité : décor découpé en carrés (seul le visible est dessiné), passants et voitures fusionnés, ombres une image sur deux, calcul de fuite réécrit, mémoire des bulles libérée, finesse d'image réduite automatiquement si le téléphone ne suit pas.
+- Mesuré sur le Mac au format téléphone, avant puis après : environ 345 000 puis 120 000 triangles, 230 puis 125 dessins, 7,8 puis 4,8 ms par image, calcul de fuite 2,5 puis 0,5 ms. La finesse d'image passe aussi de 2 à 1,6, ce qui compte dans le gain.
+- Manette : la course démarre à 50 % (avant 92 %). Course 8 m/s (avant 7). Biscuit : +80 % pendant 6 s (avant +50 % pendant 5 s), champ élargi, traits de vitesse, traînée dorée, barre de durée.
+- Tonton : sprint, essoufflement et trébuchement tirés au hasard ; 2, 3 ou 4 démarrages surprises selon le jour ; il fatigue après une minute ; colonne verte quand il ralentit.
+- Vérifié : 48 parties simulées gagnées sur 48, de 10 à 81 s (robot, plus rapide qu'un joueur). Pas encore vérifié sur le téléphone.

@@ -135,6 +135,14 @@
   /* T43 : paquets à l'écran */
   .ico-paquet { height: 24px; width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
   #hudBoost .ico-paquet { height: 34px; }
+  /* T45 : barre du coup de vitesse et traits de vitesse sur les bords de l'écran */
+  #hudBoost { position: relative; overflow: hidden; font-size: 20px; }
+  #hudBoost::after { content: ''; position: absolute; left: 0; bottom: 0; height: 5px; width: var(--reste, 0%); background: #1e7332; }
+  #vitesse { position: fixed; inset: -12%; pointer-events: none; z-index: 3; opacity: 0;
+    background: repeating-conic-gradient(from 0deg, rgba(255,226,140,.55) 0deg .7deg, transparent .7deg 7deg, rgba(255,255,255,.4) 7deg 7.4deg, transparent 7.4deg 12deg);
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 48%, #000 78%); mask-image: radial-gradient(ellipse at center, transparent 48%, #000 78%); }
+  #vitesse.actif { animation: traits .28s steps(3) infinite; }
+  @keyframes traits { to { transform: rotate(12deg); } }
   #ouverture { position: fixed; right: 10px; top: 215px; width: min(38vw, 230px); z-index: 7; pointer-events: none; text-align: center; }
   #ouverture .sachet { position: relative; animation: sachetArrive .22s ease-out both; }
   #ouverture .sachet img, #ouverture .sachet .contenu { filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
@@ -162,6 +170,7 @@
 <body>
 <div id="chargement">Chargement du quartier Lumumba…</div>
 <div id="infos" class="cache"></div>
+<div id="vitesse"></div>
 <div id="hud" class="cache">
   <div class="plaque contour" id="hudNiveau"></div>
   <div class="compteur contour" id="hudChrono"><span id="icoChrono"></span><span id="hudTemps"></span></div>

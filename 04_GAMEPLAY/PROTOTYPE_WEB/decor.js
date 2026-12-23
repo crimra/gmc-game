@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { decouper, TACTILE } from './fluidite.js';
 
 // ---------- Palettes (ARTISTIC) ----------
 // Façades : tons chauds et pastel, courants dans les villes côtières d'Afrique centrale. Pas de rouge vif.
@@ -198,8 +199,7 @@ function instancier(scene, geos, matTronc, matFeuilles, places, couleursFeuilles
     a.setMatrixAt(i, m); b.setMatrixAt(i, m);
     if (couleursFeuilles) b.setColorAt(i, c.setHex(couleursFeuilles[Math.floor(r() * couleursFeuilles.length)]));
   });
-  for (const o of [a, b]) { o.castShadow = true; o.receiveShadow = true; scene.add(o); }
-  return [a, b];
+  for (const o of [a, b]) { o.castShadow = true; o.receiveShadow = true; scene.add(...decouper(o, 90)); }
 }
 
 // ---------- Classement 2D du sol : bâtiment, route, rail, libre ----------
@@ -239,7 +239,8 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = TACTILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // T45 : ombres recalculées une image sur deux (jeu.js)
 
   // Lumière : soleil chaud et haut (Pointe-Noire, 4° sud), ombres autour du joueur seulement.
   let soleil = null, hemi = null;
@@ -249,7 +250,7 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   const DIR_SOLEIL = new THREE.Vector3(0.5, 1, -0.3).normalize(); // soleil côté façade de la gare (ARTISTIC)
   soleil.castShadow = true;
   soleil.shadow.mapSize.set(1024, 1024);
-  Object.assign(soleil.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260 });
+  Object.assign(soleil.shadow.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 260 });
   soleil.shadow.bias = -0.0006;
   soleil.shadow.normalBias = 0.03;
   scene.add(soleil.target);

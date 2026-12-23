@@ -19,7 +19,7 @@ const dit = (o, texte) => ({ ...o, texte });
 export const NIVEAUX = [
   {
     jour: 1, titre: "L'alerte", famille: 'Gaufrettes', gammes: ['TURBO', 'CROCOO', 'CROUSTY'],
-    fragment: '2', graine: 251, ouverture: null, tempsLimite: 300, vitesseTonton: 7.3,
+    fragment: '2', graine: 251, ouverture: null, tempsLimite: 300, vitesseTonton: 7.0, ruses: 2,
     objectif: 'Rattrape Tonton ! Les biscuits te donnent de la vitesse',
     intro: [
       dit(FLASH, 'Alerte ! Le 25 décembre a mystérieusement disparu des calendriers. Après le 24, c\'est directement le 26 !'),
@@ -33,7 +33,7 @@ export const NIVEAUX = [
   },
   {
     jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'],
-    fragment: '5', graine: 252, ouverture: null, tempsLimite: 300, vitesseTonton: 7.9,
+    fragment: '5', graine: 252, ouverture: null, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3,
     objectif: 'Tonton est recherché : rattrape-le !',
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
@@ -46,7 +46,7 @@ export const NIVEAUX = [
   },
   {
     jour: 3, titre: 'Le coupable', famille: 'Biscuits secs', gammes: ['DÉLICE', 'GALETTY'],
-    fragment: '25', graine: 253, ouverture: null, tempsLimite: 300, vitesseTonton: 8.2, partage: true,
+    fragment: '25', graine: 253, ouverture: null, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, partage: true,
     objectif: 'Rattrape Tonton et partage un biscuit avec lui',
     intro: [
       dit(MASCOTTE, 'Le voilà ! Tonton, avec la page du 25 décembre !'),
@@ -66,12 +66,19 @@ const NB_BISCUITS = 14, NB_FAUSSES_PISTES = 0;
 const RAYON_ZONE = 90, DIST_MIN_DEPART = 12, ECART_OBJETS = 9; // mètres (ARTISTIC)
 const RAYON_FUITE = 150, DEPART_TONTON = 50; // Tonton peut fuir plus loin que la zone des biscuits ; il part à environ 50 m
 const DIST_RAMASSER = 1.2, DIST_FOUILLER = 2.0, DIST_TONTON = 1.8;
-const TONTON_MARCHE = 2.0, TONTON_ALERTE = 16; // la mascotte court à 7 m/s (10,5 avec un biscuit), marche à 4 m/s
-// T41 : Tonton court plus vite que la mascotte sans biscuit, mais il s'essouffle : on peut toujours le rattraper
-const SOUFFLE = { sprint: 10, pause: 2.5, vitesse: 5 }; // secondes, secondes, m/s
+const TONTON_MARCHE = 2.0, TONTON_ALERTE = 16; // la mascotte court à 8 m/s (14,4 avec un biscuit), marche à 4,5 m/s
+// T45 : la fuite de Tonton est irrégulière. Il enchaîne des humeurs tirées au hasard : [durée min, durée max, vitesse min, vitesse max]
+// (vitesse en proportion de vitesseTonton). Plus la partie dure, plus il fatigue : on finit toujours par pouvoir l'attraper.
+const HUMEURS = { sprint: [4, 8, 0.92, 1.12], souffle: [2.2, 3.6, 0.5, 0.65], trebuche: [1, 1.4, 0.15, 0.25] };
+const CHANCE_TREBUCHER = 0.3;
+const FATIGUE = { debut: 60, fin: 180, perte: 0.22 }; // secondes, secondes, part de vitesse perdue
+const entre = (a, b) => a + Math.random() * (b - a);
 const SURPRISE = { duree: 3, vitesse: 12 }; // première rencontre : Tonton détale, on ne l'attrape pas du premier coup
+// Ensuite, quand on le serre de près, il redémarre d'un coup. Nombre limité par jour (`ruses`), moment et durée au hasard.
+const RUSE = { distance: 6.5, duree: [2, 3.2], vitesse: 15.5, repit: [5, 10] };
+const CRIS = ['Tonton accélère d\'un coup !', 'Tonton t\'a filé entre les doigts !', 'Tonton : « Pas aujourd\'hui ! »', 'Tonton repart de plus belle !'];
 const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points)
-const BOOST = { facteur: 1.5, duree: 5 }; // chaque biscuit : +50 % de vitesse pendant 5 s (cumulable en durée)
+const BOOST = { facteur: 1.8, duree: 6 }; // chaque biscuit : +80 % de vitesse pendant 6 s (cumulable en durée)
 const CLE_SAUVEGARDE = 'gmc25_lumumba';
 
 const FAUSSES_PISTES = [
@@ -245,7 +252,11 @@ function creerTonton(modele) { // Tonton à rattraper (modèle généré à veni
     g.add(corps, tete, chapeau, page);
   }
   const nom = texteSprite('!'); nom.position.y = 2.6; g.add(nom);
-  g.add(faisceau(0xf08a24)); // visible de loin
+  const rayon = faisceau(0xf08a24); g.add(rayon); // visible de loin
+  g.userData.signal = facile => { // vert et plus large quand il ralentit : c'est le moment de foncer
+    rayon.material.color.setHex(facile ? 0x3ddc5a : 0xf08a24); rayon.material.opacity = facile ? 0.7 : 0.35;
+    rayon.scale.set(facile ? 3 : 1, 1, facile ? 3 : 1);
+  };
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return g;
 }
@@ -343,7 +354,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     objetCible.position.set(placeCible.x, 0, placeCible.z); scene.add(objetCible);
     etat = {
       index, n, score: 0, temps: 0, fini: false, faussesPistes: 0, ramasses: 0, boost: 0,
-      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, souffle: 0, anim: tonton },
+      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, humeur: 'sprint', reste: entre(4, 8), allure: 1, ruses: n.ruses, repit: 0, elan: SURPRISE.vitesse, anim: tonton },
       biscuits: placesBiscuits.map((p, i) => {
         const k = i % paquets.length, { gamme, nom } = paquets[k];
         const objet = modelesPaquets[k] ? creerPaquet(modelesPaquets[k]) : creerCaisse();
@@ -370,15 +381,16 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   }
 
   function restant() { return Math.max(0, etat.n.tempsLimite - etat.temps); }
+  const ecrire = (id, v) => { const e = $(id); v = String(v); if (e.textContent !== v) e.textContent = v; }; // n'écrit que si ça change
   function majHud() {
     if (!etat) return;
-    $('hudNiveau').textContent = `Jour ${etat.n.jour} · ${etat.n.titre}`;
-    $('hudScore').textContent = etat.score;
-    $('hudBiscuits').textContent = `${etat.ramasses}/${etat.biscuits.length}`;
-    $('hudTemps').textContent = formatTemps(restant());
+    ecrire('hudNiveau', `Jour ${etat.n.jour} · ${etat.n.titre}`);
+    ecrire('hudScore', etat.score);
+    ecrire('hudBiscuits', `${etat.ramasses}/${etat.biscuits.length}`);
+    ecrire('hudTemps', formatTemps(restant()));
     $('hudChrono').classList.toggle('urgent', restant() <= 20);
     $('hudBoost').classList.toggle('cache', !(etat.boost > 0));
-    if (etat.boost > 0) $('hudBoostTemps').textContent = Math.ceil(etat.boost) + ' s';
+    if (etat.boost > 0) { ecrire('hudBoostTemps', Math.ceil(etat.boost) + ' s'); $('hudBoost').style.setProperty('--reste', Math.round(etat.boost / 12 * 100) + '%'); }
   }
 
   function ouvrirCaisse(c) {
@@ -499,31 +511,42 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if ((e.code === 'KeyE' || e.code === 'Space') && caisseProche && !enPause && $('scene').classList.contains('cache')) ouvrirCaisse(caisseProche);
   });
 
-  // Parcours en largeur : nombre de cases depuis `debut` ; `permis(case, pas)` limite la zone.
-  function parcourir(debut, permis) {
-    const pas = new Map([[debut, 0]]), venu = new Map(), file = [debut];
-    for (let i = 0; i < file.length; i++) {
-      const c = file[i], d = pas.get(c) + 1;
-      for (const n of c.voisins8) if (!pas.has(n) && (!permis || permis(n, d))) { pas.set(n, d); venu.set(n, c); file.push(n); }
-    }
-    return { pas, venu, file };
+  // Parcours en largeur sur des tableaux de nombres (T45) : la version avec des Map créait un à-coup à chaque fuite.
+  const NB = cases.length, rang = new Map(cases.map((c, i) => [c, i])), parCase = new Map(cases.map((c, i) => [c.i + ',' + c.j, i]));
+  const voisinsDe = cases.map(c => Uint16Array.from(c.voisins8, v => rang.get(v)));
+  const pasJ = new Int16Array(NB), pasT = new Int16Array(NB), venu = new Uint16Array(NB), file = new Uint16Array(NB);
+  const LOIN = 75, PORTEE = 45; // cases de 2 m
+  function caseProche(p) {
+    const k = parCase.get(Math.round((p.x - depart.x) / 2) + ',' + Math.round((p.z - depart.z) / 2));
+    if (k !== undefined) return k;
+    let r = 0, dm = Infinity;
+    for (let i = 0; i < NB; i++) { const d = (cases[i].x - p.x) ** 2 + (cases[i].z - p.z) ** 2; if (d < dm) { dm = d; r = i; } }
+    return r;
   }
+  function parcourir(debut, pas, max, permis) { // renvoie le nombre de cases atteintes, rangées dans `file`
+    pas.fill(-1); pas[debut] = 0; file[0] = debut;
+    let fin = 1;
+    for (let i = 0; i < fin; i++) {
+      const c = file[i], d = pas[c] + 1; if (d > max) break;
+      for (const n of voisinsDe[c]) if (pas[n] < 0 && (!permis || d < permis(n))) { pas[n] = d; venu[n] = c; file[fin++] = n; }
+    }
+    return fin;
+  }
+  const distJ = n => pasJ[n] < 0 ? LOIN + 1 : pasJ[n];
   // Itinéraire de fuite : uniquement des cases que Tonton atteint avant la mascotte, vers une case loin d'elle.
   function cheminFuite(depuis, p) {
-    let plusProche = cases[0], dm = Infinity;
-    for (const c of cases) { const d = (c.x - p.x) ** 2 + (c.z - p.z) ** 2; if (d < dm) { dm = d; plusProche = c; } }
-    const joueurPas = parcourir(plusProche).pas;
-    const { pas, venu, file } = parcourir(depuis, (n, d) => d <= 45 && d < (joueurPas.get(n) ?? 0));
-    let but = null, mieux = -Infinity;
-    for (const c of file) {
-      const d = pas.get(c); if (d < 3) continue;
-      const note = (joueurPas.get(c) ?? 0) + Math.random() * 12; // un peu de hasard : fuite différente à chaque fois
+    parcourir(caseProche(p), pasJ, LOIN);
+    const d0 = rang.get(depuis), fin = parcourir(d0, pasT, PORTEE, distJ);
+    let but = -1, mieux = -Infinity;
+    for (let i = 0; i < fin; i++) {
+      const c = file[i]; if (pasT[c] < 3) continue;
+      const note = distJ(c) + Math.random() * 25; // hasard : fuite différente à chaque fois, parfois un mauvais choix
       if (note > mieux) { mieux = note; but = c; }
     }
-    if (!but) return depuis.voisins.length ? [depuis.voisins.reduce((a, b) => (joueurPas.get(b) ?? 0) > (joueurPas.get(a) ?? 0) ? b : a)] : [];
+    if (but < 0) return depuis.voisins.length ? [depuis.voisins.reduce((a, b) => distJ(rang.get(b)) > distJ(rang.get(a)) ? b : a)] : [];
     const chemin = [];
-    for (let c = but; c !== depuis; c = venu.get(c)) chemin.unshift(c);
-    return chemin;
+    for (let c = but; c !== d0; c = venu[c]) chemin.push(cases[c]);
+    return chemin.reverse();
   }
   // la mascotte est-elle passée devant, sur la suite du chemin ?
   function cheminCoupe(chemin, p, t) {
@@ -547,13 +570,22 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     const dx = c.suivante.x - o.position.x, dz = c.suivante.z - o.position.z, d = Math.hypot(dx, dz);
     if (fuite && c.surprise === undefined) { c.surprise = SURPRISE.duree; toast('Tonton t\'a vu, il détale !', 1600); }
     if (c.surprise > 0) c.surprise -= dt;
-    if (fuite) c.souffle = (c.souffle + dt) % (SOUFFLE.sprint + SOUFFLE.pause);
-    const essouffle = fuite && c.souffle > SOUFFLE.sprint;
-    if (essouffle && !c.essouffle) toast('Tonton est essoufflé, fonce !', 1600);
-    c.essouffle = essouffle;
-    const pas = Math.min(d, (c.surprise > 0 ? SURPRISE.vitesse : essouffle ? SOUFFLE.vitesse : fuite ? etat.n.vitesseTonton : TONTON_MARCHE) * dt);
+    else if (c.surprise !== undefined && (c.repit -= dt) <= 0 && c.ruses > 0 && dJ < RUSE.distance && c.humeur !== 'trebuche') {
+      c.ruses--; c.surprise = entre(...RUSE.duree); c.repit = c.surprise + entre(...RUSE.repit); c.elan = RUSE.vitesse;
+      c.humeur = 'sprint'; c.reste = entre(4, 8); c.allure = 1; c.chemin = null;
+      toast(CRIS[Math.floor(Math.random() * CRIS.length)], 1600);
+    }
+    if (fuite && !(c.surprise > 0) && (c.reste -= dt) <= 0) { // nouvelle humeur
+      c.humeur = c.humeur !== 'sprint' ? 'sprint' : Math.random() < CHANCE_TREBUCHER ? 'trebuche' : 'souffle';
+      const [t0, t1, v0, v1] = HUMEURS[c.humeur]; c.reste = entre(t0, t1); c.allure = entre(v0, v1);
+      if (c.humeur !== 'sprint') toast(c.humeur === 'souffle' ? 'Tonton est essoufflé, fonce !' : 'Tonton a trébuché, fonce !', 1600);
+    }
+    const lent = fuite && !(c.surprise > 0) && c.humeur !== 'sprint';
+    if (lent !== c.lent) { c.lent = lent; o.userData.signal(lent); }
+    const fatigue = 1 - FATIGUE.perte * Math.min(1, Math.max(0, (etat.temps - FATIGUE.debut) / (FATIGUE.fin - FATIGUE.debut)));
+    const pas = Math.min(d, (c.surprise > 0 ? c.elan : fuite ? etat.n.vitesseTonton * c.allure * fatigue : TONTON_MARCHE) * dt);
     if (d > 1e-3) { o.position.x += dx / d * pas; o.position.z += dz / d * pas; o.rotation.y = Math.atan2(dx, dz); }
-    if (c.anim) c.anim.maj(dt, fuite ? 'course' : 'marche');
+    if (c.anim) c.anim.maj(dt, fuite && !lent ? 'course' : 'marche');
     else o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;
   }
 
