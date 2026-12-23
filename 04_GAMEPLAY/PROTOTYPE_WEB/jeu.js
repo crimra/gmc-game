@@ -83,7 +83,7 @@ const pivotMascotte = new THREE.Group();
 let mascotte = null, melangeur = null, marche = null, phaseRepos = 0;
 // Cadence des pas (ARTISTIC) : le cycle mesuré avance d'environ 0,6 m/s à vitesse 1. Le jouer à la vitesse
 // exacte du jeu (4 à 7 m/s) donnerait des jambes floues : on accélère moins, au prix d'un léger glissement.
-const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 4.5;
+const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 2.6, CADENCE_ELAN = 3.3; // T46 : à 4,5 les jambes semblaient vibrer
 new GLTFLoader().load(GLB_MASCOTTE, g => {
   const m = g.scene;
   m.getObjectByName('Icosphere')?.removeFromParent(); // aide technique livrée avec le rig, à ne pas afficher
@@ -107,6 +107,7 @@ new GLTFLoader().load(GLB_MASCOTTE, g => {
       const v = piste.values, n = v.length / 3;
       for (let i = 0; i < n; i++) { v[i * 3] = v[0]; v[i * 3 + 2] = v[2]; }
     }
+    boucleParfaite(clip);
     melangeur = new THREE.AnimationMixer(m);
     marche = melangeur.clipAction(clip);
     marche.play();
@@ -115,13 +116,44 @@ new GLTFLoader().load(GLB_MASCOTTE, g => {
   console.log(`[GMC] mascotte chargée, animation : ${clip ? clip.name : 'aucune'}`);
 }, undefined, err => console.error('[GMC] mascotte non chargée, capsule conservée', err));
 
+// T46 : l'animation livrée ne contient pas un nombre entier de pas, la pose sautait à chaque tour. On garde l'extrait
+// dont la première et la dernière pose se ressemblent le plus, et on fond les dernières images vers la première.
+function boucleParfaite(clip) {
+  const n = Math.max(...clip.tracks.map(t => t.times.length));
+  const pistes = clip.tracks.filter(t => t.times.length === n);
+  const os = pistes.filter(t => t.getValueSize() === 4);
+  const ecart = (i, j) => { let e = 0; for (const { values: v } of os) { let d = 0; for (let k = 0; k < 4; k++) d += v[i * 4 + k] * v[j * 4 + k]; e += 1 - Math.min(1, Math.abs(d)); } return e; };
+  const temps = pistes[0].times.slice(), FONDU = 5;
+  let mieux = Infinity, a = 0, b = n - 1;
+  for (let i = 0; i < n; i++) for (let j = n - 1; j > i; j--) {
+    if (temps[j] - temps[i] < 1) break;
+    const e = ecart(i, j) + (j + 1 < n ? ecart(i + 1, j + 1) : ecart(i, j)); // pose et mouvement
+    if (e < mieux) { mieux = e; a = i; b = j; }
+  }
+  const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion();
+  for (const t of pistes) {
+    const s = t.getValueSize(), v = t.values.slice(a * s, (b + 1) * s), N = b - a;
+    for (let f = Math.max(0, N - FONDU); f <= N; f++) {
+      const u = 1 - (N - f) / FONDU; // 0 puis 1 : l'écart de fin est absorbé peu à peu
+      if (s === 4) { // correction de la dernière pose vers la première, appliquée en proportion
+        q0.fromArray(t.values, b * 4).invert().premultiply(q1.fromArray(t.values, a * 4));
+        q1.identity().slerp(q0, u); q0.fromArray(v, f * 4).premultiply(q1).normalize().toArray(v, f * 4);
+      } else for (let k = 0; k < s; k++) v[f * s + k] += (t.values[a * s + k] - t.values[b * s + k]) * u;
+    }
+    t.times = temps.slice(a, b + 1).map(x => x - temps[a]); t.values = v;
+  }
+  clip.duration = temps[b] - temps[a];
+  for (const t of clip.tracks) if (!pistes.includes(t)) t.trim(0, clip.duration);
+  console.log(`[GMC] marche : boucle de ${clip.duration.toFixed(2)} s, écart ${mieux.toFixed(4)}`);
+}
+
 function animerMascotte(dt, vitesse) {
   if (!mascotte) return;
   if (marche) {
     const cible = vitesse > 0.01 ? 1 : 0;
     const poids = marche.getEffectiveWeight();
     marche.setEffectiveWeight(poids + (cible - poids) * Math.min(1, dt * 10));
-    marche.timeScale = vitesse > 0.01 ? THREE.MathUtils.clamp(vitesse / CADENCE, CADENCE_MIN, CADENCE_MAX) : 1;
+    marche.timeScale = vitesse > 0.01 ? THREE.MathUtils.clamp(vitesse / CADENCE, CADENCE_MIN, vitesse > VITESSE_COURSE + 1 ? CADENCE_ELAN : CADENCE_MAX) : 1;
     melangeur.update(dt);
   }
   phaseRepos += dt * 2; // respiration légère à l'arrêt
@@ -212,9 +244,9 @@ function manette(id, sortie, avecCourse) {
     let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
     const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
     sortie.x = dx; sortie.y = -dy;
-    if (avecCourse) { // T45 : on court dès la moitié de la manette, à pleine vitesse (avant : 92 %, trop dur au pouce)
-      sortie.course = m >= 0.5;
-      if (sortie.course) { const n = Math.hypot(dx, dy); sortie.x = dx / n; sortie.y = -dy / n; }
+    if (avecCourse) { // pleine vitesse dès 55 % de la manette (avant T45 : 92 %, trop dur au pouce)
+      const n = Math.hypot(dx, dy) || 1, force = Math.min(1, Math.max(0, (m - 0.1) / 0.45)); // T46 : allure continue, plus de palier marche/course
+      sortie.course = true; sortie.x = dx / n * force; sortie.y = -dy / n * force;
     }
     tete.style.transform = `translate(${dx * R * 0.55}px, ${dy * R * 0.55}px)`;
   };
@@ -263,11 +295,10 @@ const commandes = document.getElementById('commandes');
 // ---------- Boucle ----------
 const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
-const horloge = new THREE.Clock();
 const infos = document.getElementById('infos');
 let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
 const debug = new URLSearchParams(location.search).has('debug');
-let numero = 0;
+let numero = 0, distCam = 11;
 const traits = document.getElementById('vitesse');
 const trainee = creerTrainee();
 if (debug) document.getElementById('infos').classList.remove('cache');
@@ -297,8 +328,12 @@ function creerTrainee() { // poussière dorée laissée pendant le coup de vites
   } };
 }
 
-function boucle() {
-  const dt = Math.min(horloge.getDelta(), 0.05);
+let dernierT = 0, dt = 1 / 60;
+const allure = { x: 0, z: 0 }; // vitesse réelle de la mascotte, qui monte et descend en douceur
+function boucle(t = 0) {
+  // T46 : durée mesurée sur l'horloge d'affichage puis lissée ; la durée brute variait d'une image à l'autre et faisait trembler
+  const brut = Math.min(Math.max((t - dernierT) / 1000, 0.001), 0.05); dernierT = t;
+  dt += (brut - dt) * (Math.abs(brut - dt) > 0.012 ? 0.5 : 0.12);
   fps += ((dt > 0 ? 1 / dt : 60) - fps) * 0.05;
 
   const k = lireClavier();
@@ -316,27 +351,31 @@ function boucle() {
   const m = Math.hypot(dx, dz);
   if (m > 1) { dx /= m; dz /= m; }
 
-  if (m > 0.01) {
-    const v = (course ? VITESSE_COURSE : VITESSE_MARCHE) * (jeu ? jeu.vitesse : 1) * dt;
-    const pas = Math.max(1, Math.ceil(v * Math.min(m, 1) / 0.15)); // sous-pas : ne pas traverser un mur
+  const vMax = (course ? VITESSE_COURSE : VITESSE_MARCHE) * (jeu ? jeu.vitesse : 1), souple = Math.min(1, dt * 12);
+  allure.x += (dx * vMax - allure.x) * souple; allure.z += (dz * vMax - allure.z) * souple;
+  if (!libre || (m <= 0.01 && Math.hypot(allure.x, allure.z) < 0.2)) allure.x = allure.z = 0;
+  const v = Math.hypot(allure.x, allure.z);
+  if (v > 0) {
+    const pas = Math.max(1, Math.ceil(v * dt / 0.15)); // sous-pas : ne pas traverser un mur
     for (let s = 0; s < pas; s++) {
-      joueur.position.x += dx * v / pas;
-      joueur.position.z += dz * v / pas;
+      joueur.position.x += allure.x * dt / pas;
+      joueur.position.z += allure.z * dt / pas;
       resoudreCollisions(joueur.position);
     }
+  }
+  if (m > 0.01) {
     const cible = Math.atan2(-dx, -dz);
     let diff = cible - capJoueur;
     diff = Math.atan2(Math.sin(diff), Math.cos(diff));
     capJoueur += diff * Math.min(1, 12 * dt);
     joueur.rotation.y = capJoueur;
   }
-  animerMascotte(dt, m > 0.01 ? (course ? VITESSE_COURSE : VITESSE_MARCHE) * (jeu ? jeu.vitesse : 1) * Math.min(m, 1) : 0);
+  animerMascotte(dt, v);
 
   if (pnj) pnj.maj(dt, joueur);
   if (jeu) jeu.maj(dt);
   if (decor) decor.maj(joueur.position);
   numero++;
-  renderer.shadowMap.needsUpdate = numero % 2 === 0;
   if (numero % 15 === 0) masquerLoin(joueur.position);
   mesurerQualite(jeu && !jeu.enPause);
   // coup de vitesse : le champ s'élargit, traînée dorée derrière la mascotte, traits de vitesse à l'écran
@@ -356,13 +395,15 @@ function boucle() {
   const versCam = new THREE.Vector3(-Math.sin(c) * Math.cos(i), Math.sin(i), Math.cos(c) * Math.cos(i));
   const pivot = joueur.position.clone().add(new THREE.Vector3(0, cam.visee, 0));
   let d = cam.distance;
+  // la caméra se rapproche vite devant un mur et s'éloigne en douceur, sans à-coup
   if (obstaclesCamera.length) {
     rayon.set(pivot, versCam);
     rayon.far = cam.distance;
     const h = rayon.intersectObjects(obstaclesCamera, false)[0];
     if (h) d = Math.max(h.distance - 0.3, 0.6);
   }
-  camera.position.copy(pivot).addScaledVector(versCam, d);
+  distCam += (d - distCam) * Math.min(1, dt * (d < distCam ? 25 : 5));
+  camera.position.copy(pivot).addScaledVector(versCam, distCam);
   camera.lookAt(pivot);
 
   const p = joueur.position;

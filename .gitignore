@@ -38,5 +38,8 @@ Builds/
 04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx
 04_GAMEPLAY/UNITY_GMC/Assets/GMC/Environnements/Lumumba/lumumba_blockout_unity.fbx.meta
 
+# QR code du test sur téléphone (contient le nom du Mac)
+09_TOOLS/TEST_MOBILE/*.png
+
 # Planches de concept (images générées, hors dépôt public)
 01_REFERENCES/CONCEPT/**/*.webp

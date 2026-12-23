@@ -226,3 +226,11 @@
 - Manette : la course démarre à 50 % (avant 92 %). Course 8 m/s (avant 7). Biscuit : +80 % pendant 6 s (avant +50 % pendant 5 s), champ élargi, traits de vitesse, traînée dorée, barre de durée.
 - Tonton : sprint, essoufflement et trébuchement tirés au hasard ; 2, 3 ou 4 démarrages surprises selon le jour ; il fatigue après une minute ; colonne verte quand il ralentit.
 - Vérifié : 48 parties simulées gagnées sur 48, de 10 à 81 s (robot, plus rapide qu'un joueur). Pas encore vérifié sur le téléphone.
+
+## 2026-12-23, tremblements et QR code permanent : T46 (Claude Code, application)
+
+- Retour du responsable : effets des biscuits très réussis, mais l'éléphant tremble en courant ; le QR code doit rester le même.
+- Causes trouvées : animation de marche sans nombre entier de pas (saut de la pose à chaque tour), jambes jouées à 4,5 fois la vitesse, ombre recalculée une image sur deux (T45), palier brutal entre marche et course sur la manette, durée d'image non lissée.
+- Corrections : boucle d'une foulée complète (1,42 s) fondue sur elle-même, cadence limitée à 2,6 (3,3 avec un biscuit), ombre à chaque image et calée sur sa grille, allure progressive, caméra qui s'éloigne en douceur.
+- QR code : nom du Mac sur le réseau au lieu de l'adresse. La page se recharge seule quand le jeu change, jamais pendant une partie.
+- Vérifié sur le Mac : 30 parties simulées gagnées sur 30 (12 à 64 s), adresse permanente, fichiers privés refusés. Pas encore vérifié sur le téléphone.

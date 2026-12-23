@@ -59,6 +59,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T43 | Emballages mis en avant (demande du client) : les objets à ramasser sont des paquets GMC en relief, 11 parfums, tournés vers la caméra ; au ramassage le paquet se déchire et le biscuit en sort (0,9 s, coin de l'écran, sans arrêter le jeu) ; vrai paquet dans le compteur et à côté du coup de vitesse | À VALIDER par le client ; photo du biscuit Joker hors paquet à fournir (un éclair sort du paquet en attendant) | T42 | `produits.js`, `niveau.js`, `index.html` | 2026-12-23 |
 | T44 | Test sur téléphone sans mise en ligne : serveur local limité aux fichiers du jeu, adresse et QR code | FAIT, utilisé par le responsable sur son téléphone | T43 | `09_TOOLS/TEST_MOBILE/tester_sur_mobile.py` | 2026-12-23 |
 | T45 | Retour du test sur téléphone : jeu plus fluide, éléphant plus vif, coup de vitesse bien visible, fuite de Tonton au hasard | FAIT ; fluidité à confirmer sur le téléphone du responsable | T44 | `fluidite.js`, `jeu.js`, `niveau.js`, `pnj.js`, `decor.js`, `details.js`, `index.html` | 2026-12-23 |
+| T46 | Tremblements de l'éléphant corrigés ; QR code de test permanent et page qui se met à jour seule | FAIT côté Mac ; à confirmer sur le téléphone du responsable | T45 | `jeu.js`, `decor.js`, `09_TOOLS/TEST_MOBILE/tester_sur_mobile.py` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 

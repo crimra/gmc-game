@@ -240,7 +240,6 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = TACTILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false; // T45 : ombres recalculées une image sur deux (jeu.js)
 
   // Lumière : soleil chaud et haut (Pointe-Noire, 4° sud), ombres autour du joueur seulement.
   let soleil = null, hemi = null;
@@ -336,11 +335,16 @@ export function creerDecor({ scene, renderer, racine, ajouterMur, depart }) {
 
   console.log(`[GMC] décor : ${nbBat} bâtiments colorés, ${palmiers.length} palmiers, ${arbres.length} arbres, ${lampes.length} lampadaires`);
 
+  const versSoleil = new THREE.Vector3(), axeX = new THREE.Vector3(), axeY = new THREE.Vector3();
   return {
     surRoute, surBatiment, lampes, ciel, soleil, hemi, matLampe, DIR_SOLEIL,
-    maj(cible) { // le soleil suit le joueur pour garder des ombres nettes autour de lui
-      soleil.target.position.copy(cible);
-      soleil.position.copy(cible).addScaledVector(DIR_SOLEIL, 120);
+    maj(cible) { // le soleil suit le joueur, par pas d'un point entier de la carte d'ombre : les bords ne tremblent pas (T46)
+      const pas = 72 / soleil.shadow.mapSize.x;
+      versSoleil.copy(DIR_SOLEIL);
+      axeX.set(0, 1, 0).cross(versSoleil).normalize(); axeY.crossVectors(versSoleil, axeX);
+      const u = Math.round(cible.dot(axeX) / pas) * pas, v = Math.round(cible.dot(axeY) / pas) * pas;
+      soleil.target.position.copy(versSoleil).multiplyScalar(cible.dot(versSoleil)).addScaledVector(axeX, u).addScaledVector(axeY, v);
+      soleil.position.copy(soleil.target.position).addScaledVector(DIR_SOLEIL, 120);
     },
   };
 }
