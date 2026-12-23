@@ -32,6 +32,19 @@
   .a0, .a1, .a2 { animation: clignote 1.8s ease-in-out infinite; } .a1 { animation-delay: -.6s; } .a2 { animation-delay: -1.2s; }
   @media (max-height: 480px) { #chargement { gap: 8px; } #chargement img { width: 120px; } .guirlande { height: 80px; } .noel .sol { height: 80px; } }
   @media (prefers-reduced-motion: reduce) { .neige, .a0, .a1, .a2 { animation: none; } }
+  /* T59 : repère de Tonton à l'écran et explication au début de la mission */
+  #guide { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; will-change: transform; }
+  #guide .visage { position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 3px solid #f05a14; box-shadow: 0 0 0 2px var(--brun); }
+  #guideFleche { position: absolute; left: -54px; top: -54px; width: 108px; height: 108px; }
+  #guideFleche svg { width: 100%; height: 100%; animation: pulse .5s infinite alternate; }
+  #guideTexte { position: absolute; top: -76px; left: -70px; width: 140px; text-align: center; font-size: 15px; white-space: nowrap; }
+  #guide.haut #guideTexte { top: 30px; }
+  #indice { position: fixed; top: calc(144px + var(--h)); right: calc(8px + var(--d)); max-width: min(300px, calc(100vw - 16px)); display: flex; gap: 10px; align-items: center;
+            padding: 8px 12px; font-size: 15px; line-height: 1.2; z-index: 7; pointer-events: none; }
+  #indice::before { content: ''; position: absolute; right: 52px; top: -15px; border: 8px solid transparent; border-top: 0; border-bottom: 12px solid var(--brun); }
+  #indice .visage { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 3px solid #f05a14; box-sizing: border-box; }
+  #indice:not(.cache) ~ #objectif { display: none; }
+  #grandeCarte .visage { width: 24px; height: 24px; vertical-align: -6px; border-radius: 50%; border: 2px solid #f05a14; }
   #barre { height: 100%; width: 4%; background: linear-gradient(#ffd85a, #f2a600); transition: width .3s; }
   .joy { position: fixed; border-radius: 50%; pointer-events: none; display: none; }
   #joyBase { border: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
@@ -228,7 +241,9 @@
   <div class="compteur contour"><span id="icoScore"></span><span id="hudScore"></span></div>
   <div class="compteur contour boost cache" id="hudBoost"><span id="icoBoost"></span><span id="hudBoostTemps"></span></div>
 </div>
+<div id="indice" class="panneau cache"><img class="visage" alt=""><span>Voici Tonton ! Son visage est sur la carte. Suis la flèche pour le rattraper.</span></div>
 <div id="objectif" class="panneau cache"></div>
+<div id="guide" class="cache"><div id="guideFleche"><svg viewBox="-40 -40 80 80"><path d="M0-39 16-20Q0-26-16-20Z" fill="#f05a14" stroke="#2a1c10" stroke-width="3" stroke-linejoin="round"/></svg></div><img class="visage" alt=""><div id="guideTexte" class="contour"></div></div>
 <div id="toast" class="panneau"></div>
 <div id="ouverture" class="cache"></div>
 <button id="boutonFouiller" class="btn vert cache">Fouiller</button>
@@ -245,7 +260,7 @@
 <canvas id="miniCarte" class="cache" title="Ouvrir la carte (M)"></canvas>
 <div id="grandeCarte" class="cache">
   <canvas id="carteCanvas"></canvas>
-  <div class="legende contour">Carte du quartier Lumumba : flèche verte = toi, « ! » orange = Tonton, points jaunes = biscuits<br>
+  <div class="legende contour">Carte du quartier Lumumba : flèche verte = toi, <img class="visage" alt="visage"> = Tonton, points jaunes = biscuits<br>
   <small>Données cartographiques © les contributeurs d'OpenStreetMap (ODbL)</small></div>
   <button id="fermerCarte" class="btn">Fermer la carte</button>
 </div>

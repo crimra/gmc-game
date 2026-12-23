@@ -306,3 +306,8 @@
 - Demande du responsable : sentir Noël dès l'écran de chargement. Ajout : guirlandes lumineuses, neige, sapins, cadeaux et titre « Retrouve le 25 ». Les guirlandes sont aussi au menu, le décor reste sur l'écran « connexion coupée ». Dessins libres (ARTISTIC) écrits dans la page, aucun fichier à télécharger.
 - Vérifié sur le Mac : 375 x 812, 320 x 568, 812 x 375 ; 6 parties sur 6 gagnées.
 - Nouvelle règle du responsable : envoyer chaque modification sur GitHub, mais toujours demander son accord avant une mise en ligne sur Netlify, pour économiser les crédits. Remplace la règle « GitHub et Netlify à chaque fois ».
+
+## 2026-12-23, T59 et T60 : trouver Tonton, suivre les crédits
+- T59, demande du responsable : certains joueurs ne regardent pas la carte. Ajout d'un repère à l'écran : visage de Tonton, flèche vers lui, distance en mètres. Le même visage remplace le « ! » sur la mini-carte et la grande carte. Une bulle l'explique pendant 8 secondes au début de chaque mission. Portrait pris sur le modèle 3D du jeu, aucun fichier ajouté.
+- Vérifié sur le Mac : 375 x 812, 320 x 568, 812 x 375 ; 12 parties sur 12 gagnées. Limite : pas encore vu sur un vrai téléphone.
+- T60 : `00_PRODUCTION/PLANNING/SUIVI_CREDITS_NETLIFY.md` et e-mail de rappel. Correction : l'offre est à 1000 crédits par mois, pas 300. Le solde exact n'est pas lisible de façon fiable par l'outil Netlify (il affiche 0 utilisé après trois mises en ligne), donc pas d'alerte automatique à 100.

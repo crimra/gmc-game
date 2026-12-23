@@ -72,6 +72,8 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T56 | Une mission s'ouvre chaque jour à minuit, avec cadenas et temps restant | FAIT ; mission 1 toujours ouverte (tests), 2 le 25 décembre, 3 le 26 (`PREMIER_JOUR`) | T55 | `niveau.js`, `index.html` | 2026-12-23 |
 | T57 | Heure des missions prise sur le serveur du site, jamais sur le téléphone | FAIT ; vérifié sur le Mac | T56 | `heure.js`, `niveau.js` | 2026-12-23 |
 | T58 | Ambiance de Noël à l'écran de chargement et au menu | FAIT ; vérifié sur le Mac, pas encore en ligne (accord à demander) | T52 | `index.html`, `reseau.js` | 2026-12-23 |
+| T59 | Repère de Tonton à l'écran (visage, flèche, distance) et sur la carte | FAIT ; vérifié sur le Mac, pas encore en ligne (accord à demander) | T36 | `guide.js`, `carte.js`, `jeu.js`, `index.html` | 2026-12-23 |
+| T60 | Rappel des crédits Netlify | FAIT ; e-mail envoyé, recharge automatique à décider par le responsable | T54 | `SUIVI_CREDITS_NETLIFY.md` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 

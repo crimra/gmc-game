@@ -86,7 +86,7 @@ function nomsDeRues(geo) {
   });
 }
 
-export async function creerCarte({ joueur, cam, getJeu, reperes }) {
+export async function creerCarte({ joueur, cam, getJeu, reperes, visage = null }) {
   const geo = await (await fetch(GEOJSON)).json();
   const fond = dessinerFond(geo), rues = nomsDeRues(geo);
   const lieux = reperes ? reperes.reperes : [];
@@ -115,6 +115,14 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     if (texte) { g.fillStyle = '#fff'; g.font = `${r * 1.3}px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texte, x, y + 1); }
   };
 
+  const tonton = (g, x, y, r) => { // T59 : le visage de Tonton, cerclé d'orange qui bat
+    if (!visage) return pastille(g, x, y, r * 0.75, '#f08a24', '!');
+    const bat = r * (1.25 + 0.3 * Math.sin(performance.now() / 220));
+    g.fillStyle = 'rgba(240,80,20,.4)'; g.beginPath(); g.arc(x, y, bat, 0, 7); g.fill();
+    g.drawImage(visage, x - r, y - r, 2 * r, 2 * r);
+    g.strokeStyle = '#f05a14'; g.lineWidth = r / 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  };
+
   function dessinerMini() {
     const T = TAILLE * dpr, R = T / 2, ech = R / RAYON_M; // pixels écran par mètre
     const jx = joueur.position.x, jy = -joueur.position.z;
@@ -129,14 +137,14 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const pt = (x, y) => [(x - jx) * ech, -(y - jy) * ech];
     for (const [x, y] of o.b) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 4 * dpr, '#FBB717'); mg.restore(); }
     for (const [x, y] of o.c) { const [u, v] = pt(x, y); mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 6 * dpr, '#1E7332', '?'); mg.restore(); }
-    if (o.t) { // Tonton : toujours affiché, collé au bord s'il est loin
-      let [u, v] = pt(o.t[0], o.t[1]); const lim = R - 10 * dpr, m = Math.max(Math.abs(u), Math.abs(v));
-      if (m > lim) { u *= lim / m; v *= lim / m; }
-      mg.save(); mg.translate(u, v); mg.rotate(capRad); pastille(mg, 0, 0, 8 * dpr, '#f08a24', '!'); mg.restore();
-    }
     for (const l of lieux) {
       const [u, v] = pt(l.x, l.y); if (Math.abs(u) > R || Math.abs(v) > R) continue;
       mg.save(); mg.translate(u, v); mg.rotate(capRad); badge(mg, 0, 0, 13 * dpr, CATEGORIES[l.categorie] || CATEGORIES.lieu); mg.restore();
+    }
+    if (o.t) { // Tonton : toujours affiché, collé au bord s'il est loin
+      let [u, v] = pt(o.t[0], o.t[1]); const lim = R - 17 * dpr, m = Math.max(Math.abs(u), Math.abs(v));
+      if (m > lim) { u *= lim / m; v *= lim / m; }
+      mg.save(); mg.translate(u, v); mg.rotate(capRad); tonton(mg, 0, 0, 12 * dpr); mg.restore();
     }
     mg.restore();
     fleche(mg, R, R, cap - capRad, 9 * dpr);                // orientation réelle de la mascotte
@@ -170,7 +178,7 @@ export async function creerCarte({ joueur, cam, getJeu, reperes }) {
     const o = objets();
     for (const [x, y] of o.b) { const [u, v] = pt(x, y); pastille(gg, u, v, 5 * dpr, '#FBB717'); }
     for (const [x, y] of o.c) { const [u, v] = pt(x, y); pastille(gg, u, v, 8 * dpr, '#1E7332', '?'); }
-    if (o.t) { const [u, v] = pt(o.t[0], o.t[1]); pastille(gg, u, v, 11 * dpr, '#f08a24', '!'); }
+    if (o.t) { const [u, v] = pt(o.t[0], o.t[1]); tonton(gg, u, v, 16 * dpr); }
     const [u, v] = pt(joueur.position.x, -joueur.position.z);
     gg.fillStyle = 'rgba(30,115,50,0.25)'; gg.beginPath(); gg.arc(u, v, 22 * dpr, 0, 7); gg.fill();
     fleche(gg, u, v, cap, 12 * dpr);

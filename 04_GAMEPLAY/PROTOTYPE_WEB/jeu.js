@@ -13,6 +13,7 @@ import { creerReperes } from './reperes.js';
 import { creerCampagne } from './campagne.js';
 import { creerNoel, textureRonde } from './noel.js';
 import { creerCarte } from './carte.js';
+import { creerGuide, portraitTonton } from './guide.js';
 import { chargerIcones } from './icones.js';
 import { creerPnj } from './pnj.js';
 import { photographier } from './story.js';
@@ -309,7 +310,7 @@ const commandes = document.getElementById('commandes');
 const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = -THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
+let fps = 60, capJoueur = -THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null, guide = null;
 const debug = new URLSearchParams(location.search).has('debug');
 let numero = 0, distCam = 11;
 const traits = document.getElementById('vitesse');
@@ -438,6 +439,7 @@ function boucle(t = 0) {
   distCam += (d - distCam) * Math.min(1, dt * (d < distCam ? 25 : 5));
   camera.position.copy(pivot).addScaledVector(versCam, distCam);
   camera.lookAt(pivot);
+  if (guide) guide.maj(dt);
 
   const p = joueur.position;
   if (debug) {
@@ -517,8 +519,11 @@ async function installer(gltf) {
     },
   });
   window.GMC.jeu = jeu;
+  let visage = null;
+  try { if (pnj) visage = portraitTonton(renderer, pnj.fabriquerTonton); } catch (e) { console.error('[GMC] portrait de Tonton', e); }
+  guide = creerGuide({ camera, joueur, getJeu: () => jeu, visage });
   try {
-    carte = await creerCarte({ joueur, cam, getJeu: () => jeu, reperes });
+    carte = await creerCarte({ joueur, cam, getJeu: () => jeu, reperes, visage });
     window.GMC.carte = carte;
   } catch (e) { console.error('[GMC] carte non chargée', e); }
   await attendreMascotte;
