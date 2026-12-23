@@ -1,5 +1,5 @@
 // GAME GMC, produits GMC : photos officielles fournies par le responsable (2026-12-19), biscuits hors paquet et paquets.
-// Biscuits : objets à ramasser dans le quartier. Paquets : interface (menu, ramassage, fin de jour).
+// T43 : les paquets sont les objets à ramasser (sachet en relief) ; le biscuit sort du paquet au ramassage.
 import * as THREE from 'three';
 
 const DOSSIER = 'assets/produits/';
@@ -37,23 +37,55 @@ function detourerBlanc(img) {
   return c;
 }
 
+// ---------- Paquet en relief ----------
+// La photo est plaquée sur une grille bombée : l'épaisseur vient de la distance au bord de la silhouette (ARTISTIC).
+const LARGEUR_PAQUET = 2.6, EPAISSEUR = 0.26, GRILLE_X = 40, GRILLE_Y = 20; // mètres, mètres, mailles
+function relief(img) {
+  const W = GRILLE_X + 1, H = GRILLE_Y + 1;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+  const px = g.getImageData(0, 0, W, H).data, bord = [];
+  const plein = (x, y) => x >= 0 && y >= 0 && x < W && y < H && px[(y * W + x) * 4 + 3] > 128;
+  for (let y = -1; y <= H; y++) for (let x = -1; x <= W; x++) if (!plein(x, y)) bord.push([x, y]);
+  const h = LARGEUR_PAQUET * img.height / img.width, mx = LARGEUR_PAQUET / GRILLE_X, my = h / GRILLE_Y;
+  const geo = new THREE.PlaneGeometry(LARGEUR_PAQUET, h, GRILLE_X, GRILLE_Y), pos = geo.attributes.position;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let d = 0;
+    if (plein(x, y)) { d = Infinity; for (const [bx, by] of bord) d = Math.min(d, Math.hypot((bx - x) * mx, (by - y) * my)); }
+    const k = Math.min(1, d / (h * 0.42));
+    pos.setZ(y * W + x, EPAISSEUR * Math.sqrt(1 - (1 - k) ** 2));
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
 const cache = new Map();
-export function textureBiscuit(gamme) {
-  if (cache.has(gamme)) return cache.get(gamme);
-  const info = GAMMES[gamme];
-  const promesse = new Promise((ok, ko) => {
+export function modelePaquet(nom) { // { geometrie, matiere } partagés entre tous les paquets identiques
+  if (!cache.has(nom)) cache.set(nom, new Promise((ok, ko) => {
     const img = new Image();
     img.onload = () => {
-      const source = info.fondBlanc ? detourerBlanc(img) : img;
-      const t = info.fondBlanc ? new THREE.CanvasTexture(source) : new THREE.Texture(source);
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true;
-      t.userData.ratio = img.width / img.height;
-      ok(t);
+      const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true;
+      ok({ nom, geometrie: relief(img), matiere: new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide,
+        roughness: 0.35, metalness: 0.05, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.7 }) });
     };
-    img.onerror = () => ko(new Error('photo introuvable : ' + urlBiscuit(gamme)));
-    img.src = urlBiscuit(gamme);
-  });
-  cache.set(gamme, promesse);
-  return promesse;
+    img.onerror = () => { cache.delete(nom); ko(new Error('photo introuvable : ' + urlPaquet(nom))); };
+    img.src = urlPaquet(nom);
+  }));
+  return cache.get(nom);
 }
-export function prechargerBiscuits(gammes) { return Promise.all(gammes.map(textureBiscuit)); }
+// Paquets d'une famille, avec leur gamme : [{ gamme, nom }]
+export const paquetsDeGammes = gammes => gammes.flatMap(gamme => GAMMES[gamme].paquets.map(nom => ({ gamme, nom })));
+
+// Biscuit seul pour l'interface (fond blanc retiré si besoin) ; null si la photo hors paquet manque (Joker).
+const vues = new Map();
+export function vueBiscuit(gamme) {
+  const info = GAMMES[gamme];
+  if (info.paquet) return Promise.resolve(null);
+  if (!info.fondBlanc) return Promise.resolve(urlBiscuit(gamme));
+  if (!vues.has(gamme)) vues.set(gamme, new Promise(ok => {
+    const img = new Image();
+    img.onload = () => ok(detourerBlanc(img).toDataURL());
+    img.onerror = () => ok(null);
+    img.src = urlBiscuit(gamme);
+  }));
+  return vues.get(gamme);
+}

@@ -203,3 +203,11 @@
 - Après, 36 parties simulées (6 par cas). Avec biscuits : 18 gagnées sur 18 (jour 1 : 21 à 71 s, jour 2 : 13 à 19 s, jour 3 : 19 à 65 s). Sans chercher de biscuits : 14 gagnées sur 18 (4 perdues : 1 au jour 1, 3 au jour 3).
 - Reste : le jour 2 avec biscuits est le plus rapide des trois.
 - Vérifié : écran « Temps écoulé », refus de Tonton sans biscuit au jour 3, deux pouces à la fois, pouce posé à la capture, scène et écran de fin, 60 images par seconde sur l'ordinateur (menu).
+
+## 2026-12-23, emballages mis en avant : T43 (Claude Code, application)
+
+- Demande du client : voir davantage l'emballage. Accord du responsable sur trois points : paquets dans la rue, ouverture au ramassage, paquet dans les compteurs ; l'ouverture ne doit pas ralentir le jeu.
+- Paquets de 2,6 m de large (ARTISTIC), en relief calculé depuis la silhouette de la photo, sans génération payante ; grossis jusqu'à 1,7 fois de loin.
+- Photos d'origine fournies en haute définition (la plupart 2000 px de large) ; celles du jeu sont réduites à 480 px pour le poids.
+- Vérifié (format téléphone simulé, sur l'ordinateur) : 60 images par seconde en partie, ouverture affichée puis masquée, 5 parties simulées gagnées sur 5 sur les 3 jours. Pas testé sur un vrai téléphone.
+- Pas fait, proposé pour la suite : paquets sur les étals, panneaux GMC, collection des 11 paquets.

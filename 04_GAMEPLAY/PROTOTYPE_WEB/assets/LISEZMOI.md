@@ -10,5 +10,5 @@
 
 Notes :
 - Personnages : couleurs de peau et de vêtements changées dans le code (`pnj.js`) pour coller au quartier (ARTISTIC).
-- Joker n'a pas de photo hors paquet : le jeu montre son paquet. Galetty : fond blanc rendu transparent dans le code.
+- Depuis T43, on ramasse des paquets et le biscuit en sort. Joker n'a pas de photo hors paquet : un éclair sort du paquet en attendant. Galetty : fond blanc rendu transparent dans le code.
 - Le dépôt est public : les photos produits y sont visibles, comme dans le jeu en ligne.

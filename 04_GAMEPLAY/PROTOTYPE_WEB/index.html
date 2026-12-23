@@ -132,6 +132,25 @@
     .compteur .ico { width: 18px; height: 18px; }
     #objectif { top: 158px; max-width: calc(100vw - 16px); font-size: 13px; }
   }
+  /* T43 : paquets à l'écran */
+  .ico-paquet { height: 24px; width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+  #hudBoost .ico-paquet { height: 34px; }
+  #ouverture { position: fixed; right: 10px; top: 215px; width: min(38vw, 230px); z-index: 7; pointer-events: none; text-align: center; }
+  #ouverture .sachet { position: relative; animation: sachetArrive .22s ease-out both; }
+  #ouverture .sachet img, #ouverture .sachet .contenu { filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
+  #ouverture .gauche, #ouverture .droite { width: 100%; display: block; }
+  #ouverture .droite { position: absolute; inset: 0; animation: moitieDroite .5s .35s ease-in both;
+    clip-path: polygon(36% 0, 40% 14%, 35% 28%, 41% 42%, 35% 56%, 41% 70%, 36% 84%, 40% 100%, 100% 100%, 100% 0); }
+  #ouverture .gauche { animation: moitieGauche .5s .35s ease-in both;
+    clip-path: polygon(0 0, 36% 0, 40% 14%, 35% 28%, 41% 42%, 35% 56%, 41% 70%, 36% 84%, 40% 100%, 0 100%); }
+  #ouverture .contenu { position: absolute; left: 50%; top: 50%; width: 62%; max-height: 150%; object-fit: contain;
+    animation: biscuitSort .5s .4s cubic-bezier(.2,1.5,.4,1) both; }
+  #ouverture .eclair .ico { width: 70px; height: 70px; color: #fbb717; }
+  #ouverture .gain { font-size: 14px; margin-top: 10px; color: #fff; }
+  @keyframes sachetArrive { from { transform: scale(.3) rotate(-12deg); } to { transform: none; } }
+  @keyframes moitieGauche { to { transform: translate(-28%, 25%) rotate(-28deg); opacity: 0; } }
+  @keyframes moitieDroite { to { transform: translate(24%, 35%) rotate(22deg); opacity: 0; } }
+  @keyframes biscuitSort { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -152,6 +171,7 @@
 </div>
 <div id="objectif" class="panneau cache"></div>
 <div id="toast" class="panneau"></div>
+<div id="ouverture" class="cache"></div>
 <button id="boutonFouiller" class="btn vert cache">Fouiller</button>
 <div id="ecran" class="cache"><div id="ecranContenu" class="panneau"></div></div>
 <div id="scene" class="cache"><div class="dialogue panneau"><div class="orateur contour" id="sceneOrateur"></div>

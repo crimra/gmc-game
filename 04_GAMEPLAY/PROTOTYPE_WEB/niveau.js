@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
-import { GAMMES, urlPaquet, textureBiscuit, prechargerBiscuits } from './produits.js';
+import { GAMMES, urlPaquet, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
 // Ordre et dates d'ouverture : À CONFIRMER. ouverture null = ouvert (test).
@@ -196,20 +196,26 @@ function texteSprite(texte) {
   return s;
 }
 // Biscuit à ramasser : la vraie photo du produit (fournie par GMC), toujours face à la caméra, qui flotte.
-function creerBiscuit(texture, paquet) {
+function creerPaquet(modele) { // T43 : sachet GMC en relief, toujours tourné vers la caméra avec un léger balancement
   const g = new THREE.Group();
-  const largeur = paquet ? 1.4 : 1.1, r = texture.userData.ratio || 1;
-  const photo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, alphaTest: 0.05 }));
-  photo.scale.set(largeur, largeur / r, 1);
-  photo.position.y = 1.0;
-  const halo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.55, 32),
+  const sachet = new THREE.Mesh(modele.geometrie, modele.matiere);
+  sachet.castShadow = true;
+  let cap = 0, taille = 1;
+  sachet.onBeforeRender = (r, s, camera) => {
+    if (!camera.isPerspectiveCamera) return;
+    const dx = camera.position.x - g.position.x, dz = camera.position.z - g.position.z;
+    cap = Math.atan2(dx, dz);
+    taille = Math.min(1.7, Math.max(1, Math.hypot(dx, dz) / 14)); // plus grand de loin : la marque reste lisible
+  };
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.05, 32),
     new THREE.MeshBasicMaterial({ color: 0xfbb717, transparent: true, opacity: 0.55, depthWrite: false }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = 0.05;
-  g.add(photo, halo, faisceau(0xfbb717));
+  g.add(sachet, halo, faisceau(0xfbb717));
   const phase = Math.random() * 6;
   g.userData.anime = (t) => {
-    photo.position.y = 1.0 + Math.sin(t * 2.2 + phase) * 0.12;
-    photo.material.rotation = Math.sin(t * 1.3 + phase) * 0.18;
+    sachet.scale.setScalar(taille);
+    sachet.position.y = 0.5 + 0.95 * taille + Math.sin(t * 2.2 + phase) * 0.12;
+    sachet.rotation.set(-0.3, cap + Math.sin(t * 1.6 + phase) * 0.5, Math.sin(t * 1.3 + phase) * 0.1, 'YXZ');
     halo.scale.setScalar(1 + Math.sin(t * 3 + phase) * 0.12);
   };
   return g;
@@ -254,6 +260,20 @@ function toast(texte, duree = 2600, image = null) {
   clearTimeout(toast.minuteur);
   toast.minuteur = setTimeout(() => t.classList.remove('visible'), duree);
 }
+// Ouverture du paquet dans un coin de l'écran (0,9 s) : le jeu ne s'arrête pas, le coup de vitesse est déjà parti.
+async function ouvrirPaquet(b) {
+  const el = $('ouverture'), jeton = ouvrirPaquet.jeton = (ouvrirPaquet.jeton || 0) + 1;
+  const biscuit = await vueBiscuit(b.gamme);
+  if (jeton !== ouvrirPaquet.jeton) return; // un autre paquet a été ramassé entre-temps
+  const u = urlPaquet(b.nom);
+  el.innerHTML = `<div class="sachet"><img class="gauche" src="${u}" alt=""><img class="droite" src="${u}" alt="">
+    ${biscuit ? `<img class="contenu" src="${biscuit}" alt="">` : `<span class="contenu eclair">${ico('lightning')}</span>`}</div>
+    <div class="gain contour">${b.gamme} : vitesse +${Math.round((BOOST.facteur - 1) * 100)} % !</div>`;
+  el.classList.remove('cache');
+  clearTimeout(ouvrirPaquet.fin);
+  ouvrirPaquet.fin = setTimeout(() => el.classList.add('cache'), 1300);
+}
+const imagePaquet = nom => `<img class="ico-paquet" src="${urlPaquet(nom)}" alt="">`;
 const urlBiscuitDe = g => 'assets/produits/' + GAMMES[g].biscuit;
 const paquetsDe = n => n.gammes.flatMap(g => GAMMES[g].paquets).map(urlPaquet);
 const formatTemps = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -289,7 +309,6 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   const cases = zonePraticable(murs, depart, RAYON_FUITE);
   console.log(`[GMC] zone praticable : ${cases.length} cases de 2 m autour du départ`);
   $('icoChrono').innerHTML = ico('timer');
-  $('icoBiscuit').innerHTML = ico('cookie');
   $('icoScore').innerHTML = ico('star');
   $('icoBoost').innerHTML = ico('lightning');
   $('boutonFouiller').innerHTML = `${ico('question')} Ouvrir`;
@@ -307,8 +326,9 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   async function demarrer(index) {
     vider();
     const n = NIVEAUX[index], alea = aleatoire(n.graine);
-    let textures = [];
-    try { textures = await prechargerBiscuits(n.gammes); } catch (e) { console.error('[GMC]', e); }
+    const paquets = paquetsDeGammes(n.gammes);
+    const modelesPaquets = await Promise.all(paquets.map(q => modelePaquet(q.nom).catch(e => { console.error('[GMC]', e); return null; })));
+    for (const gamme of n.gammes) vueBiscuit(gamme).then(u => { if (u) new Image().src = u; }); // prêt avant le premier ramassage
     const nb = NB_BISCUITS + NB_FAUSSES_PISTES + 1;
     const places = choisirPositions(cases, depart, nb, alea);
     if (places.length < nb) console.warn('[GMC] pas assez de places libres', places.length);
@@ -325,10 +345,10 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
       index, n, score: 0, temps: 0, fini: false, faussesPistes: 0, ramasses: 0, boost: 0,
       cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, souffle: 0, anim: tonton },
       biscuits: placesBiscuits.map((p, i) => {
-        const k = i % n.gammes.length, gamme = n.gammes[k];
-        const objet = textures[k] ? creerBiscuit(textures[k], GAMMES[gamme].paquet) : creerCaisse();
+        const k = i % paquets.length, { gamme, nom } = paquets[k];
+        const objet = modelesPaquets[k] ? creerPaquet(modelesPaquets[k]) : creerCaisse();
         objet.position.set(p.x, 0, p.z); scene.add(objet);
-        return { objet, gamme, pris: false };
+        return { objet, gamme, nom, pris: false };
       }),
       caisses: placesCaisses.map((p, i) => {
         const objet = creerCaisse(); objet.position.set(p.x, 0, p.z); scene.add(objet);
@@ -336,6 +356,8 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
       }),
     };
     replacer();
+    $('icoBiscuit').innerHTML = imagePaquet(paquets[0].nom);
+    $('ouverture').classList.add('cache');
     $('ecran').classList.add('cache');
     $('hud').classList.remove('cache');
     majHud();
@@ -553,8 +575,8 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
       etat.dernier = b;
       if (!b.compte) { b.compte = true; etat.ramasses++; etat.score += POINTS.biscuit; }
       etat.boost = Math.min(12, etat.boost + BOOST.duree);
-      const paquets = GAMMES[b.gamme].paquets;
-      toast(`${b.gamme} : vitesse +${Math.round((BOOST.facteur - 1) * 100)} % !`, 1400, urlPaquet(paquets[etat.ramasses % paquets.length]));
+      ouvrirPaquet(b);
+      $('icoBiscuit').innerHTML = $('icoBoost').innerHTML = imagePaquet(b.nom);
       pnj?.reagir?.('biscuit', p);
     }
     caisseProche = null;
