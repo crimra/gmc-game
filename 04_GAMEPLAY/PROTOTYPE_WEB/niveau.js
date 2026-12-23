@@ -296,6 +296,9 @@ const formatTemps = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).pad
 const DEBUT = new Date(PREMIER_JOUR + 'T00:00:00+01:00').getTime();
 const LOCAL = /^(localhost|127\.|192\.168\.|10\.|.*\.local$)/.test(location.hostname); // ?missions=toutes : essais sur ce Mac seulement
 const TOUTES = LOCAL && new URLSearchParams(location.search).get('missions') === 'toutes';
+// Date écrite pour le joueur : heure du serveur, à Pointe-Noire. Vide si le serveur n'a pas répondu, jamais celle du téléphone.
+const dateDuJour = () => maintenant() === null ? '' : new Date(maintenant()).toLocaleDateString('fr-FR',
+  { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Brazzaville' });
 const ouverture = n => DEBUT + (n.jour - 1) * 86400e3;
 const ouvert = n => n.jour === 1 || TOUTES || (maintenant() !== null && maintenant() >= ouverture(n)); // heure du serveur
 function attente(n) { // « Ouvre dans 5 h 12 min »
@@ -472,7 +475,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
       titre: finale ? "J'ai sauvé Noël !" : "J'ai attrapé Tonton !", score: e.score, record,
       detail: [['Tonton attrapé', `+${POINTS.attrape}`], [`Temps ${formatTemps(e.temps)}`, `+${e.bonus}`],
         [`${e.ramasses} biscuit${e.ramasses > 1 ? 's' : ''}`, `+${e.ramasses * POINTS.biscuit}`]],
-      date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
+      date: dateDuJour(),
       paquets: paquetsDe(e.n).slice(0, 4),
     };
     return reseau => creerStory(photo, { ...infos, reseau });
@@ -480,6 +483,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
 
   async function afficherFin(record, s) {
     const e = etat;
+    if (maintenant() === null) await reglerHeure();
     const RESEAUX = Object.keys(COMPTES), images = {}, dessiner = preparerStory(record);
     const essayer = r => dessiner(r).catch(x => { console.error('[GMC] image de score', x); return null; });
     const imageStory = images[RESEAUX[0]] = await essayer(RESEAUX[0]);
@@ -540,6 +544,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
 
   // Le cadenas s'ouvre tout seul, même si la page est restée ouverte.
   setInterval(() => {
+    if (etat || $('ecran').classList.contains('cache')) return; // jamais pendant une partie : le menu l'arrêterait
     const verrous = [...document.querySelectorAll('[data-attente]')];
     if (verrous.length && maintenant() === null) reglerHeure();
     if (verrous.some(e => ouvert(NIVEAUX[e.dataset.attente]))) return menu();

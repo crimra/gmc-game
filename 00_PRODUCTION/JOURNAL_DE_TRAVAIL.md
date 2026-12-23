@@ -312,3 +312,9 @@
 - Vérifié sur le Mac : 375 x 812, 320 x 568, 812 x 375 ; 12 parties sur 12 gagnées. Limite : pas encore vu sur un vrai téléphone.
 - T60 : `00_PRODUCTION/PLANNING/SUIVI_CREDITS_NETLIFY.md` et e-mail de rappel. Correction : l'offre est à 1000 crédits par mois, pas 300. Le solde exact n'est pas lisible de façon fiable par l'outil Netlify (il affiche 0 utilisé après trois mises en ligne), donc pas d'alerte automatique à 100.
 - T58 et T59 mis en ligne ensemble avec l'accord du responsable (4e mise en ligne, 15 crédits).
+
+## 2026-12-23, T61 : toutes les dates viennent du serveur
+- Règle du responsable, valable pour tout le jeu : aucune date ni heure ne vient du téléphone du joueur. Il restait la date de l'image de score, corrigée (heure de Pointe-Noire). Aucune autre horloge du téléphone dans le code.
+- Bug trouvé pendant l'essai : à l'ouverture d'une mission, le menu se rafraîchissait même pendant une partie et l'arrêtait. Corrigé.
+- Vérifié sur le Mac avec un téléphone réglé en mars 2027 et un serveur au 25 décembre : l'image affiche « 25 décembre 2026 », la partie continue, les cadenas s'ouvrent au menu.
+- Pas encore en ligne : à joindre à la prochaine mise en ligne, avant le 25 décembre à 0 h, avec l'accord du responsable.
