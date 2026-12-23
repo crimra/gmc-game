@@ -2,6 +2,7 @@
 // Héros : mascotte GMC (modèle généré, squelette et cycle de marche Meshy). Valeurs ARTISTIC : à régler au test.
 // Repère Three.js du blockout : x = est, y = haut, z = sud (nord = -z), mètres.
 
+import { chargementRate } from './reseau.js'; // en premier
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
@@ -92,7 +93,8 @@ let mascotte = null, melangeur = null, marche = null, phaseRepos = 0;
 // Cadence des pas (ARTISTIC) : le cycle mesuré avance d'environ 0,6 m/s à vitesse 1. Le jouer à la vitesse
 // exacte du jeu (4 à 7 m/s) donnerait des jambes floues : on accélère moins, au prix d'un léger glissement.
 const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 2.6, CADENCE_ELAN = 3.3; // T46 : à 4,5 les jambes semblaient vibrer
-let mascottePrete; const attendreMascotte = new Promise(ok => { mascottePrete = ok; });
+let mascottePrete, mascotteRatee; const attendreMascotte = new Promise((ok, ko) => { mascottePrete = ok; mascotteRatee = ko; });
+attendreMascotte.catch(() => {}); // traité dans installer()
 new GLTFLoader().load(GLB_MASCOTTE, g => {
   const m = g.scene;
   m.getObjectByName('Icosphere')?.removeFromParent(); // aide technique livrée avec le rig, à ne pas afficher
@@ -124,7 +126,7 @@ new GLTFLoader().load(GLB_MASCOTTE, g => {
   }
   mascottePrete();
   console.log(`[GMC] mascotte chargée, animation : ${clip ? clip.name : 'aucune'}`);
-}, undefined, err => { mascottePrete(); console.error('[GMC] mascotte non chargée, capsule conservée', err); });
+}, undefined, err => mascotteRatee(err)); // pas de partie sans l'éléphant : message et bouton Réessayer
 
 // T46 : l'animation livrée ne contient pas un nombre entier de pas, la pose sautait à chaque tour. On garde l'extrait
 // dont la première et la dernière pose se ressemblent le plus, et on fond les dernières images vers la première.
@@ -451,7 +453,7 @@ function boucle(t = 0) {
   requestAnimationFrame(boucle);
 }
 
-new GLTFLoader().load(GLB, async gltf => {
+async function installer(gltf) {
   await chargerIcones(); // police Lilita One et icônes Phosphor avant toute interface
   const racine = gltf.scene;
   let nbVis = 0, nbCol = 0;
@@ -517,8 +519,5 @@ new GLTFLoader().load(GLB, async gltf => {
   await attendreMascotte;
   boucle();
   document.getElementById('chargement').remove(); // seulement quand tout est prêt : plus d'écran vide
-}, undefined, err => {
-  document.getElementById('chargement').textContent =
-    'Impossible de charger le quartier (' + GLB + '). Ouvrir la page via un serveur local, pas en double-cliquant le fichier.';
-  console.error(err);
-});
+}
+new GLTFLoader().load(GLB, gltf => installer(gltf).catch(chargementRate), undefined, chargementRate);

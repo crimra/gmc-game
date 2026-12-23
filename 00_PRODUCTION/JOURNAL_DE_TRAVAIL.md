@@ -267,3 +267,9 @@
 - T48 à T50 envoyés sur GitHub avec l'accord du responsable.
 - Au partage, le jeu copie maintenant le hashtag avec le lien. Le tag GMC est prêt (image et texte copié) mais vide : aucun nom de compte trouvé dans les documents, il est attendu du responsable. Vérifié sur le Mac avec un partage simulé et un nom fictif, non enregistré.
 - Comptes donnés par le responsable (liens) : Instagram `@grands_moulins_du_congo_gmc`, Facebook `grandsmoulinsducongo`, TikTok `@gmc_biscuits`. Noms différents, donc un bouton de partage par réseau : le compte correspondant est écrit sur l'image et copié avec le hashtag et le lien. Le menu du téléphone s'ouvre ensuite, le joueur y choisit l'application. Vérifié sur le Mac avec un partage simulé, en 375 x 812 et 320 x 568.
+
+## 2026-12-23, T52 : moteur dans le jeu, chargement résistant
+- Three.js 0.160.0 (licence MIT, environ 800 Ko, 4 fichiers) copié dans `assets/moteur/`, accord du responsable. Le chargement ne demande plus rien hors du site du jeu (vérifié : 60 fichiers, 6 Mo, 0 extérieur).
+- Défaut trouvé pendant l'essai : une seule coupure figeait l'écran de chargement. Chaque fichier passant par fetch est maintenant redemandé jusqu'à 4 fois (`reseau.js`) ; sinon, message et bouton Réessayer.
+- Essais sur le Mac : 75 coupures provoquées, le jeu démarre en 16 s ; mascotte toujours coupée, le bouton Réessayer s'affiche ; 12 parties simulées sur 12 gagnées.
+- Limite : les fichiers de code (.js) et les images chargées par balise ne passent pas par cette reprise.

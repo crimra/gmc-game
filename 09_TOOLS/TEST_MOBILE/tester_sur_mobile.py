@@ -43,6 +43,7 @@ class Serveur(http.server.ThreadingHTTPServer):
     """Écoute sur toutes les connexions (IPv4 et IPv6) : le test continue si le Mac change de réseau."""
     address_family = socket.AF_INET6
     daemon_threads = True
+    request_queue_size = 128  # le jeu demande une quarantaine de fichiers d'un coup
 
     def server_bind(self):
         self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)

@@ -65,6 +65,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T49 | Version mobile : vrai logo GMC sur l'écusson, fichiers allégés (environ 12 Mo vers 5,5 Mo), écran de chargement, encoches, petits écrans, téléphone couché | FAIT côté Mac ; à vérifier sur téléphone | T48 | `09_TOOLS/ALLEGER/`, `assets/leger/`, `index.html`, `jeu.js` | 2026-12-23 |
 | T50 | Circulation : voitures sur les rues reliées, voie de droite, sens uniques, rond-point, distances, demi-tour seulement en impasse | FAIT côté Mac ; à vérifier par le responsable | T39 | `circulation.js`, `pnj.js`, `09_TOOLS/TESTS/essai_circulation.mjs` | 2026-12-23 |
 | T51 | Hashtag #SauvonsLe25 et tag du compte GMC sur l'image de score et dans le texte copié au partage | FAIT côté Mac : un bouton par réseau, avec le bon compte (`COMPTES` dans `story.js`) ; à vérifier sur téléphone en ligne | T48 | `story.js`, `niveau.js` | 2026-12-23 |
+| T52 | Moteur 3D dans le jeu (plus aucun site extérieur) et chargement qui résiste aux coupures réseau | FAIT côté Mac ; à vérifier sur téléphone avec les données MTN | T49 | `assets/moteur/`, `reseau.js`, `jeu.js`, `index.html`, `tester_sur_mobile.py` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 
