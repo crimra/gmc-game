@@ -74,8 +74,8 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T58 | Ambiance de Noël à l'écran de chargement et au menu | FAIT ; en ligne le 2026-12-23, à voir sur téléphone | T52 | `index.html`, `reseau.js` | 2026-12-23 |
 | T59 | Repère de Tonton à l'écran (visage, flèche, distance) et sur la carte | FAIT ; en ligne le 2026-12-23, à voir sur téléphone | T36 | `guide.js`, `carte.js`, `jeu.js`, `index.html` | 2026-12-23 |
 | T60 | Rappel des crédits Netlify | FAIT ; e-mail envoyé, recharge automatique à décider par le responsable | T54 | `SUIVI_CREDITS_NETLIFY.md` | 2026-12-23 |
-| T61 | Date de l'image de score prise sur le serveur ; partie non interrompue quand une mission s'ouvre | FAIT ; vérifié sur le Mac, À METTRE EN LIGNE avec les prochaines modifications, avant le 25 décembre à 0 h | T57 | `niveau.js` | 2026-12-23 |
-| T62 | Adresse courte du jeu, sans les noms de dossiers | FAIT ; vérifié sur le Mac, À METTRE EN LIGNE avec T61 (accord à demander) | T54 | `preparer_site.py` | 2026-12-23 |
+| T61 | Date de l'image de score prise sur le serveur ; partie non interrompue quand une mission s'ouvre | FAIT ; vérifié sur le Mac, en ligne le 2026-12-23 | T57 | `niveau.js` | 2026-12-23 |
+| T62 | Adresse courte du jeu, sans les noms de dossiers | FAIT ; vérifié sur le Mac, en ligne le 2026-12-23 | T54 | `preparer_site.py` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 

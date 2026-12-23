@@ -323,3 +323,5 @@
 - Remarque du responsable : l'adresse du jeu montrait les dossiers du projet (`/04_gameplay/prototype_web/`). Le script de publication place maintenant le jeu à la racine du site ; le projet lui-même ne change pas. Le lien copié au partage devient court aussi.
 - L'ancienne adresse longue renvoie vers la courte (`_redirects`). À contrôler après la mise en ligne : ce renvoi ne peut pas être essayé sur le Mac.
 - Vérifié sur le Mac avec le dossier publié : 79 fichiers chargés, aucun manquant, partie terminée, adresse restée courte.
+- T61 et T62 mis en ligne ensemble avec l'accord du responsable (5e mise en ligne, 15 crédits). Contrôlé en ligne : l'ancienne adresse longue renvoie vers la courte.
+- Score, logique confirmée par le responsable : meilleur score gardé par mission, total = somme des meilleurs scores. Pas de changement.
