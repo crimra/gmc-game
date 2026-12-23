@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
+import { creerStory, partagerStory, partageDirect } from './story.js';
 import { GAMMES, urlPaquet, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
@@ -253,6 +254,7 @@ function creerTonton(modele) { // Tonton à rattraper (modèle généré à veni
   }
   const nom = texteSprite('!'); nom.position.y = 2.6; g.add(nom);
   const rayon = faisceau(0xf08a24); g.add(rayon); // visible de loin
+  g.userData.reperes = [nom, rayon]; // cachés sur la photo de fin
   g.userData.signal = facile => { // vert et plus large quand il ralentit : c'est le moment de foncer
     rayon.material.color.setHex(facile ? 0x3ddc5a : 0xf08a24); rayon.material.opacity = facile ? 0.7 : 0.35;
     rayon.scale.set(facile ? 3 : 1, 1, facile ? 3 : 1);
@@ -315,7 +317,7 @@ function jouerScene(lignes) {
 }
 
 // ---------- Jeu ----------
-export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = null }) {
+export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = null, photo3D = null }) {
   const depart = joueur.position.clone();
   const cases = zonePraticable(murs, depart, RAYON_FUITE);
   console.log(`[GMC] zone praticable : ${cases.length} cases de 2 m autour du départ`);
@@ -424,6 +426,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   }
 
   function echouer() {
+    $('ecranContenu').classList.remove('fin');
     etat.fini = true;
     enPause = true;
     $('boutonFouiller').classList.add('cache');
@@ -446,39 +449,51 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     return NIVEAUX.map((n, i) => s.niveaux[i + 1]?.fini ? n.fragment : '?');
   }
 
-  function afficherFin(record, s) {
-    const e = etat, total = totalCumule(s), finale = !!e.n.partage;
+  let imageStory = null, urlStory = null; // image de score de la dernière partie
+  function preparerStory(record) {
+    const e = etat, finale = !!e.n.partage;
+    let photo = null;
+    try { photo = photo3D?.(e.cible.objet, [...e.biscuits.map(b => b.objet).filter(o => o.position.distanceTo(joueur.position) < 9), ...e.cible.objet.userData.reperes]); }
+    catch (x) { console.error('[GMC] photo de fin', x); }
+    return creerStory(photo, {
+      titre: finale ? "J'ai sauvé Noël !" : "J'ai attrapé Tonton !", score: e.score, record,
+      detail: [['Tonton attrapé', `+${POINTS.attrape}`], [`Temps ${formatTemps(e.temps)}`, `+${e.bonus}`],
+        [`${e.ramasses} biscuit${e.ramasses > 1 ? 's' : ''}`, `+${e.ramasses * POINTS.biscuit}`]],
+      date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
+      paquets: paquetsDe(e.n).slice(0, 4),
+    });
+  }
+
+  async function afficherFin(record, s) {
+    const e = etat;
+    imageStory = await preparerStory(record).catch(x => { console.error('[GMC] image de score', x); return null; });
+    if (etat !== e) return;
+    if (urlStory) URL.revokeObjectURL(urlStory);
+    urlStory = imageStory ? URL.createObjectURL(imageStory) : null;
+    const direct = partageDirect(imageStory);
+    $('ecranContenu').classList.add('fin');
     $('ecranContenu').innerHTML = `
-      <h1 class="contour">${finale ? 'Noël est sauvé !' : `Tonton attrapé ! Morceau « ${e.n.fragment} »`}</h1>
-      ${finale ? '<div class="grand25 contour">25</div><p class="grand contour">DÉCEMBRE</p>' : `<p class="grand contour">${morceaux(s).join(' · ')}</p>`}
-      <div class="paquets">${paquetsDe(e.n).map(u => `<img src="${u}" alt="">`).join('')}</div>
-      <p class="grand contour">${e.score} points${record ? ' · record !' : ''}</p>
-      <p>Attrapé en <b>${formatTemps(e.temps)}</b> · bonus de temps ${e.bonus} · biscuits ${e.ramasses}/${e.biscuits.length}</p>
-      <p>Total sur ce téléphone : <b>${total} points</b></p>
+      ${urlStory ? `<img class="story" src="${urlStory}" alt="Ton score : ${e.score} points">` : `<p class="grand contour">${e.score} points</p>`}
       <div class="boutons">
-        <button id="bPartager" class="btn vert">${ico('share-network')} Partager ma trouvaille</button>
+        ${direct ? `<button id="bPartager" class="btn vert">${ico('share-network')} Partager en story</button>` : ''}
         <button id="bRejouer" class="btn">${ico('play')} Rejouer</button>
         <button id="bMenu" class="btn gris">Menu</button>
       </div>
-      <p class="petit">Le bonheur se croque avec les biscuits GMC. #SauvonsLe25</p>`;
+      <p class="petit" id="aidePartage">${direct ? 'Choisis Instagram, Facebook ou TikTok. Le lien du jeu est copié : colle-le dans ta story.'
+        : 'Fais une capture ou appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.'}</p>
+      <p class="petit">Total : <b>${totalCumule(s)} points</b> · ${morceaux(s).join(' · ')}</p>`;
     $('hud').classList.add('cache');
     $('ecran').classList.remove('cache');
-    $('bPartager').onclick = () => partager(e);
+    if (direct) $('bPartager').onclick = async () => {
+      const r = await partagerStory(imageStory, location.origin + location.pathname);
+      if (r === 'impossible') $('aidePartage').textContent = 'Le partage direct est bloqué ici. Appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.';
+    };
     $('bRejouer').onclick = () => demarrer(e.index);
     $('bMenu').onclick = () => menu();
   }
 
-  async function partager(e) {
-    const url = location.origin + location.pathname;
-    const quoi = e.n.partage ? `J'ai rattrapé Tonton en ${formatTemps(e.temps)} et sauvé Noël : le 25 décembre est de retour` : `J'ai rattrapé Tonton en ${formatTemps(e.temps)} et récupéré le « ${e.n.fragment} » du 25 décembre (jour ${e.n.jour})`;
-    const texte = `${quoi} avec ${e.score} points ! Aide-nous à retrouver le 25 : ${url} Le bonheur se croque avec les biscuits GMC #SauvonsLe25`;
-    if (navigator.share) {
-      try { await navigator.share({ title: 'Retrouve le 25', text: texte }); return; } catch { /* annulé */ }
-    }
-    window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener');
-  }
-
   function menu() {
+    $('ecranContenu').classList.remove('fin');
     vider();
     enPause = true;
     const s = lireSauvegarde();
@@ -496,7 +511,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
           <span class="pastille contour">${ico(icone)}</span>
           <b>Jour ${n.jour} · ${n.titre}</b><span>${n.famille} : ${n.gammes.join(', ')}</span>
           <span class="mini-paquets">${paquetsDe(n).slice(0, 4).map(u => `<img src="${u}" alt="">`).join('')}</span>
-          <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : (n.ouverture ? 'Ouvert' : 'Date à fixer (ouvert pour le test)')) : `Ouvre le ${new Date(n.ouverture).toLocaleDateString('fr-FR')}`}</span>
+          <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : (n.ouverture ? 'Ouvert' : 'À toi de jouer !')) : `Ouvre le ${new Date(n.ouverture).toLocaleDateString('fr-FR')}`}</span>
         </button>`;
       }).join('')}</div>
       <p>Total : <b>${totalCumule(s)} points</b></p>

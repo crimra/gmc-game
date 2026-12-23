@@ -242,3 +242,12 @@
 - Limite voulue : si on court droit vers la caméra, elle attend que l'éléphant s'arrête pour faire le demi-tour, sinon il tournerait en rond.
 - Corrigé aussi : l'éléphant commençait la partie tourné de côté, il est maintenant de dos.
 - Vérifié sur le Mac, format téléphone : caméra tournée à la main, course en diagonale, demi-tour, arrêt.
+
+## 2026-12-23, image de score et partage en story : T48 (Claude Code, application)
+
+- Demande du responsable : partage en story sur Instagram, Facebook et TikTok, plus de WhatsApp ; écran de score à capturer ; mention de test retirée, 3 jours ouverts.
+- Fin de partie : image de 1080 x 1920 créée sur le téléphone, avec une photo de la mascotte et de Tonton prise dans la partie, le score, son détail, la date et les paquets du jour.
+- Bouton « Partager en story » : ouvre le menu de partage du téléphone avec l'image. Un site ne peut pas ouvrir directement l'éditeur de story d'une application. Il faut une adresse https : le bouton n'apparaît pas pendant le test local.
+- Sans partage possible (test local, certains navigateurs intégrés) : l'image reste affichée, à capturer ou à enregistrer par appui long.
+- Vérifié sur le Mac, format téléphone : image créée pour les 3 jours, fichier remis au partage (partage simulé). Pas vérifié : vraies applications Instagram, Facebook, TikTok.
+- Défaut constaté : l'écusson de la mascotte affiche « OHC » (modèle 3D généré). À corriger avec le logo officiel.

@@ -143,6 +143,12 @@
     -webkit-mask-image: radial-gradient(ellipse at center, transparent 48%, #000 78%); mask-image: radial-gradient(ellipse at center, transparent 48%, #000 78%); }
   #vitesse.actif { animation: traits .28s steps(3) infinite; }
   @keyframes traits { to { transform: rotate(12deg); } }
+  /* T48 : écran de fin, l'image de score au format story */
+  #ecranContenu.fin { padding: 12px 12px 8px; }
+  #ecranContenu .story { display: block; margin: 0 auto; height: min(68vh, 700px); max-width: 100%; object-fit: contain; border: 4px solid var(--brun); border-radius: 6px;
+    -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+  #ecranContenu.fin .boutons { margin: 10px 0 4px; }
+  #ecranContenu.fin p.petit { margin: 4px 0; }
   #ouverture { position: fixed; right: 10px; top: 215px; width: min(38vw, 230px); z-index: 7; pointer-events: none; text-align: center; }
   #ouverture .sachet { position: relative; animation: sachetArrive .22s ease-out both; }
   #ouverture .sachet img, #ouverture .sachet .contenu { filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }

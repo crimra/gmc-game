@@ -13,6 +13,7 @@ import { creerNoel, textureRonde } from './noel.js';
 import { creerCarte } from './carte.js';
 import { chargerIcones } from './icones.js';
 import { creerPnj } from './pnj.js';
+import { photographier } from './story.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
 const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
@@ -489,7 +490,9 @@ new GLTFLoader().load(GLB, async gltf => {
     window.GMC.pnj = pnj;
   } catch (e) { console.error('[GMC] passants et voitures non chargés', e); }
   jeu = creerJeu({
-    scene, joueur, murs, pnj, modeles: pnj ? { tonton: pnj.fabriquerTonton } : {},
+    scene, joueur, murs, pnj,
+    photo3D: (tonton, cacher) => photographier({ renderer, scene, joueur, tonton, murs, cacher, gens: pnj?.gens, voitures: pnj?.voitures }),
+    modeles: pnj ? { tonton: pnj.fabriquerTonton } : {},
     replacer: () => { // retour au départ au début de chaque niveau
       joueur.position.set(DEPART.est, 0, -DEPART.nord);
       capJoueur = -THREE.MathUtils.degToRad(DEPART.cap);
