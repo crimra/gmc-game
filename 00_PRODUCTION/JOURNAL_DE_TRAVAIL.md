@@ -294,3 +294,8 @@
 - Essais sur ce Mac ou au téléphone par le QR code : ajouter `?missions=toutes` à l'adresse. Sans effet sur le site en ligne.
 - Vérifié sur le Mac : ouvertures simulées aux deux dates, 6 parties sur 6 gagnées.
 - T54 : premier accès Netlify donné sur le compte perso du responsable (sites clients), retiré sans rien y créer. Autorisation du compte du collaborateur en attente.
+
+## 2026-12-23, T57 : heure du serveur, mission 1 le 24
+- Demandes du responsable : l'heure ne doit pas venir du téléphone du joueur ; la mission 1 est gardée pour le 24 même si le jeu est lancé le 23 au soir. Remplace ce qui est écrit pour T56.
+- `heure.js` lit l'heure du serveur du site (en-tête Date). Si elle est inconnue, les missions restent fermées et le jeu redemande.
+- Vérifié sur le Mac : téléphone réglé en janvier, les missions restent fermées ; heure de serveur simulée le 25 et le 26, elles s'ouvrent.

@@ -4,12 +4,13 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
+import { maintenant, reglerHeure } from './heure.js';
 import { creerStory, partagerStory, partageDirect, COMPTES } from './story.js';
 import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
 // Une mission s'ouvre chaque jour à minuit, heure de Pointe-Noire (UTC+1), puis reste ouverte (T56).
-// PREMIER_JOUR : date de la mission 1, À CONFIRMER par le responsable ; elle est jouable dès la mise en ligne.
+// PREMIER_JOUR : date de la mission 1, donnée par le responsable le 2026-12-23. Avant, tout est sous cadenas.
 const FLASH = { qui: 'Flash info', classe: 'alerte' };
 const MASCOTTE = { qui: 'Mascotte GMC', classe: '' };
 const TONTON = { qui: 'Tonton', classe: 'tonton' };
@@ -296,9 +297,10 @@ const DEBUT = new Date(PREMIER_JOUR + 'T00:00:00+01:00').getTime();
 const LOCAL = /^(localhost|127\.|192\.168\.|10\.|.*\.local$)/.test(location.hostname); // ?missions=toutes : essais sur ce Mac seulement
 const TOUTES = LOCAL && new URLSearchParams(location.search).get('missions') === 'toutes';
 const ouverture = n => DEBUT + (n.jour - 1) * 86400e3;
-const ouvert = n => n.jour === 1 || TOUTES || Date.now() >= ouverture(n);
+const ouvert = n => TOUTES || (maintenant() !== null && maintenant() >= ouverture(n)); // heure du serveur
 function attente(n) { // « Ouvre dans 5 h 12 min »
-  const m = Math.max(1, Math.ceil((ouverture(n) - Date.now()) / 60e3)), h = Math.floor(m / 60), j = Math.floor(h / 24);
+  if (maintenant() === null) return 'Bientôt';
+  const m = Math.max(1, Math.ceil((ouverture(n) - maintenant()) / 60e3)), h = Math.floor(m / 60), j = Math.floor(h / 24);
   return 'Ouvre dans ' + (j ? `${j} j ${h % 24} h` : h ? `${h} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`);
 }
 
@@ -539,9 +541,10 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   // Le cadenas s'ouvre tout seul, même si la page est restée ouverte.
   setInterval(() => {
     const verrous = [...document.querySelectorAll('[data-attente]')];
+    if (verrous.length && maintenant() === null) reglerHeure();
     if (verrous.some(e => ouvert(NIVEAUX[e.dataset.attente]))) return menu();
     for (const e of verrous) e.textContent = attente(NIVEAUX[e.dataset.attente]);
-  }, 5000);
+  }, 1000);
 
   let caisseProche = null;
   $('boutonFouiller').onclick = () => { if (caisseProche && !enPause) ouvrirCaisse(caisseProche); };
