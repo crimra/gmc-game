@@ -234,3 +234,11 @@
 - Corrections : boucle d'une foulée complète (1,42 s) fondue sur elle-même, cadence limitée à 2,6 (3,3 avec un biscuit), ombre à chaque image et calée sur sa grille, allure progressive, caméra qui s'éloigne en douceur.
 - QR code : nom du Mac sur le réseau au lieu de l'adresse. La page se recharge seule quand le jeu change, jamais pendant une partie.
 - Vérifié sur le Mac : 30 parties simulées gagnées sur 30 (12 à 64 s), adresse permanente, fichiers privés refusés. Pas encore vérifié sur le téléphone.
+
+## 2026-12-23, caméra qui se replace seule : T47 (Claude Code, application)
+
+- Demande du responsable (appel vocal) : garder la caméra manuelle, mais qu'elle revienne d'elle-même derrière l'éléphant quand il change de direction.
+- Après 1 seconde sans toucher la caméra : retour en douceur derrière la mascotte (75 degrés par seconde au plus) et à la hauteur normale. La distance choisie avec + et - est conservée.
+- Limite voulue : si on court droit vers la caméra, elle attend que l'éléphant s'arrête pour faire le demi-tour, sinon il tournerait en rond.
+- Corrigé aussi : l'éléphant commençait la partie tourné de côté, il est maintenant de dos.
+- Vérifié sur le Mac, format téléphone : caméra tournée à la main, course en diagonale, demi-tour, arrêt.

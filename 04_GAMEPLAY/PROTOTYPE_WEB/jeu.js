@@ -296,7 +296,7 @@ const commandes = document.getElementById('commandes');
 const obstaclesCamera = [];
 const rayon = new THREE.Raycaster();
 const infos = document.getElementById('infos');
-let fps = 60, capJoueur = THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
+let fps = 60, capJoueur = -THREE.MathUtils.degToRad(DEPART.cap), jeu = null, decor = null, reperes = null, noel = null, carte = null, pnj = null;
 const debug = new URLSearchParams(location.search).has('debug');
 let numero = 0, distCam = 11;
 const traits = document.getElementById('vitesse');
@@ -328,6 +328,25 @@ function creerTrainee() { // poussière dorée laissée pendant le coup de vites
   } };
 }
 
+// T47 : sans action du joueur sur la caméra pendant REPLACER.attente, elle revient derrière la mascotte et à sa hauteur normale.
+const REPLACER = { attente: 1, vitesse: 75, inclinaison: 30 }; // secondes, degrés par seconde au plus, degrés
+let sansCamera = 0, rotationCam = 0;
+function recentrerCamera(libre, marche) {
+  if (!libre || camStick.x || camStick.y || souris) { sansCamera = 0; rotationCam = 0; return; }
+  sansCamera += dt;
+  let voulu = 0;
+  if (sansCamera > REPLACER.attente) {
+    let ecart = -THREE.MathUtils.radToDeg(capJoueur) - cam.cap;
+    ecart = ((ecart + 180) % 360 + 360) % 360 - 180;
+    // en marche vers la caméra, on tourne peu : la manette suit la vue, sinon la mascotte tournerait en rond
+    const force = marche > 0.01 ? Math.abs(Math.sin(THREE.MathUtils.degToRad(ecart))) : 1;
+    voulu = Math.max(-1, Math.min(1, ecart / 45)) * REPLACER.vitesse * force;
+    cam.inclinaison += (REPLACER.inclinaison - cam.inclinaison) * Math.min(1, dt * 1.2);
+  }
+  rotationCam += (voulu - rotationCam) * Math.min(1, dt * 5); // démarre et s'arrête en douceur
+  cam.cap += rotationCam * dt;
+}
+
 let dernierT = 0, dt = 1 / 60;
 const allure = { x: 0, z: 0 }; // vitesse réelle de la mascotte, qui monte et descend en douceur
 function boucle(t = 0) {
@@ -343,6 +362,7 @@ function boucle(t = 0) {
   // manette caméra : vitesse proportionnelle à l'inclinaison de la manette
   cam.cap += camStick.x * VITESSE_CAP * dt;
   cam.inclinaison = Math.max(5, Math.min(70, cam.inclinaison - camStick.y * VITESSE_INCL * dt));
+  recentrerCamera(libre, Math.hypot(ix, iy));
   if (!libre && !commandes.classList.contains('cache')) for (const relacher of manettes) relacher(); // pouce encore posé
   commandes.classList.toggle('cache', !libre);
   const c = THREE.MathUtils.degToRad(cam.cap);
@@ -472,7 +492,7 @@ new GLTFLoader().load(GLB, async gltf => {
     scene, joueur, murs, pnj, modeles: pnj ? { tonton: pnj.fabriquerTonton } : {},
     replacer: () => { // retour au départ au début de chaque niveau
       joueur.position.set(DEPART.est, 0, -DEPART.nord);
-      capJoueur = THREE.MathUtils.degToRad(DEPART.cap);
+      capJoueur = -THREE.MathUtils.degToRad(DEPART.cap);
       joueur.rotation.y = capJoueur;
       cam.cap = DEPART.cap;
       cam.inclinaison = 30; cam.distance = 11; // vue de départ à hauteur moyenne, ni trop près ni trop loin
