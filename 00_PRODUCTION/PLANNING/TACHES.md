@@ -76,6 +76,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T60 | Rappel des crédits Netlify | FAIT ; e-mail envoyé, recharge automatique à décider par le responsable | T54 | `SUIVI_CREDITS_NETLIFY.md` | 2026-12-23 |
 | T61 | Date de l'image de score prise sur le serveur ; partie non interrompue quand une mission s'ouvre | FAIT ; vérifié sur le Mac, en ligne le 2026-12-23 | T57 | `niveau.js` | 2026-12-23 |
 | T62 | Adresse courte du jeu, sans les noms de dossiers | FAIT ; vérifié sur le Mac, en ligne le 2026-12-23 | T54 | `preparer_site.py` | 2026-12-23 |
+| T63 | Difficulté : biscuits indispensables pour attraper Tonton (6, 7, 8 selon la mission), Tonton plus rapide que la mascotte sans biscuit, coup de vitesse de 9 s | FAIT côté Mac ; pas encore en ligne, à confirmer par les testeurs | T45 | `niveau.js`, `index.html`, `09_TOOLS/TESTS/essai_difficulte.js` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 

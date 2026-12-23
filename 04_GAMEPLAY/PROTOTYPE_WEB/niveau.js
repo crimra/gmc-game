@@ -23,12 +23,11 @@ const PREMIER_JOUR = '2026-12-24';
 export const NIVEAUX = [
   {
     jour: 1, titre: "L'alerte", famille: 'Gaufrettes', gammes: ['TURBO', 'CROCOO', 'CROUSTY'],
-    fragment: '2', graine: 251, tempsLimite: 300, vitesseTonton: 7.0, ruses: 2,
-    objectif: 'Rattrape Tonton ! Les biscuits te donnent de la vitesse',
+    fragment: '2', graine: 251, tempsLimite: 300, vitesseTonton: 7.0, ruses: 3, quota: 6,
     intro: [
       dit(FLASH, 'Alerte ! Le 25 décembre a mystérieusement disparu des calendriers. Après le 24, c\'est directement le 26 !'),
       dit(VOISINE, 'C\'est Tonton ! Je l\'ai vu partir en courant avec la page du 25 !'),
-      dit(MASCOTTE, 'Je vais le rattraper ! Chaque gaufrette GMC ramassée me donnera un coup de vitesse.'),
+      dit(MASCOTTE, 'Il court plus vite que moi ! Il me faut des gaufrettes GMC pour prendre de la vitesse et le rattraper.'),
     ],
     fin: [
       dit(TONTON, 'Lâche-moi ! Tiens, prends ce bout de papier et laisse-moi tranquille !'),
@@ -37,8 +36,7 @@ export const NIVEAUX = [
   },
   {
     jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'],
-    fragment: '5', graine: 252, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3,
-    objectif: 'Tonton est recherché : rattrape-le !',
+    fragment: '5', graine: 252, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3, quota: 7,
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
       dit(MASCOTTE, 'Il est encore plus rapide… Vite, des biscuits pour prendre de l\'élan !'),
@@ -50,8 +48,7 @@ export const NIVEAUX = [
   },
   {
     jour: 3, titre: 'Le coupable', famille: 'Biscuits secs', gammes: ['DÉLICE', 'GALETTY'],
-    fragment: '25', graine: 253, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, partage: true,
-    objectif: 'Rattrape Tonton et partage un biscuit avec lui',
+    fragment: '25', graine: 253, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, quota: 8, partage: true,
     intro: [
       dit(MASCOTTE, 'Le voilà ! Tonton, avec la page du 25 décembre !'),
       dit(TONTON, 'Chaque année, chaussures, tenues, cadeaux… Vous voulez me ruiner ou quoi ?!'),
@@ -67,7 +64,7 @@ export const NIVEAUX = [
 ];
 const POINTS = { biscuit: 50, attrape: 1000, faussePiste: -100, parSeconde: 5 };
 const NB_BISCUITS = 14, NB_FAUSSES_PISTES = 0;
-const RAYON_ZONE = 90, DIST_MIN_DEPART = 12, ECART_OBJETS = 9; // mètres (ARTISTIC)
+const RAYON_ZONE = 90, DIST_MIN_DEPART = 16, ECART_OBJETS = 16; // mètres (ARTISTIC)
 const RAYON_FUITE = 150, DEPART_TONTON = 50; // Tonton peut fuir plus loin que la zone des biscuits ; il part à environ 50 m
 const DIST_RAMASSER = 1.2, DIST_FOUILLER = 2.0, DIST_TONTON = 1.8;
 const TONTON_MARCHE = 2.0, TONTON_ALERTE = 16; // la mascotte court à 8 m/s (14,4 avec un biscuit), marche à 4,5 m/s
@@ -81,8 +78,11 @@ const SURPRISE = { duree: 3, vitesse: 12 }; // première rencontre : Tonton dét
 // Ensuite, quand on le serre de près, il redémarre d'un coup. Nombre limité par jour (`ruses`), moment et durée au hasard.
 const RUSE = { distance: 6.5, duree: [2, 3.2], vitesse: 15.5, repit: [5, 10] };
 const CRIS = ['Tonton accélère d\'un coup !', 'Tonton t\'a filé entre les doigts !', 'Tonton : « Pas aujourd\'hui ! »', 'Tonton repart de plus belle !'];
-const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points)
-const BOOST = { facteur: 1.8, duree: 6 }; // chaque biscuit : +80 % de vitesse pendant 6 s (cumulable en durée)
+const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points), une fois le quota de la mission atteint
+const BOOST = { facteur: 1.8, duree: 9, max: 18 }; // chaque biscuit : +80 % de vitesse pendant 9 s (cumulable en durée, 18 s au plus)
+// T63 : sans biscuit, Tonton est toujours un peu plus rapide que la mascotte (8 m/s) et se dégage si on le touche.
+// Pour l'attraper il faut avoir mangé `quota` biscuits différents (par mission) et avoir un coup de vitesse en cours.
+const SANS_BISCUIT = { vitesse: 8.6, esquive: 13, duree: 1.6 };
 const CLE_SAUVEGARDE = 'gmc25_lumumba';
 
 const FAUSSES_PISTES = [
@@ -372,7 +372,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     objetCible.position.set(placeCible.x, 0, placeCible.z); scene.add(objetCible);
     etat = {
       index, n, score: 0, temps: 0, fini: false, faussesPistes: 0, ramasses: 0, boost: 0,
-      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: 0, humeur: 'sprint', reste: entre(4, 8), allure: 1, ruses: n.ruses, repit: 0, elan: SURPRISE.vitesse, anim: tonton },
+      cible: { objet: objetCible, caseActuelle: placeCible, suivante: null, refus: -9, humeur: 'sprint', reste: entre(4, 8), allure: 1, ruses: n.ruses, repit: 0, elan: SURPRISE.vitesse, anim: tonton },
       biscuits: placesBiscuits.map((p, i) => {
         const k = i % paquets.length, { gamme, nom } = paquets[k];
         const objet = modelesPaquets[k] ? creerPaquet(modelesPaquets[k]) : creerCaisse();
@@ -393,22 +393,29 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     enPause = true;
     await jouerScene(n.intro);
     if (!etat || etat.index !== index) return;
-    $('objectif').innerHTML = `${ico('map-pin')} ${n.objectif}`;
+    $('objectif').innerHTML = `${ico('map-pin')} <span id="objectifTexte"></span>`;
+    majHud();
+    $('indiceTexte').textContent = `Mange ${n.quota} biscuits GMC (points jaunes sur la carte), puis suis la flèche et attrape Tonton !`;
     $('objectif').classList.remove('cache');
     enPause = false;
   }
 
+  const manque = () => Math.max(0, etat.n.quota - etat.ramasses); // biscuits encore à manger avant de pouvoir l'attraper
+  const pret = () => etat.boost > 0 && manque() === 0;
+  const consigne = () => manque() ? `Mange encore ${manque()} biscuit${manque() > 1 ? 's' : ''} GMC`
+    : etat.boost > 0 ? 'Fonce sur Tonton !' : 'Reprends un biscuit, puis fonce sur Tonton !';
   function restant() { return Math.max(0, etat.n.tempsLimite - etat.temps); }
   const ecrire = (id, v) => { const e = $(id); v = String(v); if (e.textContent !== v) e.textContent = v; }; // n'écrit que si ça change
   function majHud() {
     if (!etat) return;
     ecrire('hudNiveau', `Mission ${etat.n.jour} · ${etat.n.titre}`);
     ecrire('hudScore', etat.score);
-    ecrire('hudBiscuits', `${etat.ramasses}/${etat.biscuits.length}`);
+    ecrire('hudBiscuits', manque() ? `${etat.ramasses}/${etat.n.quota}` : etat.ramasses);
+    if ($('objectifTexte')) ecrire('objectifTexte', consigne());
     ecrire('hudTemps', formatTemps(restant()));
     $('hudChrono').classList.toggle('urgent', restant() <= 20);
     $('hudBoost').classList.toggle('cache', !(etat.boost > 0));
-    if (etat.boost > 0) { ecrire('hudBoostTemps', Math.ceil(etat.boost) + ' s'); $('hudBoost').style.setProperty('--reste', Math.round(etat.boost / 12 * 100) + '%'); }
+    if (etat.boost > 0) { ecrire('hudBoostTemps', Math.ceil(etat.boost) + ' s'); $('hudBoost').style.setProperty('--reste', Math.round(etat.boost / BOOST.max * 100) + '%'); }
   }
 
   function ouvrirCaisse(c) {
@@ -524,7 +531,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('boutonFouiller').classList.add('cache');
     $('ecranContenu').innerHTML = `
       <h1 class="contour">Retrouve le 25</h1>
-      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! Une nouvelle mission s'ouvre chaque jour : rattrape-le dans le quartier Lumumba en moins de 5 minutes. Les biscuits GMC te font courir plus vite.</p>
+      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! Une nouvelle mission s'ouvre chaque jour : rattrape-le dans le quartier Lumumba en moins de 5 minutes. Il court plus vite que toi : mange des biscuits GMC pour l'attraper !</p>
       <p class="grand contour">${morceaux(s).join(' · ')}</p>
       <div class="niveaux">${NIVEAUX.map((n, i) => {
         const sv = s.niveaux[i + 1], ok = ouvert(n);
@@ -616,7 +623,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     const dx = c.suivante.x - o.position.x, dz = c.suivante.z - o.position.z, d = Math.hypot(dx, dz);
     if (fuite && c.surprise === undefined) { c.surprise = SURPRISE.duree; toast('Tonton t\'a vu, il détale !', 1600); }
     if (c.surprise > 0) c.surprise -= dt;
-    else if (c.surprise !== undefined && (c.repit -= dt) <= 0 && c.ruses > 0 && dJ < RUSE.distance && c.humeur !== 'trebuche') {
+    else if (c.surprise !== undefined && (c.repit -= dt) <= 0 && pret() && c.ruses > 0 && dJ < RUSE.distance && c.humeur !== 'trebuche') {
       c.ruses--; c.surprise = entre(...RUSE.duree); c.repit = c.surprise + entre(...RUSE.repit); c.elan = RUSE.vitesse;
       c.humeur = 'sprint'; c.reste = entre(4, 8); c.allure = 1; c.chemin = null;
       toast(CRIS[Math.floor(Math.random() * CRIS.length)], 1600);
@@ -624,12 +631,13 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if (fuite && !(c.surprise > 0) && (c.reste -= dt) <= 0) { // nouvelle humeur
       c.humeur = c.humeur !== 'sprint' ? 'sprint' : Math.random() < CHANCE_TREBUCHER ? 'trebuche' : 'souffle';
       const [t0, t1, v0, v1] = HUMEURS[c.humeur]; c.reste = entre(t0, t1); c.allure = entre(v0, v1);
-      if (c.humeur !== 'sprint') toast(c.humeur === 'souffle' ? 'Tonton est essoufflé, fonce !' : 'Tonton a trébuché, fonce !', 1600);
+      if (c.humeur !== 'sprint' && pret()) toast(c.humeur === 'souffle' ? 'Tonton est essoufflé, fonce !' : 'Tonton a trébuché, fonce !', 1600);
     }
-    const lent = fuite && !(c.surprise > 0) && c.humeur !== 'sprint';
+    const lent = fuite && pret() && !(c.surprise > 0) && c.humeur !== 'sprint';
     if (lent !== c.lent) { c.lent = lent; o.userData.signal(lent); }
     const fatigue = 1 - FATIGUE.perte * Math.min(1, Math.max(0, (etat.temps - FATIGUE.debut) / (FATIGUE.fin - FATIGUE.debut)));
-    const pas = Math.min(d, (c.surprise > 0 ? c.elan : fuite ? etat.n.vitesseTonton * c.allure * fatigue : TONTON_MARCHE) * dt);
+    const course = etat.n.vitesseTonton * c.allure * fatigue;
+    const pas = Math.min(d, (c.surprise > 0 ? c.elan : !fuite ? TONTON_MARCHE : pret() ? course : Math.max(course, SANS_BISCUIT.vitesse)) * dt);
     if (d > 1e-3) { o.position.x += dx / d * pas; o.position.z += dz / d * pas; o.rotation.y = Math.atan2(dx, dz); }
     if (c.anim) c.anim.maj(dt, fuite && !lent ? 'course' : 'marche');
     else o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;
@@ -647,12 +655,12 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if (restant() <= 0) { majHud(); echouer(); return; }
     const p = joueur.position;
     for (const b of etat.biscuits) {
-      if (b.pris && etat.temps - b.prisA > BISCUIT_RETOUR) { b.pris = false; scene.add(b.objet); }
+      if (b.pris && !manque() && etat.temps - b.prisA > BISCUIT_RETOUR) { b.pris = false; scene.add(b.objet); }
       if (b.pris || Math.hypot(b.objet.position.x - p.x, b.objet.position.z - p.z) > DIST_RAMASSER) continue;
       b.pris = true; b.prisA = etat.temps; scene.remove(b.objet);
       etat.dernier = b;
-      if (!b.compte) { b.compte = true; etat.ramasses++; etat.score += POINTS.biscuit; }
-      etat.boost = Math.min(12, etat.boost + BOOST.duree);
+      if (!b.compte) { b.compte = true; etat.ramasses++; etat.score += POINTS.biscuit; if (etat.ramasses === etat.n.quota) toast('Tu as assez de force : fonce sur Tonton !', 2400); }
+      etat.boost = Math.min(BOOST.max, etat.boost + BOOST.duree);
       ouvrirPaquet(b);
       $('icoBiscuit').innerHTML = $('icoBoost').innerHTML = imagePaquet(b.nom);
       pnj?.reagir?.('biscuit', p);
@@ -664,8 +672,13 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     const o = etat.cible.objet, d = Math.hypot(o.position.x - p.x, o.position.z - p.z);
     deplacerTonton(dt);
     if (d <= DIST_TONTON) {
-      if (!etat.n.partage || etat.ramasses > 0) { reussir(); return; }
-      if (horloge - etat.cible.refus > 3) { etat.cible.refus = horloge; toast('Tonton : « Tu viens les mains vides ?! » Ramasse d\'abord un biscuit à partager.', 3000); }
+      if (pret()) { reussir(); return; }
+      const c = etat.cible; // touché trop tôt : il se dégage
+      if (!(c.surprise > 0)) { c.surprise = SANS_BISCUIT.duree; c.elan = SANS_BISCUIT.esquive; c.chemin = null; }
+    }
+    // rappel tant qu'on le poursuit trop tôt
+    if (d < 9 && !pret() && horloge - etat.cible.refus > 7) {
+      etat.cible.refus = horloge; toast('Tonton est trop rapide ! ' + consigne() + '.', 2600);
     }
     majHud();
   }

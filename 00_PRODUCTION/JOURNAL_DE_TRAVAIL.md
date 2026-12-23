@@ -325,3 +325,11 @@
 - Vérifié sur le Mac avec le dossier publié : 79 fichiers chargés, aucun manquant, partie terminée, adresse restée courte.
 - T61 et T62 mis en ligne ensemble avec l'accord du responsable (5e mise en ligne, 15 crédits). Contrôlé en ligne : l'ancienne adresse longue renvoie vers la courte.
 - Score, logique confirmée par le responsable : meilleur score gardé par mission, total = somme des meilleurs scores. Pas de changement.
+
+## 2026-12-23, T63 : biscuits indispensables
+- Retour des testeurs : partie gagnée en 15 secondes sans aucun biscuit. Demande du responsable : plus dur sans être infernal, gagnable par un joueur moyen, et avec les biscuits.
+- Cause : la mascotte (8 m/s) courait plus vite que Tonton (environ 7 m/s) même sans biscuit.
+- Réglage : il faut manger 6, 7 ou 8 biscuits (missions 1, 2, 3) et avoir un coup de vitesse en cours pour attraper Tonton. Sinon il court à 8,6 m/s au moins et se dégage si on le touche. Coup de vitesse de 9 s au lieu de 6 (18 s au plus). Biscuits plus écartés (16 m). Un biscuit mangé ne revient qu'une fois le nombre atteint. Consignes, compteur et bulle de départ adaptés.
+- Essais avec un robot qui contourne les bâtiments (`essai_difficulte.js`), réglage final : 48 parties sur 48 gagnées. Robot habile : 25 à 42 s. Robot moyen : mission 1 de 31 à 85 s, mission 2 de 34 à 286 s, mission 3 de 40 à 90 s. Robot qui ignore les biscuits, essayé juste avant d'écarter les biscuits : 4 parties sur 4 perdues.
+- Limites : un robot connaît le chemin le plus court, un vrai joueur met plus de temps. Pas essayé sur un vrai téléphone. Les scores déjà enregistrés avec l'ancien réglage restent.
+- Pas encore en ligne : accord du responsable à demander.
