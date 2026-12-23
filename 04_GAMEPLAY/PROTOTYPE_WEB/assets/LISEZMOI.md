@@ -12,3 +12,4 @@ Notes :
 - Personnages : couleurs de peau et de vêtements changées dans le code (`pnj.js`) pour coller au quartier (ARTISTIC).
 - Depuis T43, on ramasse des paquets et le biscuit en sort. Joker n'a pas de photo hors paquet : un éclair sort du paquet en attendant. Galetty : fond blanc rendu transparent dans le code.
 - Le dépôt est public : les photos produits y sont visibles, comme dans le jeu en ligne.
+- `leger/` (T49) : copies allégées utilisées par le jeu (mascotte, personnages, photos en WebP, logo). Créées par `09_TOOLS/ALLEGER/alleger_assets.py`, à relancer si un original change. Mêmes licences que les originaux.

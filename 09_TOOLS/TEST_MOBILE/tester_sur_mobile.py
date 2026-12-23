@@ -13,12 +13,11 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 JEU = RACINE / "04_GAMEPLAY/PROTOTYPE_WEB"
 PORT = 8770
-EXTENSIONS = {".html", ".js", ".glb", ".png", ".jpg", ".svg", ".ttf", ".woff2", ".json", ".geojson"}
+EXTENSIONS = {".html", ".js", ".glb", ".png", ".webp", ".jpg", ".svg", ".ttf", ".woff2", ".json", ".geojson"}
 AUTRES = {RACINE / p for p in (
     "02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb",
     "02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_carre600_2026-12-18_local_m.geojson",
     "02_ENVIRONMENTS/01_LUMUMBA/GIS/lumumba_poi_2026-12-19_local_m.json",
-    "03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb",
 )}
 
 

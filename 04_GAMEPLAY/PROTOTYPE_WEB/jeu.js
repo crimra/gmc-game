@@ -16,7 +16,14 @@ import { creerPnj } from './pnj.js';
 import { photographier } from './story.js';
 
 const GLB = '../../02_ENVIRONMENTS/01_LUMUMBA/EXPORT_WEB/lumumba_blockout.glb';
-const GLB_MASCOTTE = '../../03_CHARACTERS/GMC/MODELE_3D/mascotte_gmc_meshy_rig_marche_trompe.glb';
+const GLB_MASCOTTE = 'assets/leger/mascotte.glb' /* version légère : 09_TOOLS/ALLEGER */;
+
+// T49 : barre de chargement. Le nombre total de fichiers n'est connu qu'en route, la barre ne recule jamais.
+let avance = 0;
+THREE.DefaultLoadingManager.onProgress = (_, faits, total) => {
+  avance = Math.max(avance, Math.min(0.95, faits / Math.max(total, 24)));
+  document.getElementById('barre')?.style.setProperty('width', `${Math.round(avance * 100)}%`);
+};
 
 // Repère local documenté (APPROXIMATE), identique à 09_TOOLS/GIS/clip_project_local.py.
 const LAT0 = -4.8011346, LON0 = 11.8399049;
@@ -85,6 +92,7 @@ let mascotte = null, melangeur = null, marche = null, phaseRepos = 0;
 // Cadence des pas (ARTISTIC) : le cycle mesuré avance d'environ 0,6 m/s à vitesse 1. Le jouer à la vitesse
 // exacte du jeu (4 à 7 m/s) donnerait des jambes floues : on accélère moins, au prix d'un léger glissement.
 const CADENCE = 1.6, CADENCE_MIN = 0.8, CADENCE_MAX = 2.6, CADENCE_ELAN = 3.3; // T46 : à 4,5 les jambes semblaient vibrer
+let mascottePrete; const attendreMascotte = new Promise(ok => { mascottePrete = ok; });
 new GLTFLoader().load(GLB_MASCOTTE, g => {
   const m = g.scene;
   m.getObjectByName('Icosphere')?.removeFromParent(); // aide technique livrée avec le rig, à ne pas afficher
@@ -114,8 +122,9 @@ new GLTFLoader().load(GLB_MASCOTTE, g => {
     marche.play();
     marche.setEffectiveWeight(0);
   }
+  mascottePrete();
   console.log(`[GMC] mascotte chargée, animation : ${clip ? clip.name : 'aucune'}`);
-}, undefined, err => console.error('[GMC] mascotte non chargée, capsule conservée', err));
+}, undefined, err => { mascottePrete(); console.error('[GMC] mascotte non chargée, capsule conservée', err); });
 
 // T46 : l'animation livrée ne contient pas un nombre entier de pas, la pose sautait à chaque tour. On garde l'extrait
 // dont la première et la dernière pose se ressemblent le plus, et on fond les dernières images vers la première.
@@ -472,7 +481,6 @@ new GLTFLoader().load(GLB, async gltf => {
   window.GMC = { scene, renderer, camera, joueur, cam, murs, get marche() { return marche; } }; // inspection depuis la console du navigateur
   racine.updateMatrixWorld(true);
   console.log(`[GMC] blockout chargé : ${nbVis} maillages visuels, ${nbCol} collisions, ${murs.length} segments de murs`);
-  document.getElementById('chargement').remove();
   decor = creerDecor({ scene, renderer, racine, ajouterMur: indexerSegment, depart: joueur.position.clone() });
   try {
     reperes = await creerReperes({ scene, murs, surRoute: decor.surRoute, surBatiment: decor.surBatiment });
@@ -506,7 +514,9 @@ new GLTFLoader().load(GLB, async gltf => {
     carte = await creerCarte({ joueur, cam, getJeu: () => jeu, reperes });
     window.GMC.carte = carte;
   } catch (e) { console.error('[GMC] carte non chargée', e); }
+  await attendreMascotte;
   boucle();
+  document.getElementById('chargement').remove(); // seulement quand tout est prêt : plus d'écran vide
 }, undefined, err => {
   document.getElementById('chargement').textContent =
     'Impossible de charger le quartier (' + GLB + '). Ouvrir la page via un serveur local, pas en double-cliquant le fichier.';

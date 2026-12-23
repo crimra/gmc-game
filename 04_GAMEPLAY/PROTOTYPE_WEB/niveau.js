@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
 import { creerStory, partagerStory, partageDirect } from './story.js';
-import { GAMMES, urlPaquet, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
+import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
 // Ordre et dates d'ouverture : À CONFIRMER. ouverture null = ouvert (test).
@@ -287,7 +287,7 @@ async function ouvrirPaquet(b) {
   ouvrirPaquet.fin = setTimeout(() => el.classList.add('cache'), 1300);
 }
 const imagePaquet = nom => `<img class="ico-paquet" src="${urlPaquet(nom)}" alt="">`;
-const urlBiscuitDe = g => 'assets/produits/' + GAMMES[g].biscuit;
+const urlBiscuitDe = urlBiscuit;
 const paquetsDe = n => n.gammes.flatMap(g => GAMMES[g].paquets).map(urlPaquet);
 const formatTemps = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function ouvert(n) { return !n.ouverture || new Date() >= new Date(n.ouverture); }

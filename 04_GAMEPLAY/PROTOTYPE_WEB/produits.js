@@ -2,18 +2,18 @@
 // T43 : les paquets sont les objets à ramasser (sachet en relief) ; le biscuit sort du paquet au ramassage.
 import * as THREE from 'three';
 
-const DOSSIER = 'assets/produits/';
+const DOSSIER = 'assets/leger/produits/';
 // Joker n'a pas de photo hors paquet : on montre son paquet.
 export const GAMMES = {
-  TURBO:   { biscuit: 'biscuits/turbo.png',   paquets: ['turbo_orange', 'turbo_vanille'] },
-  CROCOO:  { biscuit: 'biscuits/crocoo.png',  paquets: ['crocoo'] },
-  CROUSTY: { biscuit: 'biscuits/crousty.png', paquets: ['crousty'] },
-  JOKER:   { biscuit: 'paquets/joker_chocolat.png', paquets: ['joker_chocolat', 'joker_vanille', 'joker_ananas'], paquet: true },
-  GOOOL:   { biscuit: 'biscuits/goool.png',   paquets: ['goool_chocolat', 'goool_vanille'] },
-  'DÉLICE':{ biscuit: 'biscuits/delice.png',  paquets: ['delice'] },
-  GALETTY: { biscuit: 'biscuits/galetty.png', paquets: ['galetty'], fondBlanc: true },
+  TURBO:   { biscuit: 'biscuits/turbo.webp',   paquets: ['turbo_orange', 'turbo_vanille'] },
+  CROCOO:  { biscuit: 'biscuits/crocoo.webp',  paquets: ['crocoo'] },
+  CROUSTY: { biscuit: 'biscuits/crousty.webp', paquets: ['crousty'] },
+  JOKER:   { biscuit: 'paquets/joker_chocolat.webp', paquets: ['joker_chocolat', 'joker_vanille', 'joker_ananas'], paquet: true },
+  GOOOL:   { biscuit: 'biscuits/goool.webp',   paquets: ['goool_chocolat', 'goool_vanille'] },
+  'DÉLICE':{ biscuit: 'biscuits/delice.webp',  paquets: ['delice'] },
+  GALETTY: { biscuit: 'biscuits/galetty.webp', paquets: ['galetty'], fondBlanc: true },
 };
-export const urlPaquet = nom => `${DOSSIER}paquets/${nom}.png`;
+export const urlPaquet = nom => `${DOSSIER}paquets/${nom}.webp`;
 export const urlBiscuit = g => DOSSIER + GAMMES[g].biscuit;
 
 // La photo Galetty a un fond blanc : on le rend transparent (remplissage depuis les bords).

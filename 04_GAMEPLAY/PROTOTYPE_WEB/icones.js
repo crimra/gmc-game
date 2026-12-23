@@ -2,7 +2,7 @@
 // Remplacent tous les emojis : HTML (svg en ligne) et canvas (images prêtes, une par couleur).
 
 const NOMS = ['bread', 'fork-knife', 'bed', 'bank', 'police-car', 'graduation-cap', 'envelope-simple', 'flag-banner',
-  'buildings', 'shopping-bag', 'map-pin', 'cookie', 'timer', 'star', 'question', 'share-network', 'whatsapp-logo',
+  'buildings', 'shopping-bag', 'map-pin', 'cookie', 'timer', 'star', 'question', 'share-network',
   'map-trifold', 'x', 'play', 'lock', 'trophy', 'navigation-arrow', 'lightning', 'person-simple-run'];
 const SVG = {};
 const IMAGES = new Map();
