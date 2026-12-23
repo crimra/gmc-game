@@ -333,3 +333,9 @@
 - Essais avec un robot qui contourne les bâtiments (`essai_difficulte.js`), réglage final : 48 parties sur 48 gagnées. Robot habile : 25 à 42 s. Robot moyen : mission 1 de 31 à 85 s, mission 2 de 34 à 286 s, mission 3 de 40 à 90 s. Robot qui ignore les biscuits, essayé juste avant d'écarter les biscuits : 4 parties sur 4 perdues.
 - Limites : un robot connaît le chemin le plus court, un vrai joueur met plus de temps. Pas essayé sur un vrai téléphone. Les scores déjà enregistrés avec l'ancien réglage restent.
 - Pas encore en ligne : accord du responsable à demander.
+
+## 2026-12-23, T64 : difficulté graduelle
+- Retour du responsable : 6, 7, 8 biscuits, c'est trop d'un coup. Règle retenue : 2 biscuits en mission 1, puis un de plus à chaque mission, à suivre aussi pour de futures missions.
+- Pour que la mission 1 ne se gagne pas en 15 secondes : comme un boss de jeu vidéo, Tonton s'échappe 3, 3 puis 4 fois avant de se laisser prendre. Message à la dernière échappée : « la prochaine est la bonne ».
+- Essais avec le robot : 56 parties sur 56 gagnées. Habile : 18 à 57 s, 37 à 69 s, 41 à 81 s (missions 1, 2, 3). Moyen : 28 à 86 s, 43 à 80 s, 72 à 160 s. En ignorant les biscuits : 6 parties sur 6 perdues.
+- Limite : robot sur le Mac, pas de vrais joueurs ni de vrai téléphone. Pas encore en ligne : accord du responsable à demander.

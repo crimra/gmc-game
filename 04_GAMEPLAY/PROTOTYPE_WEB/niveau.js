@@ -20,10 +20,11 @@ const dit = (o, texte) => ({ ...o, texte });
 // T40 (2026-12-19) : chaque jour, on doit rattraper Tonton en moins de 5 minutes. Le temps fait le score.
 // Les biscuits ramassés en chemin donnent un coup de vitesse. Tonton court un peu plus vite chaque jour.
 const PREMIER_JOUR = '2026-12-24';
+// Progression (T64) : mission après mission, un biscuit de plus à manger (`quota`), Tonton plus vif, et 3 à 4 échappées (`ruses`).
 export const NIVEAUX = [
   {
     jour: 1, titre: "L'alerte", famille: 'Gaufrettes', gammes: ['TURBO', 'CROCOO', 'CROUSTY'],
-    fragment: '2', graine: 251, tempsLimite: 300, vitesseTonton: 7.0, ruses: 3, quota: 6,
+    fragment: '2', graine: 251, tempsLimite: 300, vitesseTonton: 7.0, ruses: 3, quota: 2,
     intro: [
       dit(FLASH, 'Alerte ! Le 25 décembre a mystérieusement disparu des calendriers. Après le 24, c\'est directement le 26 !'),
       dit(VOISINE, 'C\'est Tonton ! Je l\'ai vu partir en courant avec la page du 25 !'),
@@ -36,7 +37,7 @@ export const NIVEAUX = [
   },
   {
     jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'],
-    fragment: '5', graine: 252, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3, quota: 7,
+    fragment: '5', graine: 252, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3, quota: 3,
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
       dit(MASCOTTE, 'Il est encore plus rapide… Vite, des biscuits pour prendre de l\'élan !'),
@@ -48,7 +49,7 @@ export const NIVEAUX = [
   },
   {
     jour: 3, titre: 'Le coupable', famille: 'Biscuits secs', gammes: ['DÉLICE', 'GALETTY'],
-    fragment: '25', graine: 253, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, quota: 8, partage: true,
+    fragment: '25', graine: 253, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, quota: 4, partage: true,
     intro: [
       dit(MASCOTTE, 'Le voilà ! Tonton, avec la page du 25 décembre !'),
       dit(TONTON, 'Chaque année, chaussures, tenues, cadeaux… Vous voulez me ruiner ou quoi ?!'),
@@ -76,7 +77,7 @@ const FATIGUE = { debut: 60, fin: 180, perte: 0.22 }; // secondes, secondes, par
 const entre = (a, b) => a + Math.random() * (b - a);
 const SURPRISE = { duree: 3, vitesse: 12 }; // première rencontre : Tonton détale, on ne l'attrape pas du premier coup
 // Ensuite, quand on le serre de près, il redémarre d'un coup. Nombre limité par jour (`ruses`), moment et durée au hasard.
-const RUSE = { distance: 6.5, duree: [2, 3.2], vitesse: 15.5, repit: [5, 10] };
+const RUSE = { distance: 6.5, duree: [2, 3.2], vitesse: 19, repit: [1.5, 3] };
 const CRIS = ['Tonton accélère d\'un coup !', 'Tonton t\'a filé entre les doigts !', 'Tonton : « Pas aujourd\'hui ! »', 'Tonton repart de plus belle !'];
 const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points), une fois le quota de la mission atteint
 const BOOST = { facteur: 1.8, duree: 9, max: 18 }; // chaque biscuit : +80 % de vitesse pendant 9 s (cumulable en durée, 18 s au plus)
@@ -606,6 +607,12 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     return chemin.slice(0, 8).some(c => Math.hypot(c.x - p.x, c.z - p.z) < Math.hypot(c.x - t.x, c.z - t.z));
   }
 
+  // T64 : comme un boss, Tonton s'échappe `ruses` fois avant de se laisser prendre pour de bon.
+  function ruser(c) {
+    c.ruses--; c.surprise = entre(...RUSE.duree); c.repit = c.surprise + entre(...RUSE.repit); c.elan = RUSE.vitesse;
+    c.humeur = 'sprint'; c.reste = entre(4, 8); c.allure = 1; c.chemin = null;
+    toast(c.ruses ? CRIS[Math.floor(Math.random() * CRIS.length)] : 'Tonton est à bout de souffle : la prochaine est la bonne !', 1900);
+  }
   // Tonton se promène de case en case ; il s'enfuit quand la mascotte approche.
   function deplacerTonton(dt) {
     const c = etat.cible, o = c.objet, p = joueur.position;
@@ -624,9 +631,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     if (fuite && c.surprise === undefined) { c.surprise = SURPRISE.duree; toast('Tonton t\'a vu, il détale !', 1600); }
     if (c.surprise > 0) c.surprise -= dt;
     else if (c.surprise !== undefined && (c.repit -= dt) <= 0 && pret() && c.ruses > 0 && dJ < RUSE.distance && c.humeur !== 'trebuche') {
-      c.ruses--; c.surprise = entre(...RUSE.duree); c.repit = c.surprise + entre(...RUSE.repit); c.elan = RUSE.vitesse;
-      c.humeur = 'sprint'; c.reste = entre(4, 8); c.allure = 1; c.chemin = null;
-      toast(CRIS[Math.floor(Math.random() * CRIS.length)], 1600);
+      ruser(c);
     }
     if (fuite && !(c.surprise > 0) && (c.reste -= dt) <= 0) { // nouvelle humeur
       c.humeur = c.humeur !== 'sprint' ? 'sprint' : Math.random() < CHANCE_TREBUCHER ? 'trebuche' : 'souffle';
@@ -672,9 +677,10 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     const o = etat.cible.objet, d = Math.hypot(o.position.x - p.x, o.position.z - p.z);
     deplacerTonton(dt);
     if (d <= DIST_TONTON) {
-      if (pret()) { reussir(); return; }
-      const c = etat.cible; // touché trop tôt : il se dégage
-      if (!(c.surprise > 0)) { c.surprise = SANS_BISCUIT.duree; c.elan = SANS_BISCUIT.esquive; c.chemin = null; }
+      const c = etat.cible;
+      if (pret() && !c.ruses) { reussir(); return; }
+      if (pret()) { if (!(c.surprise > 0)) ruser(c); }
+      else if (!(c.surprise > 0)) /* touché trop tôt : il se dégage */ { c.surprise = SANS_BISCUIT.duree; c.elan = SANS_BISCUIT.esquive; c.chemin = null; }
     }
     // rappel tant qu'on le poursuit trop tôt
     if (d < 9 && !pret() && horloge - etat.cible.refus > 7) {
