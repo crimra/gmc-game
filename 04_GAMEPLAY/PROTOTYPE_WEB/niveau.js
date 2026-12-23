@@ -69,6 +69,7 @@ const DIST_RAMASSER = 1.2, DIST_FOUILLER = 2.0, DIST_TONTON = 1.8;
 const TONTON_MARCHE = 2.0, TONTON_ALERTE = 16; // la mascotte court à 7 m/s (10,5 avec un biscuit), marche à 4 m/s
 // T41 : Tonton court plus vite que la mascotte sans biscuit, mais il s'essouffle : on peut toujours le rattraper
 const SOUFFLE = { sprint: 10, pause: 2.5, vitesse: 5 }; // secondes, secondes, m/s
+const SURPRISE = { duree: 3, vitesse: 12 }; // première rencontre : Tonton détale, on ne l'attrape pas du premier coup
 const BISCUIT_RETOUR = 25; // secondes : un biscuit ramassé revient (vitesse seulement, plus de points)
 const BOOST = { facteur: 1.5, duree: 5 }; // chaque biscuit : +50 % de vitesse pendant 5 s (cumulable en durée)
 const CLE_SAUVEGARDE = 'gmc25_lumumba';
@@ -511,7 +512,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   function deplacerTonton(dt) {
     const c = etat.cible, o = c.objet, p = joueur.position;
     const dJ = Math.hypot(o.position.x - p.x, o.position.z - p.z);
-    const fuite = dJ < TONTON_ALERTE;
+    const fuite = dJ < TONTON_ALERTE || c.surprise > 0;
     if (!c.suivante || Math.hypot(o.position.x - c.suivante.x, o.position.z - c.suivante.z) < 0.15) {
       if (c.suivante) c.caseActuelle = c.suivante;
       const v = c.caseActuelle.voisins;
@@ -522,11 +523,13 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     }
     if (!c.suivante) return;
     const dx = c.suivante.x - o.position.x, dz = c.suivante.z - o.position.z, d = Math.hypot(dx, dz);
+    if (fuite && c.surprise === undefined) { c.surprise = SURPRISE.duree; toast('Tonton t\'a vu, il détale !', 1600); }
+    if (c.surprise > 0) c.surprise -= dt;
     if (fuite) c.souffle = (c.souffle + dt) % (SOUFFLE.sprint + SOUFFLE.pause);
     const essouffle = fuite && c.souffle > SOUFFLE.sprint;
     if (essouffle && !c.essouffle) toast('Tonton est essoufflé, fonce !', 1600);
     c.essouffle = essouffle;
-    const pas = Math.min(d, (essouffle ? SOUFFLE.vitesse : fuite ? etat.n.vitesseTonton : TONTON_MARCHE) * dt);
+    const pas = Math.min(d, (c.surprise > 0 ? SURPRISE.vitesse : essouffle ? SOUFFLE.vitesse : fuite ? etat.n.vitesseTonton : TONTON_MARCHE) * dt);
     if (d > 1e-3) { o.position.x += dx / d * pas; o.position.z += dz / d * pas; o.rotation.y = Math.atan2(dx, dz); }
     if (c.anim) c.anim.maj(dt, fuite ? 'course' : 'marche');
     else o.position.y = Math.abs(Math.sin(performance.now() / (fuite ? 90 : 180))) * 0.08;

@@ -196,3 +196,10 @@
 - Affichage corrigé : objectif sur les compteurs, paquets hors des cartes du menu, message de biscuit trop étroit.
 - Attention pour les prochains tests : le serveur local laisse le navigateur garder les anciens modules `.js` ; `?v=` ne recharge que la page. Recharger les modules (fetch cache reload) avant de mesurer.
 - Images par seconde : environ 30 pendant ce test (fenêtre en partie masquée), non concluant ; à mesurer sur téléphone.
+
+## 2026-12-23, deuxième test : T42 (Claude Code, application)
+
+- Avant : jour 3 avec biscuits attrapé en 9 s dans 3 parties sur 5. Corrigé par un démarrage en trombe de Tonton à la première rencontre, avec le message « Tonton t'a vu, il détale ! ».
+- Après, 36 parties simulées (6 par cas). Avec biscuits : 18 gagnées sur 18 (jour 1 : 21 à 71 s, jour 2 : 13 à 19 s, jour 3 : 19 à 65 s). Sans chercher de biscuits : 14 gagnées sur 18 (4 perdues : 1 au jour 1, 3 au jour 3).
+- Reste : le jour 2 avec biscuits est le plus rapide des trois.
+- Vérifié : écran « Temps écoulé », refus de Tonton sans biscuit au jour 3, deux pouces à la fois, pouce posé à la capture, scène et écran de fin, 60 images par seconde sur l'ordinateur (menu).
