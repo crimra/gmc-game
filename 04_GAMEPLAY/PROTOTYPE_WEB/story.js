@@ -3,9 +3,13 @@
 import * as THREE from 'three';
 import { POLICE } from './icones.js';
 
-// T51 : hashtag et compte GMC, écrits sur l'image et copiés avec le lien au moment du partage.
+// T51 : hashtag et compte GMC du réseau choisi, écrits sur l'image et copiés avec le lien au moment du partage.
 export const HASHTAG = '#SauvonsLe25';
-export const COMPTE = ''; // nom exact du compte GMC, avec @ (attendu du responsable). Vide : rien n'est affiché.
+export const COMPTES = { // liens donnés par le responsable le 2026-12-23
+  Instagram: '@grands_moulins_du_congo_gmc', // instagram.com/grands_moulins_du_congo_gmc
+  Facebook: '@grandsmoulinsducongo',         // facebook.com/grandsmoulinsducongo
+  TikTok: '@gmc_biscuits',                   // tiktok.com/@gmc_biscuits
+};
 
 const L = 1080, H = 1920;
 // Les applications recouvrent environ 250 px en haut et 340 px en bas d'une story : rien d'important à ces endroits.
@@ -67,7 +71,7 @@ function cadre(g, x, y, l, h, haut, bas) {
   g.fillStyle = d; g.fillRect(x + 9, y + 9, l - 18, h - 18);
 }
 
-// infos : { compte (facultatif), titre, score, detail: [[nom, points]], date, paquets: [url], record }
+// infos : { reseau, titre, score, detail: [[nom, points]], date, paquets: [url], record }
 export async function creerStory(photo, infos) {
   const c = document.createElement('canvas'); c.width = L; c.height = H;
   const g = c.getContext('2d'), m = L / 2;
@@ -79,7 +83,7 @@ export async function creerStory(photo, infos) {
   texte(g, 'RETROUVE LE 25', m, HAUT + 54, 62);
   texte(g, infos.titre, m, HAUT + 182, 92, '#FBB717');
 
-  const y = 1085; // plaque du score, sous les personnages
+  const y = 1050; // plaque du score, sous les personnages
   cadre(g, 110, y, 860, 236, '#ffffff', '#f4e0b0');
   texte(g, String(infos.score), m, y + 98, 164, '#FBB717', 780);
   texte(g, infos.record ? 'POINTS, NOUVEAU RECORD !' : 'POINTS', m, y + 196, 44, '#ffffff', 780);
@@ -97,7 +101,8 @@ export async function creerStory(photo, infos) {
     g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 8;
     g.drawImage(im, -im.width * e / 2, -im.height * e / 2, im.width * e, im.height * e); g.restore();
   });
-  texte(g, [infos.date, HASHTAG, infos.compte ?? COMPTE].filter(Boolean).join('  ·  '), m, BAS + 28, 42, '#FBB717', 900);
+  texte(g, `${infos.date}  ·  ${HASHTAG}`, m, BAS - 2, 42, '#FBB717', 900);
+  texte(g, COMPTES[infos.reseau], m, BAS + 46, 34, '#ffffff', 900);
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
   if (!blob) throw new Error('image de score non créée');
   return new File([blob], `GMC_retrouve_le_25_${infos.score}.jpg`, { type: 'image/jpeg' });
@@ -105,9 +110,9 @@ export async function creerStory(photo, infos) {
 
 // Le site ne peut pas ouvrir Instagram, Facebook ou TikTok lui-même : il donne l'image au menu de partage du téléphone.
 export const partageDirect = f => !!(f && navigator.canShare && navigator.canShare({ files: [f] }));
-export async function partagerStory(f, lien) { // 'partage' | 'annule' | 'impossible'
+export async function partagerStory(f, reseau, lien) { // 'partage' | 'annule' | 'impossible'
   if (!partageDirect(f)) return 'impossible';
-  try { navigator.clipboard?.writeText([HASHTAG, COMPTE, lien].filter(Boolean).join(' ')).catch(() => {}); } catch { /* copie du lien facultative */ }
+  try { navigator.clipboard?.writeText(`${HASHTAG} ${COMPTES[reseau]} ${lien}`).catch(() => {}); } catch { /* copie du lien facultative */ }
   try { await navigator.share({ files: [f] }); return 'partage'; }
   catch (e) { return e.name === 'AbortError' ? 'annule' : 'impossible'; }
 }

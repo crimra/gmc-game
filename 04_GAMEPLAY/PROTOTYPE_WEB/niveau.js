@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
-import { creerStory, partagerStory, partageDirect, COMPTE } from './story.js';
+import { creerStory, partagerStory, partageDirect, COMPTES } from './story.js';
 import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
@@ -449,24 +449,27 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     return NIVEAUX.map((n, i) => s.niveaux[i + 1]?.fini ? n.fragment : '?');
   }
 
-  let imageStory = null, urlStory = null; // image de score de la dernière partie
-  function preparerStory(record) {
+  let urlStory = null; // image de score de la dernière partie
+  function preparerStory(record) { // une image par réseau : seul le compte GMC change
     const e = etat, finale = !!e.n.partage;
     let photo = null;
     try { photo = photo3D?.(e.cible.objet, [...e.biscuits.map(b => b.objet).filter(o => o.position.distanceTo(joueur.position) < 9), ...e.cible.objet.userData.reperes]); }
     catch (x) { console.error('[GMC] photo de fin', x); }
-    return creerStory(photo, {
+    const infos = {
       titre: finale ? "J'ai sauvé Noël !" : "J'ai attrapé Tonton !", score: e.score, record,
       detail: [['Tonton attrapé', `+${POINTS.attrape}`], [`Temps ${formatTemps(e.temps)}`, `+${e.bonus}`],
         [`${e.ramasses} biscuit${e.ramasses > 1 ? 's' : ''}`, `+${e.ramasses * POINTS.biscuit}`]],
       date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
       paquets: paquetsDe(e.n).slice(0, 4),
-    });
+    };
+    return reseau => creerStory(photo, { ...infos, reseau });
   }
 
   async function afficherFin(record, s) {
     const e = etat;
-    imageStory = await preparerStory(record).catch(x => { console.error('[GMC] image de score', x); return null; });
+    const RESEAUX = Object.keys(COMPTES), images = {}, dessiner = preparerStory(record);
+    const essayer = r => dessiner(r).catch(x => { console.error('[GMC] image de score', x); return null; });
+    const imageStory = images[RESEAUX[0]] = await essayer(RESEAUX[0]);
     if (etat !== e) return;
     if (urlStory) URL.revokeObjectURL(urlStory);
     urlStory = imageStory ? URL.createObjectURL(imageStory) : null;
@@ -474,22 +477,24 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('ecranContenu').classList.add('fin');
     $('ecranContenu').innerHTML = `
       ${urlStory ? `<img class="story" src="${urlStory}" alt="Ton score : ${e.score} points">` : `<p class="grand contour">${e.score} points</p>`}
+      ${direct ? `<div class="reseaux"><div class="titre">${ico('share-network')} Partager en story</div>
+        ${RESEAUX.map(r => `<button class="btn vert" data-reseau="${r}">${r}</button>`).join('')}</div>` : ''}
       <div class="boutons">
-        ${direct ? `<button id="bPartager" class="btn vert">${ico('share-network')} Partager en story</button>` : ''}
         <button id="bRejouer" class="btn">${ico('play')} Rejouer</button>
         <button id="bMenu" class="btn gris">Menu</button>
       </div>
-      <p class="petit" id="aidePartage">${direct ? `Choisis Instagram, Facebook ou TikTok, puis colle le texte déjà copié : hashtag${COMPTE ? ', tag GMC' : ''} et lien du jeu.`
+      <p class="petit" id="aidePartage">${direct ? 'Choisis la même application dans le menu, puis colle le texte déjà copié : hashtag, tag GMC et lien du jeu.'
         : 'Fais une capture ou appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.'}</p>
       <p class="petit">Total : <b>${totalCumule(s)} points</b> · ${morceaux(s).join(' · ')}</p>`;
     $('hud').classList.add('cache');
     $('ecran').classList.remove('cache');
-    if (direct) $('bPartager').onclick = async () => {
-      const r = await partagerStory(imageStory, location.origin + location.pathname);
+    if (direct) for (const b of document.querySelectorAll('[data-reseau]')) b.onclick = async () => {
+      const n = b.dataset.reseau, r = await partagerStory(images[n] || imageStory, n, location.origin + location.pathname);
       if (r === 'impossible') $('aidePartage').textContent = 'Le partage direct est bloqué ici. Appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.';
     };
     $('bRejouer').onclick = () => demarrer(e.index);
     $('bMenu').onclick = () => menu();
+    if (direct) for (const r of RESEAUX.slice(1)) images[r] = await essayer(r); // les autres images, une fois l'écran affiché
   }
 
   function menu() {

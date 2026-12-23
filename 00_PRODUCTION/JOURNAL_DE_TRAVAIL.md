@@ -266,3 +266,4 @@
 
 - T48 à T50 envoyés sur GitHub avec l'accord du responsable.
 - Au partage, le jeu copie maintenant le hashtag avec le lien. Le tag GMC est prêt (image et texte copié) mais vide : aucun nom de compte trouvé dans les documents, il est attendu du responsable. Vérifié sur le Mac avec un partage simulé et un nom fictif, non enregistré.
+- Comptes donnés par le responsable (liens) : Instagram `@grands_moulins_du_congo_gmc`, Facebook `grandsmoulinsducongo`, TikTok `@gmc_biscuits`. Noms différents, donc un bouton de partage par réseau : le compte correspondant est écrit sur l'image et copié avec le hashtag et le lien. Le menu du téléphone s'ouvre ensuite, le joueur y choisit l'application. Vérifié sur le Mac avec un partage simulé, en 375 x 812 et 320 x 568.

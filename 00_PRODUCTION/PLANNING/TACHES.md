@@ -64,7 +64,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T48 | Écran de fin en image de score au format story (Instagram, Facebook, TikTok), détail des points, WhatsApp retiré, mention de test retirée du menu | FAIT côté Mac ; partage à vérifier sur téléphone avec la version en ligne ; écusson corrigé en T49 | T47 | `story.js`, `niveau.js`, `jeu.js`, `index.html` | 2026-12-23 |
 | T49 | Version mobile : vrai logo GMC sur l'écusson, fichiers allégés (environ 12 Mo vers 5,5 Mo), écran de chargement, encoches, petits écrans, téléphone couché | FAIT côté Mac ; à vérifier sur téléphone | T48 | `09_TOOLS/ALLEGER/`, `assets/leger/`, `index.html`, `jeu.js` | 2026-12-23 |
 | T50 | Circulation : voitures sur les rues reliées, voie de droite, sens uniques, rond-point, distances, demi-tour seulement en impasse | FAIT côté Mac ; à vérifier par le responsable | T39 | `circulation.js`, `pnj.js`, `09_TOOLS/TESTS/essai_circulation.mjs` | 2026-12-23 |
-| T51 | Hashtag #SauvonsLe25 et tag du compte GMC sur l'image de score et dans le texte copié au partage | Hashtag FAIT ; tag EN ATTENTE du nom exact du compte (constante `COMPTE` dans `story.js`) | T48 | `story.js`, `niveau.js` | 2026-12-23 |
+| T51 | Hashtag #SauvonsLe25 et tag du compte GMC sur l'image de score et dans le texte copié au partage | FAIT côté Mac : un bouton par réseau, avec le bon compte (`COMPTES` dans `story.js`) ; à vérifier sur téléphone en ligne | T48 | `story.js`, `niveau.js` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 
