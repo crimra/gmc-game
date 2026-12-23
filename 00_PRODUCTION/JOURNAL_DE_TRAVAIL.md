@@ -287,3 +287,10 @@
 - `preparer_site.py` : copie les seuls fichiers du jeu (84 fichiers, 6,6 Mo) dans `07_BUILD_EXPORTS/WEB/`. Vérifié sur le Mac : le jeu démarre depuis ce dossier, 0 fichier extérieur.
 - Crédits Netlify, offre gratuite (documentation officielle lue le 2026-12-23) : 300 par mois, 15 par mise en ligne, 20 par Go, sites en pause à 0. Regrouper les petites corrections.
 - Menu, jeu et dialogues : « Mission » au lieu de « Jour », plus de « hier » ni « demain ».
+
+## 2026-12-23, T56 : une mission par jour
+- Demande du responsable : chaque jour, un cadenas s'ouvre. Mission 1 jouable dès la mise en ligne, mission 2 le 25 décembre à 0 h, mission 3 le 26 à 0 h (heure de Pointe-Noire), puis tout reste ouvert. Date de départ choisie par défaut, à confirmer : une seule ligne à changer, `PREMIER_JOUR` dans `niveau.js`.
+- Le menu affiche le temps restant et s'ouvre tout seul. Limite : l'heure vient du téléphone du joueur, un téléphone mal réglé ouvre plus tôt ou plus tard.
+- Essais sur ce Mac ou au téléphone par le QR code : ajouter `?missions=toutes` à l'adresse. Sans effet sur le site en ligne.
+- Vérifié sur le Mac : ouvertures simulées aux deux dates, 6 parties sur 6 gagnées.
+- T54 : premier accès Netlify donné sur le compte perso du responsable (sites clients), retiré sans rien y créer. Autorisation du compte du collaborateur en attente.

@@ -8,7 +8,8 @@ import { creerStory, partagerStory, partageDirect, COMPTES } from './story.js';
 import { GAMMES, urlPaquet, urlBiscuit, modelePaquet, paquetsDeGammes, vueBiscuit } from './produits.js';
 
 // ---------- Histoire et configuration ----------
-// Ordre et dates d'ouverture : À CONFIRMER. ouverture null = ouvert (test).
+// Une mission s'ouvre chaque jour à minuit, heure de Pointe-Noire (UTC+1), puis reste ouverte (T56).
+// PREMIER_JOUR : date de la mission 1, À CONFIRMER par le responsable ; elle est jouable dès la mise en ligne.
 const FLASH = { qui: 'Flash info', classe: 'alerte' };
 const MASCOTTE = { qui: 'Mascotte GMC', classe: '' };
 const TONTON = { qui: 'Tonton', classe: 'tonton' };
@@ -17,10 +18,11 @@ const dit = (o, texte) => ({ ...o, texte });
 
 // T40 (2026-12-19) : chaque jour, on doit rattraper Tonton en moins de 5 minutes. Le temps fait le score.
 // Les biscuits ramassés en chemin donnent un coup de vitesse. Tonton court un peu plus vite chaque jour.
+const PREMIER_JOUR = '2026-12-24';
 export const NIVEAUX = [
   {
     jour: 1, titre: "L'alerte", famille: 'Gaufrettes', gammes: ['TURBO', 'CROCOO', 'CROUSTY'],
-    fragment: '2', graine: 251, ouverture: null, tempsLimite: 300, vitesseTonton: 7.0, ruses: 2,
+    fragment: '2', graine: 251, tempsLimite: 300, vitesseTonton: 7.0, ruses: 2,
     objectif: 'Rattrape Tonton ! Les biscuits te donnent de la vitesse',
     intro: [
       dit(FLASH, 'Alerte ! Le 25 décembre a mystérieusement disparu des calendriers. Après le 24, c\'est directement le 26 !'),
@@ -34,7 +36,7 @@ export const NIVEAUX = [
   },
   {
     jour: 2, titre: 'Recherché', famille: 'Biscuits sandwich', gammes: ['JOKER', 'GOOOL'],
-    fragment: '5', graine: 252, ouverture: null, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3,
+    fragment: '5', graine: 252, tempsLimite: 300, vitesseTonton: 7.4, ruses: 3,
     objectif: 'Tonton est recherché : rattrape-le !',
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
@@ -47,7 +49,7 @@ export const NIVEAUX = [
   },
   {
     jour: 3, titre: 'Le coupable', famille: 'Biscuits secs', gammes: ['DÉLICE', 'GALETTY'],
-    fragment: '25', graine: 253, ouverture: null, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, partage: true,
+    fragment: '25', graine: 253, tempsLimite: 300, vitesseTonton: 7.7, ruses: 4, partage: true,
     objectif: 'Rattrape Tonton et partage un biscuit avec lui',
     intro: [
       dit(MASCOTTE, 'Le voilà ! Tonton, avec la page du 25 décembre !'),
@@ -290,7 +292,15 @@ const imagePaquet = nom => `<img class="ico-paquet" src="${urlPaquet(nom)}" alt=
 const urlBiscuitDe = urlBiscuit;
 const paquetsDe = n => n.gammes.flatMap(g => GAMMES[g].paquets).map(urlPaquet);
 const formatTemps = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-function ouvert(n) { return !n.ouverture || new Date() >= new Date(n.ouverture); }
+const DEBUT = new Date(PREMIER_JOUR + 'T00:00:00+01:00').getTime();
+const LOCAL = /^(localhost|127\.|192\.168\.|10\.|.*\.local$)/.test(location.hostname); // ?missions=toutes : essais sur ce Mac seulement
+const TOUTES = LOCAL && new URLSearchParams(location.search).get('missions') === 'toutes';
+const ouverture = n => DEBUT + (n.jour - 1) * 86400e3;
+const ouvert = n => n.jour === 1 || TOUTES || Date.now() >= ouverture(n);
+function attente(n) { // « Ouvre dans 5 h 12 min »
+  const m = Math.max(1, Math.ceil((ouverture(n) - Date.now()) / 60e3)), h = Math.floor(m / 60), j = Math.floor(h / 24);
+  return 'Ouvre dans ' + (j ? `${j} j ${h % 24} h` : h ? `${h} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`);
+}
 
 // Scène : une bulle après l'autre, le joueur touche pour avancer.
 function jouerScene(lignes) {
@@ -337,6 +347,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   }
 
   async function demarrer(index) {
+    if (!ouvert(NIVEAUX[index])) return;
     vider();
     const n = NIVEAUX[index], alea = aleatoire(n.graine);
     const paquets = paquetsDeGammes(n.gammes);
@@ -507,7 +518,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('boutonFouiller').classList.add('cache');
     $('ecranContenu').innerHTML = `
       <h1 class="contour">Retrouve le 25</h1>
-      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! À chaque mission, rattrape-le dans le quartier Lumumba en moins de 5 minutes. Les biscuits GMC te font courir plus vite.</p>
+      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! Une nouvelle mission s'ouvre chaque jour : rattrape-le dans le quartier Lumumba en moins de 5 minutes. Les biscuits GMC te font courir plus vite.</p>
       <p class="grand contour">${morceaux(s).join(' · ')}</p>
       <div class="niveaux">${NIVEAUX.map((n, i) => {
         const sv = s.niveaux[i + 1], ok = ouvert(n);
@@ -516,7 +527,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
           <span class="pastille contour">${ico(icone)}</span>
           <b>Mission ${n.jour} · ${n.titre}</b><span>${n.famille} : ${n.gammes.join(', ')}</span>
           <span class="mini-paquets">${paquetsDe(n).slice(0, 4).map(u => `<img src="${u}" alt="">`).join('')}</span>
-          <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : (n.ouverture ? 'Ouvert' : 'À toi de jouer !')) : `Ouvre le ${new Date(n.ouverture).toLocaleDateString('fr-FR')}`}</span>
+          <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : 'À toi de jouer !') : `<b class="attente" data-attente="${i}">${attente(n)}</b>`}</span>
         </button>`;
       }).join('')}</div>
       <p>Total : <b>${totalCumule(s)} points</b></p>
@@ -524,6 +535,13 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('ecran').classList.remove('cache');
     for (const b of document.querySelectorAll('.carte')) b.onclick = () => demarrer(Number(b.dataset.i));
   }
+
+  // Le cadenas s'ouvre tout seul, même si la page est restée ouverte.
+  setInterval(() => {
+    const verrous = [...document.querySelectorAll('[data-attente]')];
+    if (verrous.some(e => ouvert(NIVEAUX[e.dataset.attente]))) return menu();
+    for (const e of verrous) e.textContent = attente(NIVEAUX[e.dataset.attente]);
+  }, 5000);
 
   let caisseProche = null;
   $('boutonFouiller').onclick = () => { if (caisseProche && !enPause) ouvrirCaisse(caisseProche); };

@@ -69,6 +69,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T53 | Visuels de campagne dans le décor : affiches, panneaux, stands, beach flags, mascottes par biscuit | FAIT côté Mac ; à vérifier sur téléphone | T52 | `campagne.js`, `assets/leger/campagne.webp`, `09_TOOLS/ALLEGER/planche_campagne.py` | 2026-12-23 |
 | T54 | Mise en ligne sur Netlify (compte du collaborateur) depuis ce Mac, à chaque mise à jour envoyée sur GitHub | EN COURS : dossier prêt, connexion au compte à approuver par le responsable | T53 | `09_TOOLS/PUBLIER/preparer_site.py` | 2026-12-23 |
 | T55 | Remplacer « Jour 1, 2, 3 » par « Mission 1, 2, 3 » : la campagne dure plus de 3 jours | FAIT ; répartition des missions sur les dates à préciser | T40 | `niveau.js` | 2026-12-23 |
+| T56 | Une mission s'ouvre chaque jour à minuit, avec cadenas et temps restant | FAIT ; date de départ À CONFIRMER (`PREMIER_JOUR` = 2026-12-24) | T55 | `niveau.js`, `index.html` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 
