@@ -211,3 +211,9 @@
 - Photos d'origine fournies en haute définition (la plupart 2000 px de large) ; celles du jeu sont réduites à 480 px pour le poids.
 - Vérifié (format téléphone simulé, sur l'ordinateur) : 60 images par seconde en partie, ouverture affichée puis masquée, 5 parties simulées gagnées sur 5 sur les 3 jours. Pas testé sur un vrai téléphone.
 - Pas fait, proposé pour la suite : paquets sur les étals, panneaux GMC, collection des 11 paquets.
+
+## 2026-12-23, test sur téléphone : T44 (Claude Code, application)
+
+- Commande : `python3 09_TOOLS/TEST_MOBILE/tester_sur_mobile.py`, puis scanner le QR code avec le téléphone (même réseau que le Mac, ou iPhone qui partage sa connexion).
+- Sécurité : liste limitée aux fichiers du jeu ; `gh/`, `.git/`, `AGENTS.md` et les listes de dossiers sont refusés (vérifié). Aucune mise en cache : recharger suffit.
+- Vérifié depuis le Mac avec l'adresse réseau : jeu chargé en entier, QR code relu correctement. Pas encore confirmé sur le téléphone.
