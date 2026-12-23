@@ -301,3 +301,8 @@
 - Vérifié sur le Mac : téléphone réglé en janvier, les missions restent fermées ; heure de serveur simulée le 25 et le 26, elles s'ouvrent.
 - Changement demandé juste après : la mission 1 reste ouverte dès maintenant, pour les tests des collaborateurs. Les missions 2 et 3 gardent leurs dates.
 - T54 : site créé et mis en ligne, https://retrouve-le-25-gmc.netlify.app, équipe Netlify « sOmedia dev », compte confirmé par le responsable. Cette équipe héberge aussi d'autres sites, qui partagent les mêmes crédits.
+
+## 2026-12-23, T58 : Noël à l'écran de chargement
+- Demande du responsable : sentir Noël dès l'écran de chargement. Ajout : guirlandes lumineuses, neige, sapins, cadeaux et titre « Retrouve le 25 ». Les guirlandes sont aussi au menu, le décor reste sur l'écran « connexion coupée ». Dessins libres (ARTISTIC) écrits dans la page, aucun fichier à télécharger.
+- Vérifié sur le Mac : 375 x 812, 320 x 568, 812 x 375 ; 6 parties sur 6 gagnées.
+- Nouvelle règle du responsable : envoyer chaque modification sur GitHub, mais toujours demander son accord avant une mise en ligne sur Netlify, pour économiser les crédits. Remplace la règle « GitHub et Netlify à chaque fois ».

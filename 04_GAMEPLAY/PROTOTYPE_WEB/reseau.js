@@ -19,6 +19,6 @@ window.fetch = async (demande, options) => {
 export function chargementRate(erreur) {
   console.error('[GMC] chargement interrompu', erreur);
   const e = document.getElementById('chargement'); if (!e) return;
-  e.innerHTML = '<div>La connexion a coupé pendant le chargement.</div><button class="btn">Réessayer</button>';
+  e.innerHTML = (e.querySelector('.noel')?.outerHTML ?? '') + '<div>La connexion a coupé pendant le chargement.</div><button class="btn">Réessayer</button>';
   e.querySelector('button').onclick = () => location.reload();
 }
