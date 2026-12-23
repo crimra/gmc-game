@@ -273,3 +273,10 @@
 - Défaut trouvé pendant l'essai : une seule coupure figeait l'écran de chargement. Chaque fichier passant par fetch est maintenant redemandé jusqu'à 4 fois (`reseau.js`) ; sinon, message et bouton Réessayer.
 - Essais sur le Mac : 75 coupures provoquées, le jeu démarre en 16 s ; mascotte toujours coupée, le bouton Réessayer s'affiche ; 12 parties simulées sur 12 gagnées.
 - Limite : les fichiers de code (.js) et les images chargées par balise ne passent pas par cette reprise.
+
+## 2026-12-23, T53 : visuels de campagne dans le décor
+- 19 visuels fournis par le responsable, gardés dans `01_REFERENCES/CAMPAGNE/` (hors dépôt public). Le jeu n'utilise qu'une planche de 247 Ko et deux maillages.
+- 14 éléments posés sur les trottoirs : 2 stands avec beach flags et mascottes, 5 affiches, 2 grands panneaux, 5 mascottes seules. Emplacements ARTISTIC, ce ne sont pas les vrais emplacements d'affichage.
+- Teaser repris de photos de rue, couleurs ravivées : à remplacer par les fichiers d'origine si le responsable les fournit.
+- Non utilisés : affiche « avec les stars » (autocollants Bob l'éponge et Dora sur la guitare, droits à vérifier), mascotte rouge (ancien logo GMC), bracelets, t-shirt et sac (trop petits à l'écran).
+- Vérifié sur le Mac : 12 parties simulées sur 12 gagnées, 59 images par seconde. Pas encore vu sur un téléphone.

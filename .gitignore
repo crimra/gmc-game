@@ -43,3 +43,6 @@ Builds/
 
 # Planches de concept (images générées, hors dépôt public)
 01_REFERENCES/CONCEPT/**/*.webp
+
+# Visuels de campagne GMC fournis par le responsable : seuls les extraits utilisés dans le jeu sont publiés
+01_REFERENCES/CAMPAGNE/

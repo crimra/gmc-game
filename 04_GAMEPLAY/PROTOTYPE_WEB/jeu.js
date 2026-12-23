@@ -10,6 +10,7 @@ import { qualiteAuto, masquerLoin } from './fluidite.js';
 import { creerDecor } from './decor.js';
 import { creerDetails } from './details.js';
 import { creerReperes } from './reperes.js';
+import { creerCampagne } from './campagne.js';
 import { creerNoel, textureRonde } from './noel.js';
 import { creerCarte } from './carte.js';
 import { chargerIcones } from './icones.js';
@@ -495,6 +496,10 @@ async function installer(gltf) {
   try {
     noel = creerNoel({ scene, renderer, decor, gare, ajouterMur: indexerSegment });
   } catch (e) { console.error('[GMC] ambiance de Noël non chargée', e); }
+  try {
+    window.GMC.campagne = await creerCampagne({ scene, murs, surRoute: decor.surRoute, surBatiment: decor.surBatiment,
+      ajouterMur: indexerSegment, depart: joueur.position.clone(), reperes });
+  } catch (e) { console.error('[GMC] visuels de campagne non chargés', e); }
   try {
     pnj = await creerPnj({ scene, murs, depart: joueur.position.clone(), surRoute: decor.surRoute, camera });
     window.GMC.pnj = pnj;
