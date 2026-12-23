@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { zonePraticable } from './niveau.js';
 import { POLICE } from './icones.js';
+import { creerCirculation } from './circulation.js';
 import { fusionner, colorer, matiereColoree } from './fluidite.js';
 
 const HUMAINS = ['homme1', 'homme2', 'homme_manches', 'femme', 'femme_casual', 'femme_debardeur', 'femme_robe'];
@@ -14,7 +15,6 @@ const NB_MARCHEURS = 16, NB_IMMOBILES = 10, NB_VOITURES = 12;
 const TAILLE = 1.8, LONGUEUR_VOITURE = 4.3;           // mètres (ARTISTIC)
 const VITESSE_PIETON = 1.25, VITESSE_VOITURE = 7.5;   // m/s
 const DIST_VISIBLE = 85, DIST_REACTION = 3.2;
-const VOIE = 1.7; // décalage à droite de l'axe de la route (on roule à droite au Congo)
 
 // Teintes de peau et tissus colorés (inspirés du pagne), tirés au hasard pour chaque passant.
 const PEAUX = [0x3a2316, 0x4a2c1b, 0x5b3922, 0x2f1d13, 0x6a4329, 0x41271a];
@@ -132,7 +132,7 @@ function fabriquer(modele, couleurs = {}) {
 
 export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
   const [humains, vehicules, geo] = await Promise.all([
-    Promise.all(HUMAINS.map(n => charger(`assets/pnj/${n}.glb`))),
+    Promise.all(HUMAINS.map(n => charger(`assets/leger/pnj/${n}.glb`))),
     Promise.all(VEHICULES.map(n => charger(`assets/vehicules/${n}.glb`))),
     fetch(GEOJSON).then(r => r.json()),
   ]);
@@ -194,25 +194,11 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
     g.bulle = bulle(texte); g.bulle.position.y = TAILLE + 0.55; g.pivot.add(g.bulle); g.bulleT = duree;
   }
 
-  // ---------- Voitures : suivent l'axe des rues OSM, sur la voie de droite, demi-tour en bout de rue ----------
-  const rues = geo.features.filter(f => f.geometry.type === 'LineString' && ['primary', 'tertiary', 'residential', 'unclassified'].includes(f.properties.highway))
-    .map(f => {
-      const pts = f.geometry.coordinates.map(([x, y]) => new THREE.Vector3(x, 0, -y));
-      let L = 0; const cumul = [0];
-      for (let i = 1; i < pts.length; i++) { L += pts[i].distanceTo(pts[i - 1]); cumul.push(L); }
-      const dMin = Math.min(...pts.map(p => p.distanceTo(depart)));
-      return { pts, L, cumul, principale: f.properties.highway === 'primary', dMin };
-    }).filter(r => r.L > 30 && r.dMin < 120).sort((a, b) => a.dMin - b.dMin); // les rues les plus proches du départ d'abord
-  const surRue = (r, s) => {
-    let i = 1; while (i < r.cumul.length - 1 && r.cumul[i] < s) i++;
-    const a = r.pts[i - 1], b = r.pts[i], u = (s - r.cumul[i - 1]) / Math.max(1e-6, r.cumul[i] - r.cumul[i - 1]);
-    const p = a.clone().lerp(b, Math.min(1, Math.max(0, u))), d = b.clone().sub(a).normalize();
-    return { p, d };
-  };
+  // ---------- Voitures : conduite dans circulation.js (voie de droite, sens uniques, rond-point, carrefours) ----------
   vehicules.forEach(preparerVoiture);
   const voitures = [];
-  for (let i = 0; i < NB_VOITURES && rues.length; i++) {
-    const r = rues[i % Math.min(5, rues.length)]; // les voitures circulent autour de la mascotte, pas au bout du quartier
+  const trafic = creerCirculation(geo, NB_VOITURES, depart, { vitesse: VITESSE_VOITURE });
+  trafic.voitures.forEach((v, i) => {
     const modele = vehicules[i % vehicules.length];
     const corps = modele.scene.clone(true);
     corps.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material !== MATIERE_VOITURE) o.material = o.material.clone(); } });
@@ -224,9 +210,9 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
     const pivot = new THREE.Group(); pivot.add(corps); scene.add(pivot);
     // phares allumés (crépuscule de Noël)
     corps.traverse(o => { if (o.isMesh && /Headlights|TailLights/.test(o.material.name)) { o.material.emissive = o.material.color.clone(); o.material.emissiveIntensity = 1.6; } });
-    voitures.push({ pivot, rue: r, s: Math.random() * r.L, sens: Math.random() < 0.5 ? 1 : -1,
-      v: VITESSE_VOITURE * (0.8 + Math.random() * 0.4), vit: 0, arret: 0, bulle: null, bulleT: 0, klaxon: 0 });
-  }
+    pivot.rotation.y = Math.atan2(v.dx, v.dz);
+    voitures.push(Object.assign(v, { pivot, bulle: null, bulleT: 0, klaxon: 0 }));
+  });
 
   let reactionGlobale = 0, image = 0;
   const champ = new THREE.Frustum(), vue = new THREE.Matrix4(), bulleVue = new THREE.Sphere(new THREE.Vector3(), 1.8);
@@ -268,31 +254,24 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
       g.pivot.rotation.y += diff * Math.min(1, 8 * dt);
     }
 
+    trafic.maj(dt, px, pz);
     for (const v of voitures) {
-      const { p, d } = surRue(v.rue, v.s);
-      const dir = d.multiplyScalar(v.sens), droite = new THREE.Vector3(-dir.z, 0, dir.x);
-      const pos = p.addScaledVector(droite, VOIE);
-      // freine si la mascotte est devant
-      const rx = px - pos.x, rz = pz - pos.z, devant = rx * dir.x + rz * dir.z, cote = Math.abs(rx * droite.x + rz * droite.z);
-      const bloque = devant > 0 && devant < 7 && cote < 2.2;
-      v.vit += ((bloque ? 0 : v.v) - v.vit) * Math.min(1, (bloque ? 6 : 1.2) * dt);
-      if (bloque && v.klaxon <= 0 && Math.hypot(rx, rz) < 6) {
+      if (v.bloque && v.klaxon <= 0 && Math.hypot(v.x - px, v.z - pz) < 6) {
         v.klaxon = 6; if (v.bulle) oterBulle(v);
         v.bulle = bulle(hasard(KLAXON)); v.bulle.position.y = 2.3; v.pivot.add(v.bulle); v.bulleT = 2.2;
       }
       v.klaxon -= dt;
       if (v.bulle && (v.bulleT -= dt) <= 0) oterBulle(v);
-      v.s += v.vit * dt * v.sens;
-      if (v.s > v.rue.L || v.s < 0) { v.sens *= -1; v.s = Math.min(v.rue.L, Math.max(0, v.s)); }
-      v.pivot.position.copy(pos);
-      const ang = Math.atan2(dir.x, dir.z); let diff = ang - v.pivot.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      v.pivot.rotation.y += diff * Math.min(1, 6 * dt);
-      v.pivot.visible = Math.hypot(pos.x - px, pos.z - pz) < DIST_VISIBLE + 30;
+      const ang = Math.atan2(v.dx, v.dz), saut = Math.hypot(v.pivot.position.x - v.x, v.pivot.position.z - v.z) > 5;
+      v.pivot.position.set(v.x, 0, v.z);
+      const diff = Math.atan2(Math.sin(ang - v.pivot.rotation.y), Math.cos(ang - v.pivot.rotation.y));
+      v.pivot.rotation.y = saut ? ang : v.pivot.rotation.y + diff * Math.min(1, 12 * dt);
+      v.pivot.visible = Math.hypot(v.x - px, v.z - pz) < DIST_VISIBLE + 30;
       // la mascotte ne passe pas à travers une voiture
-      const lx = px - pos.x, lz = pz - pos.z, av = lx * dir.x + lz * dir.z, co = lx * droite.x + lz * droite.z;
+      const lx = px - v.x, lz = pz - v.z, av = lx * v.dx + lz * v.dz, co = -lx * v.dz + lz * v.dx;
       if (Math.abs(av) < LONGUEUR_VOITURE / 2 + 0.3 && Math.abs(co) < 1.25) {
         const pousse = (co >= 0 ? 1 : -1) * (1.25 - Math.abs(co));
-        joueur.position.x += droite.x * pousse; joueur.position.z += droite.z * pousse;
+        joueur.position.x -= v.dz * pousse; joueur.position.z += v.dx * pousse;
       }
     }
   }
@@ -315,6 +294,6 @@ export async function creerPnj({ scene, murs, depart, surRoute, camera }) {
     return { objet: p.pivot, maj(dt, m) { if (m !== mode) { mode = m; p.jouer(m === 'course' ? 'Run' : 'Walk'); } p.mixer.update(dt); } };
   }
 
-  console.log(`[GMC] quartier vivant : ${gens.length} passants, ${voitures.length} voitures sur ${rues.length} rues`);
+  console.log(`[GMC] quartier vivant : ${gens.length} passants, ${voitures.length} voitures sur ${trafic.segments.length} tronçons de rue`);
   return { maj, reagir, fabriquerTonton, gens, voitures };
 }

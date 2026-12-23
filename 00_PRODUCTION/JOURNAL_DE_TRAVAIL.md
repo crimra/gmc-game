@@ -251,3 +251,13 @@
 - Sans partage possible (test local, certains navigateurs intégrés) : l'image reste affichée, à capturer ou à enregistrer par appui long.
 - Vérifié sur le Mac, format téléphone : image créée pour les 3 jours, fichier remis au partage (partage simulé). Pas vérifié : vraies applications Instagram, Facebook, TikTok.
 - Défaut constaté : l'écusson de la mascotte affiche « OHC » (modèle 3D généré). À corriger avec le logo officiel.
+
+## 2026-12-23, version mobile et circulation : T49 et T50 (Claude Code, application)
+
+- Décisions du responsable : points inchangés (biscuit à 50), pas de base de données ni de classement, pas de faux scores. Chaque joueur garde son score sur son téléphone et le partage. Priorité absolue à la version mobile (environ 99 % des joueurs).
+- T49, écusson : le logo officiel (`gh/Profil.png`, fourni par le responsable) remplace le texte « OHC » du modèle généré. Copie propre : `03_CHARACTERS/GMC/MODELE_3D/logo_gmc.png`. Modèle d'origine non modifié.
+- T49, poids : environ 12 Mo vers 5,5 Mo à télécharger (hors Three.js), sans changement visible.
+- T49, affichage : écran de chargement avec barre (avant : écran bleu vide), compteur de vitesse plus caché, attribution OpenStreetMap hors des manettes, marges pour les encoches.
+- T50 : les voitures faisaient demi-tour au bout de chaque morceau de rue OSM, changeaient de voie d'un coup et se traversaient. Rues, sens uniques et rond-point : OSM (VERIFIED). Conduite, vitesses, priorités : ARTISTIC.
+- Vérifié sur le Mac : 1 heure de circulation simulée (12 voitures) sans saut visible, environ 24 secondes de contact cumulées ; 24 parties simulées sur 24 gagnées en 11 à 95 s ; environ 60 images par seconde ; affichage en 320 x 568, 375 x 812 et 812 x 375.
+- Pas vérifié : vrai téléphone, réseau mobile lent, encoches réelles.

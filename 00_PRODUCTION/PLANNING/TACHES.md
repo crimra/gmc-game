@@ -61,7 +61,9 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T45 | Retour du test sur téléphone : jeu plus fluide, éléphant plus vif, coup de vitesse bien visible, fuite de Tonton au hasard | FAIT ; fluidité à confirmer sur le téléphone du responsable | T44 | `fluidite.js`, `jeu.js`, `niveau.js`, `pnj.js`, `decor.js`, `details.js`, `index.html` | 2026-12-23 |
 | T46 | Tremblements de l'éléphant corrigés ; QR code de test permanent et page qui se met à jour seule | FAIT côté Mac ; à confirmer sur le téléphone du responsable | T45 | `jeu.js`, `decor.js`, `09_TOOLS/TEST_MOBILE/tester_sur_mobile.py` | 2026-12-23 |
 | T47 | Caméra qui se replace seule derrière l'éléphant après 1 seconde sans la toucher | FAIT côté Mac ; à confirmer sur le téléphone du responsable | T46 | `jeu.js` | 2026-12-23 |
-| T48 | Écran de fin en image de score au format story (Instagram, Facebook, TikTok), détail des points, WhatsApp retiré, mention de test retirée du menu | FAIT côté Mac ; partage à vérifier sur téléphone avec la version en ligne ; écusson de la mascotte à corriger (« OHC » au lieu de « GMC » dans le modèle généré) | T47 | `story.js`, `niveau.js`, `jeu.js`, `index.html` | 2026-12-23 |
+| T48 | Écran de fin en image de score au format story (Instagram, Facebook, TikTok), détail des points, WhatsApp retiré, mention de test retirée du menu | FAIT côté Mac ; partage à vérifier sur téléphone avec la version en ligne ; écusson corrigé en T49 | T47 | `story.js`, `niveau.js`, `jeu.js`, `index.html` | 2026-12-23 |
+| T49 | Version mobile : vrai logo GMC sur l'écusson, fichiers allégés (environ 12 Mo vers 5,5 Mo), écran de chargement, encoches, petits écrans, téléphone couché | FAIT côté Mac ; à vérifier sur téléphone | T48 | `09_TOOLS/ALLEGER/`, `assets/leger/`, `index.html`, `jeu.js` | 2026-12-23 |
+| T50 | Circulation : voitures sur les rues reliées, voie de droite, sens uniques, rond-point, distances, demi-tour seulement en impasse | FAIT côté Mac ; à vérifier par le responsable | T39 | `circulation.js`, `pnj.js`, `09_TOOLS/TESTS/essai_circulation.mjs` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 
