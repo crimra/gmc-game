@@ -46,3 +46,7 @@ Builds/
 
 # Visuels de campagne GMC fournis par le responsable : seuls les extraits utilisés dans le jeu sont publiés
 01_REFERENCES/CAMPAGNE/
+
+# Copie du jeu à mettre en ligne (refaite par 09_TOOLS/PUBLIER) et lien local vers Netlify
+07_BUILD_EXPORTS/WEB/
+.netlify/

@@ -1,4 +1,4 @@
-// GAME GMC, « Retrouve le 25 » : histoire en 3 jours, objets, compte à rebours, score, sauvegarde et partage.
+// GAME GMC, « Retrouve le 25 » : histoire en 3 missions (le champ `jour` est le numéro de mission, sans lien avec une date), objets, compte à rebours, score, sauvegarde et partage.
 // T31 (boucle de jeu), T37 (histoire simplifiée validée le 2026-12-19, style de l'interface).
 // Conception : 04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md. Textes = brouillons à valider par GMC. Jamais de tiret long.
 
@@ -29,7 +29,7 @@ export const NIVEAUX = [
     ],
     fin: [
       dit(TONTON, 'Lâche-moi ! Tiens, prends ce bout de papier et laisse-moi tranquille !'),
-      dit(MASCOTTE, 'Le « 2 » ! Mais il s\'est encore échappé avec le reste… À demain, Tonton !'),
+      dit(MASCOTTE, 'Le « 2 » ! Mais il s\'est encore échappé avec le reste… À bientôt, Tonton !'),
     ],
   },
   {
@@ -38,11 +38,11 @@ export const NIVEAUX = [
     objectif: 'Tonton est recherché : rattrape-le !',
     intro: [
       dit(FLASH, 'Tonton est recherché ! On l\'a vu courir dans Lumumba, la page du 25 dans la poche.'),
-      dit(MASCOTTE, 'Il est plus rapide qu\'hier… Vite, des biscuits pour prendre de l\'élan !'),
+      dit(MASCOTTE, 'Il est encore plus rapide… Vite, des biscuits pour prendre de l\'élan !'),
     ],
     fin: [
       dit(TONTON, 'Ah ! Mes poches sont trouées ou quoi ?!'),
-      dit(MASCOTTE, 'Un morceau est tombé : le « 5 » ! Encore un jour et le 25 est sauvé.'),
+      dit(MASCOTTE, 'Un morceau est tombé : le « 5 » ! Encore une mission et le 25 est sauvé.'),
     ],
   },
   {
@@ -386,7 +386,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   const ecrire = (id, v) => { const e = $(id); v = String(v); if (e.textContent !== v) e.textContent = v; }; // n'écrit que si ça change
   function majHud() {
     if (!etat) return;
-    ecrire('hudNiveau', `Jour ${etat.n.jour} · ${etat.n.titre}`);
+    ecrire('hudNiveau', `Mission ${etat.n.jour} · ${etat.n.titre}`);
     ecrire('hudScore', etat.score);
     ecrire('hudBiscuits', `${etat.ramasses}/${etat.biscuits.length}`);
     ecrire('hudTemps', formatTemps(restant()));
@@ -507,14 +507,14 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('boutonFouiller').classList.add('cache');
     $('ecranContenu').innerHTML = `
       <h1 class="contour">Retrouve le 25</h1>
-      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! Chaque jour, rattrape-le dans le quartier Lumumba en moins de 5 minutes. Les biscuits GMC te font courir plus vite.</p>
+      <p>Tonton a volé le 25 décembre pour ne plus faire de cadeaux ! À chaque mission, rattrape-le dans le quartier Lumumba en moins de 5 minutes. Les biscuits GMC te font courir plus vite.</p>
       <p class="grand contour">${morceaux(s).join(' · ')}</p>
       <div class="niveaux">${NIVEAUX.map((n, i) => {
         const sv = s.niveaux[i + 1], ok = ouvert(n);
         const icone = !ok ? 'lock' : sv?.fini ? 'trophy' : 'play';
         return `<button class="carte" data-i="${i}" ${ok ? '' : 'disabled'}>
           <span class="pastille contour">${ico(icone)}</span>
-          <b>Jour ${n.jour} · ${n.titre}</b><span>${n.famille} : ${n.gammes.join(', ')}</span>
+          <b>Mission ${n.jour} · ${n.titre}</b><span>${n.famille} : ${n.gammes.join(', ')}</span>
           <span class="mini-paquets">${paquetsDe(n).slice(0, 4).map(u => `<img src="${u}" alt="">`).join('')}</span>
           <span>${ok ? (sv ? `Meilleur score : ${sv.meilleur} points` : (n.ouverture ? 'Ouvert' : 'À toi de jouer !')) : `Ouvre le ${new Date(n.ouverture).toLocaleDateString('fr-FR')}`}</span>
         </button>`;

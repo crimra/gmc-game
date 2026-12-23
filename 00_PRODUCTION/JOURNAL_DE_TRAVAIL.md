@@ -280,3 +280,10 @@
 - Teaser repris de photos de rue, couleurs ravivées : à remplacer par les fichiers d'origine si le responsable les fournit.
 - Non utilisés : affiche « avec les stars » (autocollants Bob l'éponge et Dora sur la guitare, droits à vérifier), mascotte rouge (ancien logo GMC), bracelets, t-shirt et sac (trop petits à l'écran).
 - Vérifié sur le Mac : 12 parties simulées sur 12 gagnées, 59 images par seconde. Pas encore vu sur un téléphone.
+
+## 2026-12-23, T54 et T55 : mise en ligne et missions
+- Dépôt transféré par le responsable vers l'organisation `sOmedia-team/gmc-game`, laissé public ; lien mis à jour sur ce Mac.
+- Règle demandée par le responsable : chaque mise à jour part sur GitHub ET sur Netlify (compte du collaborateur). L'import GitHub ne fonctionnant pas dans Netlify, l'envoi se fait depuis ce Mac.
+- `preparer_site.py` : copie les seuls fichiers du jeu (84 fichiers, 6,6 Mo) dans `07_BUILD_EXPORTS/WEB/`. Vérifié sur le Mac : le jeu démarre depuis ce dossier, 0 fichier extérieur.
+- Crédits Netlify, offre gratuite (documentation officielle lue le 2026-12-23) : 300 par mois, 15 par mise en ligne, 20 par Go, sites en pause à 0. Regrouper les petites corrections.
+- Menu, jeu et dialogues : « Mission » au lieu de « Jour », plus de « hier » ni « demain ».

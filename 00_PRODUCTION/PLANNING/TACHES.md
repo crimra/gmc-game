@@ -67,6 +67,8 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T51 | Hashtag #SauvonsLe25 et tag du compte GMC sur l'image de score et dans le texte copié au partage | FAIT côté Mac : un bouton par réseau, avec le bon compte (`COMPTES` dans `story.js`) ; à vérifier sur téléphone en ligne | T48 | `story.js`, `niveau.js` | 2026-12-23 |
 | T52 | Moteur 3D dans le jeu (plus aucun site extérieur) et chargement qui résiste aux coupures réseau | FAIT côté Mac ; à vérifier sur téléphone avec les données MTN | T49 | `assets/moteur/`, `reseau.js`, `jeu.js`, `index.html`, `tester_sur_mobile.py` | 2026-12-23 |
 | T53 | Visuels de campagne dans le décor : affiches, panneaux, stands, beach flags, mascottes par biscuit | FAIT côté Mac ; à vérifier sur téléphone | T52 | `campagne.js`, `assets/leger/campagne.webp`, `09_TOOLS/ALLEGER/planche_campagne.py` | 2026-12-23 |
+| T54 | Mise en ligne sur Netlify (compte du collaborateur) depuis ce Mac, à chaque mise à jour envoyée sur GitHub | EN COURS : dossier prêt, connexion au compte à approuver par le responsable | T53 | `09_TOOLS/PUBLIER/preparer_site.py` | 2026-12-23 |
+| T55 | Remplacer « Jour 1, 2, 3 » par « Mission 1, 2, 3 » : la campagne dure plus de 3 jours | FAIT ; répartition des missions sur les dates à préciser | T40 | `niveau.js` | 2026-12-23 |
 
 ## Prochaine tâche à lancer
 
