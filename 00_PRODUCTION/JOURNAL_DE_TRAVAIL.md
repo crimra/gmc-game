@@ -318,3 +318,8 @@
 - Bug trouvé pendant l'essai : à l'ouverture d'une mission, le menu se rafraîchissait même pendant une partie et l'arrêtait. Corrigé.
 - Vérifié sur le Mac avec un téléphone réglé en mars 2027 et un serveur au 25 décembre : l'image affiche « 25 décembre 2026 », la partie continue, les cadenas s'ouvrent au menu.
 - Pas encore en ligne : à joindre à la prochaine mise en ligne, avant le 25 décembre à 0 h, avec l'accord du responsable.
+
+## 2026-12-23, T62 : adresse courte
+- Remarque du responsable : l'adresse du jeu montrait les dossiers du projet (`/04_gameplay/prototype_web/`). Le script de publication place maintenant le jeu à la racine du site ; le projet lui-même ne change pas. Le lien copié au partage devient court aussi.
+- L'ancienne adresse longue renvoie vers la courte (`_redirects`). À contrôler après la mise en ligne : ce renvoi ne peut pas être essayé sur le Mac.
+- Vérifié sur le Mac avec le dossier publié : 79 fichiers chargés, aucun manquant, partie terminée, adresse restée courte.
