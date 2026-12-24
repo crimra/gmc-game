@@ -3,6 +3,7 @@
 // Repère Three.js du blockout : x = est, y = haut, z = sud (nord = -z), mètres.
 
 import { chargementRate } from './reseau.js'; // en premier
+import { compter } from './suivi.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerJeu } from './niveau.js';
@@ -529,5 +530,6 @@ async function installer(gltf) {
   await attendreMascotte;
   boucle();
   document.getElementById('chargement').remove(); // seulement quand tout est prêt : plus d'écran vide
+  compter('pret');
 }
 new GLTFLoader().load(GLB, gltf => installer(gltf).catch(chargementRate), undefined, chargementRate);

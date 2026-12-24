@@ -2,6 +2,7 @@
 // T31 (boucle de jeu), T37 (histoire simplifiée validée le 2026-12-19, style de l'interface).
 // Conception : 04_GAMEPLAY/CONCEPT/RETROUVE_LE_25_GAMEPLAY.md. Textes = brouillons à valider par GMC. Jamais de tiret long.
 
+import { compter } from './suivi.js';
 import * as THREE from 'three';
 import { ico, POLICE } from './icones.js';
 import { maintenant, reglerHeure } from './heure.js';
@@ -354,6 +355,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
 
   async function demarrer(index) {
     if (!ouvert(NIVEAUX[index])) return;
+    compter('mission', index + 1);
     vider();
     const n = NIVEAUX[index], alea = aleatoire(n.graine);
     const paquets = paquetsDeGammes(n.gammes);
@@ -431,6 +433,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
 
   async function reussir() {
     etat.fini = true;
+    compter('gagne', etat.index + 1);
     enPause = true;
     $('boutonFouiller').classList.add('cache');
     $('objectif').classList.add('cache');
@@ -452,6 +455,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
   function echouer() {
     $('ecranContenu').classList.remove('fin');
     etat.fini = true;
+    compter('perdu', etat.index + 1);
     enPause = true;
     $('boutonFouiller').classList.add('cache');
     $('objectif').classList.add('cache');
@@ -515,6 +519,7 @@ export function creerJeu({ scene, joueur, murs, replacer, modeles = {}, pnj = nu
     $('ecran').classList.remove('cache');
     if (direct) for (const b of document.querySelectorAll('[data-reseau]')) b.onclick = async () => {
       const n = b.dataset.reseau, r = await partagerStory(images[n] || imageStory, n, location.origin + location.pathname);
+      if (r === 'partage') compter('partage', n);
       if (r === 'impossible') $('aidePartage').textContent = 'Le partage direct est bloqué ici. Appuie longuement sur l\'image pour l\'enregistrer, puis publie-la en story.';
     };
     $('bRejouer').onclick = () => demarrer(e.index);

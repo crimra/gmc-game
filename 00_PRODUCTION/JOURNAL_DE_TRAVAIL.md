@@ -352,3 +352,10 @@
 - Vraies images du jeu : course aux biscuits, capture de Tonton, carte de score. Parties mises en scène pour la caméra (positions et temps préparés), le score 2015 est une illustration.
 - Coût : Higgsfield 28 (premier essai) + 112 (quatre plans validés) ; ElevenLabs 177 pour la narration (environ 160 annoncés). Musique originale calculée, gratuite.
 - Vérifié : 30 s, 1080 x 1920, 900 images, son présent du début à la fin sans saturation. Non vérifié : écoute à l'oreille, rendu sur un téléphone.
+
+## 2026-12-24, T66 : suivi des joueurs
+- Demande du responsable : savoir combien de personnes jouent, sauver les traces Netlify (24 h seulement) et poser une balise.
+- Constat : aucun suivi n'existait. Netlify garde 24 h sur cette offre, visibles seulement dans son tableau de bord, sans export. Ces traces comptent des requêtes, robots compris, pas des personnes.
+- Balise : compteur anonyme sur notre propre site, sans service extérieur. Ni nom ni adresse IP enregistrés.
+- Essais sur le Mac avec le vrai jeu : visite, chargement, partie perdue, partie gagnée et partage comptés (parties et partage simulés) ; faux signaux refusés ; appareil exclu et essais locaux non comptés.
+- Pas encore en ligne : accord du responsable à demander. Les visites d'avant la balise ne pourront pas être comptées en personnes.

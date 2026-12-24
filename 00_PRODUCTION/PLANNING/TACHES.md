@@ -79,6 +79,7 @@ Règle : chaque tâche garde son identifiant. On change l'état, on ne supprime 
 | T63 | Difficulté : biscuits indispensables pour attraper Tonton (nombres revus en T64), Tonton plus rapide que la mascotte sans biscuit, coup de vitesse de 9 s | FAIT côté Mac ; en ligne le 2026-12-23, à confirmer par les testeurs | T45 | `niveau.js`, `index.html`, `09_TOOLS/TESTS/essai_difficulte.js` | 2026-12-23 |
 | T64 | Difficulté graduelle : 2, 3, 4 biscuits (un de plus par mission), Tonton s'échappe 3, 3 puis 4 fois avant d'être pris | FAIT côté Mac ; en ligne le 2026-12-23, à confirmer par les testeurs | T63 | `niveau.js` | 2026-12-23 |
 | T65 | Vidéo de démo du jeu, 30 s, verticale : plans animés (Higgsfield), vraies images du jeu, narration du Père Noël congolais (ElevenLabs) | LIVRÉE au responsable, à valider | T64 | `09_TOOLS/VIDEO_DEMO/` ; vidéo hors dépôt : `07_BUILD_EXPORTS/VIDEO/` | 2026-12-24 |
+| T66 | Suivi des joueurs : balise anonyme dans le jeu (visites, parties, victoires, partages, provenance, pays) et bilan par jour ; relevé des traces Netlify des dernières 24 h | FAIT côté Mac ; relevé Netlify en attente de connexion du responsable ; mise en ligne à autoriser (15 crédits) | T54 | `suivi.js`, `09_TOOLS/SUIVI/` | 2026-12-24 |
 
 ## Prochaine tâche à lancer
 
