@@ -18,6 +18,8 @@ else:
     texte = r.stdout
 signaux = [b["key"].split("/") for b in json.loads(texte[texte.index("{"):])["blobs"]]
 signaux = [s for s in signaux if len(s) == 7]
+controles = {s[5] for s in signaux if s[3].endswith('-controle')}  # nos vérifications, ouvertes avec ?de=controle
+signaux = [s for s in signaux if s[5] not in controles]
 if not signaux:
     sys.exit("Aucun signal pour l'instant.")
 

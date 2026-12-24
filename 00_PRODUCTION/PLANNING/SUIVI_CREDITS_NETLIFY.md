@@ -24,3 +24,4 @@ Informations relevées le 2026-12-23 dans le compte et la documentation Netlify.
 | Date | Nombre | Crédits |
 |---|---|---|
 | 2026-12-23 | 6 | 90 |
+| 2026-12-24 | 1 | 15 |

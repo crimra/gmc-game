@@ -361,3 +361,5 @@
 - Pas encore en ligne : accord du responsable à demander. Les visites d'avant la balise ne pourront pas être comptées en personnes.
 - Traces Netlify des dernières 24 h relevées dans le tableau de bord avec le Chrome du responsable : environ 50 à 60 personnes ont chargé le jeu, environ 30 ont lancé une partie, environ 90 parties. Détail et limites : `09_TOOLS/SUIVI/RELEVE_NETLIFY_2026-12-24.md`.
 - Balise corrigée d'après ce relevé : l'application Facebook (2 chargements sur 3) est reconnue, les robots connus ne sont pas comptés. 7 cas essayés, tous bons.
+- Balise mise en ligne avec l'accord du responsable (7e mise en ligne, 15 crédits). Contrôlé en ligne : visite, chargement et partie lancée reçus, faux signal refusé, bilan lu depuis le Mac. Victoires, défaites et partages : essayés sur le Mac seulement.
+- Premières données fiables à partir du 2026-12-24 vers 23 h. Reporting à sortir quand le responsable le demande : `python3 09_TOOLS/SUIVI/bilan.py`.

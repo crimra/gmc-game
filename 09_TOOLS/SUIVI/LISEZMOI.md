@@ -8,6 +8,7 @@ Aucun nom, aucune adresse IP enregistrée. Un numéro au hasard gardé dans le t
 « Personnes » veut dire « téléphones ou navigateurs différents » : une personne sur deux appareils compte deux fois.
 
 - Ne pas compter un appareil de l'équipe : ouvrir une fois le jeu avec `?suivi=non` (`?suivi=oui` pour revenir).
+- Vérifier le compteur en ligne : ouvrir avec `?de=controle` ; le bilan écarte cet appareil.
 - Savoir d'où viennent les joueurs : ajouter `?de=facebook`, `?de=affiche`... au lien partagé.
 
 Mise en ligne : la fonction a besoin de `@netlify/blobs`. Dans un dossier temporaire : `npm install @netlify/blobs --ignore-scripts`,
