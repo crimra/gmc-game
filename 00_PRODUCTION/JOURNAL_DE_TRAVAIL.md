@@ -340,3 +340,15 @@
 - Essais avec le robot : 56 parties sur 56 gagnées. Habile : 18 à 57 s, 37 à 69 s, 41 à 81 s (missions 1, 2, 3). Moyen : 28 à 86 s, 43 à 80 s, 72 à 160 s. En ignorant les biscuits : 6 parties sur 6 perdues.
 - Limite : robot sur le Mac, pas de vrais joueurs ni de vrai téléphone. Pas encore en ligne : accord du responsable à demander.
 - T63 et T64 mis en ligne avec l'accord du responsable (6e mise en ligne, 15 crédits). Contrôlé en ligne depuis le Mac : 2 biscuits demandés, Tonton impossible à attraper sans biscuit, image de fin affichée, missions 2 et 3 fermées, aucun fichier en erreur.
+
+## 2026-12-24, T65 : vidéo de démo du jeu
+- Demande du responsable : démo de 30 secondes pour donner envie de jouer, juste milieu entre plans animés et vraies images du jeu, avec une petite narration. Outil retenu : Higgsfield (rechargé par le responsable à 1000 crédits).
+- Narrateur : voix de Père Noël âgé, pas européenne, créée sur mesure sur ElevenLabs. Trois versions écoutées, le responsable a choisi la voix 2, enregistrée sous « Père Noël GMC (Congo) ».
+- Premier plan animé (éléphant, 4 s, 720p, 28 crédits) lancé à partir de la planche officielle de la mascotte, pour vérifier la fidélité avant les trois autres plans.
+- Tonton reste le personnage du jeu : le visage de l'acteur du spot n'est pas repris.
+- Corrections du responsable : l'écusson doit se lire « GMC » (le premier essai écrivait « OMC »), et toute la vidéo doit se passer dans notre Lumumba modélisé. Ce premier essai n'est pas utilisé.
+- Quatre plans animés refaits avec des vues du jeu comme modèles (gare CFCO, marché, Tonton du jeu) et un écusson net. Contrôle sur 8 images par plan : « GMC » lisible, gare et marché reconnaissables. Décor ARTISTIC, inspiré du jeu.
+- Le plan 1 a d'abord été refusé par le filtre automatique de Higgsfield, sans frais, puis accepté avec une description plus simple.
+- Vraies images du jeu : course aux biscuits, capture de Tonton, carte de score. Parties mises en scène pour la caméra (positions et temps préparés), le score 2015 est une illustration.
+- Coût : Higgsfield 28 (premier essai) + 112 (quatre plans validés) ; ElevenLabs 177 pour la narration (environ 160 annoncés). Musique originale calculée, gratuite.
+- Vérifié : 30 s, 1080 x 1920, 900 images, son présent du début à la fin sans saturation. Non vérifié : écoute à l'oreille, rendu sur un téléphone.

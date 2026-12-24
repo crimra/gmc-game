@@ -50,3 +50,6 @@ Builds/
 # Copie du jeu à mettre en ligne (refaite par 09_TOOLS/PUBLIER) et lien local vers Netlify
 07_BUILD_EXPORTS/WEB/
 .netlify/
+
+# Vidéo de démo et ses sources (T65) : sur disque, hors dépôt public
+07_BUILD_EXPORTS/VIDEO/
