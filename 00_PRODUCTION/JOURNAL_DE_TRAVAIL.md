@@ -359,3 +359,5 @@
 - Balise : compteur anonyme sur notre propre site, sans service extérieur. Ni nom ni adresse IP enregistrés.
 - Essais sur le Mac avec le vrai jeu : visite, chargement, partie perdue, partie gagnée et partage comptés (parties et partage simulés) ; faux signaux refusés ; appareil exclu et essais locaux non comptés.
 - Pas encore en ligne : accord du responsable à demander. Les visites d'avant la balise ne pourront pas être comptées en personnes.
+- Traces Netlify des dernières 24 h relevées dans le tableau de bord avec le Chrome du responsable : environ 50 à 60 personnes ont chargé le jeu, environ 30 ont lancé une partie, environ 90 parties. Détail et limites : `09_TOOLS/SUIVI/RELEVE_NETLIFY_2026-12-24.md`.
+- Balise corrigée d'après ce relevé : l'application Facebook (2 chargements sur 3) est reconnue, les robots connus ne sont pas comptés. 7 cas essayés, tous bons.

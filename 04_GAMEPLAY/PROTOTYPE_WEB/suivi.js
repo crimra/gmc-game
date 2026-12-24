@@ -15,7 +15,8 @@ try {
   }
 } catch { /* navigation privée : numéro valable pour cette visite seulement */ }
 joueur ??= hasard();
-const actif = !exclu && (!LOCAL || choix === 'test');
+const UA = navigator.userAgent, ROBOT = /bot|crawl|spider|headless|google-read-aloud|facebookexternalhit/i.test(UA);
+const actif = !exclu && !ROBOT && (!LOCAL || choix === 'test');
 
 export function compter(geste, detail = '-') { // ne doit jamais gêner le jeu
   if (!actif) return;
@@ -26,6 +27,9 @@ function provenance() { // ?de=affiche dans un lien, sinon le site d'où vient l
   let d = q.get('de') || '';
   if (!d) try { d = new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./, ''); } catch { /* lien direct */ }
   if (d === location.hostname) d = '';
+  // Les applications ouvrent le lien dans leur propre navigateur, souvent sans dire d'où il vient.
+  if (!d) d = /Instagram/.test(UA) ? 'instagram' : /FBAN|FB_IAB|FBAV/.test(UA) || q.has('fbclid') ? 'facebook' : /TikTok|musical_ly|BytedanceWebview/i.test(UA) ? 'tiktok' : '';
+  d = d.replace(/^(?:.*\.)?(facebook|instagram|tiktok)\.com$/, '$1');
   return d.toLowerCase().replace(/[^a-z0-9.]/g, '').slice(0, 40) || 'direct';
 }
 compter('visite', `${matchMedia('(pointer: coarse)').matches ? 'tel' : 'ordi'}-${provenance()}`);
