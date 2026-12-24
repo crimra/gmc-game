@@ -6,6 +6,7 @@ Usage : python3 09_TOOLS/SUIVI/bilan.py            (lit Netlify)
 """
 import json, os, subprocess, sys, tempfile
 from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
 
 SITE = "7d1d0232-807a-4389-911f-be374bc03823"
 if len(sys.argv) > 1:
@@ -22,6 +23,22 @@ controles = {s[5] for s in signaux if s[3].endswith('-controle')}  # nos vérifi
 signaux = [s for s in signaux if s[5] not in controles]
 if not signaux:
     sys.exit("Aucun signal pour l'instant.")
+
+# Les 12 dernières heures complètes, et les 12 d'avant pour comparer (Pointe-Noire, UTC+1)
+fin = datetime.now(timezone(timedelta(hours=1))).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+def periode(debut, stop):
+    return [s for s in signaux if debut <= datetime.strptime(s[0] + s[1], "%Y-%m-%d%H") < stop]
+def parcours(titre, L):
+    qui = {g: len({s[5] for s in L if s[2] == g}) for g in ("visite", "pret", "mission", "gagne", "partage")}
+    n = Counter(s[2] for s in L)
+    print(f"{titre} : {qui['visite']} personnes ont ouvert, {qui['pret']} ont fini le chargement, {qui['mission']} ont lancé une mission, "
+          f"{qui['gagne']} ont gagné, {qui['partage']} ont partagé | {n['mission']} parties, {n['gagne']} gagnées, {n['perdu']} perdues, "
+          f"{n['mission'] - n['gagne'] - n['perdu']} non terminées")
+h12 = timedelta(hours=12)
+parcours(f"12 dernières heures ({fin - h12:%d/%m %H h} à {fin:%d/%m %H h})", periode(fin - h12, fin))
+parcours(f"12 heures d'avant ({fin - 2 * h12:%d/%m %H h} à {fin - h12:%d/%m %H h})", periode(fin - 2 * h12, fin - h12))
+parcours("Depuis le début", signaux)
+print()
 
 def ligne(titre, L):
     n = Counter(s[2] for s in L)

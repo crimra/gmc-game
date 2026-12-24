@@ -363,3 +363,4 @@
 - Balise corrigée d'après ce relevé : l'application Facebook (2 chargements sur 3) est reconnue, les robots connus ne sont pas comptés. 7 cas essayés, tous bons.
 - Balise mise en ligne avec l'accord du responsable (7e mise en ligne, 15 crédits). Contrôlé en ligne : visite, chargement et partie lancée reçus, faux signal refusé, bilan lu depuis le Mac. Victoires, défaites et partages : essayés sur le Mac seulement.
 - Premières données fiables à partir du 2026-12-24 vers 23 h. Reporting à sortir quand le responsable le demande : `python3 09_TOOLS/SUIVI/bilan.py`.
+- Reporting demandé par le responsable toutes les 12 heures : `bilan.py` donne maintenant les 12 dernières heures, les 12 d'avant et le parcours (ouvert, chargé, lancé, gagné, partagé). Tâche programmée sur ce Mac, vers 8 h et 20 h.
